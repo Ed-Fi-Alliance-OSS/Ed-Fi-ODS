@@ -23,7 +23,14 @@ public class SecuritySettings
         public string Issuer { get; set; }
         public string[] Audiences { get; set; }
         public SigningKeySettings SigningKey { get; set; }
+
+        // How far a JWT's expiry and not-before times may be off when validated. Instances behind a load balancer may
+        // not have the same clock, so it's small rather than zero.
+        public int ClockSkewSeconds { get; set; } = DefaultClockSkewSeconds;
     }
+
+    public const int DefaultClockSkewSeconds = 30;
+    public const int MaxClockSkewSeconds = 300;
 
     public class SigningKeySettings
     {
