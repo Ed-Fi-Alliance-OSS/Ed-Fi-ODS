@@ -20,6 +20,8 @@ namespace EdFi.Ods.Api.Middleware
 {
     public class RequestResponseDetailsLoggerMiddleware : IMiddleware
     {
+        private static readonly ILog _logger = LogManager.GetLogger(typeof(RequestResponseDetailsLoggerMiddleware));
+
         // The database appender is shared by every request, so pointing it at the request's ODS database and
         // writing the entry must happen together
         private readonly object _databaseAppenderLock = new();
@@ -44,7 +46,12 @@ namespace EdFi.Ods.Api.Middleware
             _logRequestResponseContent = logRequestResponseContentForMinutes > 0 && RequestResponseContentDatabaseAppenderConfigured();
 
             if (_logRequestResponseContent)
+            {
                 _logRequestResponseContentUntil = DateTime.UtcNow.AddMinutes(logRequestResponseContentForMinutes);
+
+                _logger.Warn(
+                    $"Request and response bodies for /data and /composites, which can include student data, will be written to the ODS database for {logRequestResponseContentForMinutes} minutes (LogRequestResponseContentForMinutes).");
+            }
         }
 
         public async Task InvokeAsync(HttpContext context, RequestDelegate next)

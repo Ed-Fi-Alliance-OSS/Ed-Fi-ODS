@@ -38,6 +38,8 @@ public class RequestResponseDetailsLoggerMiddlewareTests
 
     private Logger _contentLogger;
     private RecordingAdoNetAppender _appender;
+    private MemoryAppender _middlewareLogAppender;
+    private Logger _middlewareLogger;
 
     [SetUp]
     public void SetUp()
@@ -50,6 +52,13 @@ public class RequestResponseDetailsLoggerMiddlewareTests
         _contentLogger.Additivity = false;
         _contentLogger.Level = Level.Debug;
 
+        _middlewareLogAppender = new MemoryAppender();
+        _middlewareLogger = (Logger)hierarchy.GetLogger(typeof(RequestResponseDetailsLoggerMiddleware).FullName);
+        _middlewareLogger.RemoveAllAppenders();
+        _middlewareLogger.Additivity = false;
+        _middlewareLogger.Level = Level.All;
+        _middlewareLogger.AddAppender(_middlewareLogAppender);
+
         hierarchy.Configured = true;
     }
 
@@ -57,6 +66,7 @@ public class RequestResponseDetailsLoggerMiddlewareTests
     public void TearDown()
     {
         _contentLogger.RemoveAllAppenders();
+        _middlewareLogger.RemoveAllAppenders();
     }
 
     private void UseContentAppender(int bufferSize)
@@ -178,6 +188,29 @@ public class RequestResponseDetailsLoggerMiddlewareTests
         ]);
 
         _appender.ConnectionsCreated.ShouldBe(["Database=EdFi_Ods_A"]);
+    }
+
+    [Test]
+    public void A_warning_is_logged_when_request_and_response_content_logging_is_enabled()
+    {
+        UseContentAppender(bufferSize: 1);
+
+        CreateMiddleware(logRequestResponseContentForMinutes: 15);
+
+        var warning = _middlewareLogAppender.GetEvents().ShouldHaveSingleItem();
+        warning.Level.ShouldBe(Level.Warn);
+        warning.RenderedMessage.ShouldContain("15 minutes");
+        warning.RenderedMessage.ShouldContain("ODS database");
+    }
+
+    [Test]
+    public void No_warning_is_logged_when_request_and_response_content_logging_is_disabled()
+    {
+        UseContentAppender(bufferSize: 1);
+
+        CreateMiddleware(logRequestResponseContentForMinutes: 0);
+
+        _middlewareLogAppender.GetEvents().ShouldBeEmpty();
     }
 
     [Test]
