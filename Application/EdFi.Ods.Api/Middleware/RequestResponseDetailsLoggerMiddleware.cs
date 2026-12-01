@@ -20,6 +20,10 @@ namespace EdFi.Ods.Api.Middleware
 {
     public class RequestResponseDetailsLoggerMiddleware : IMiddleware
     {
+        // The database appender is shared by every request, so pointing it at the request's ODS database and
+        // writing the entry must happen together
+        private readonly object _databaseAppenderLock = new();
+
         private readonly ReverseProxySettings _reverseProxySettings;
         private readonly IEdFiProblemDetailsProvider _problemDetailsProvider;
         private readonly IOdsDatabaseConnectionStringProvider _connectionStringProvider;
@@ -52,8 +56,6 @@ namespace EdFi.Ods.Api.Middleware
 
             if (_logRequestResponseContent)
             {
-                SetDatabaseAppenderConnectionString();
-
                 context.Request.EnableBuffering();
                 string requestBodyContent = await GetRequestBodyContent();
 
@@ -67,18 +69,23 @@ namespace EdFi.Ods.Api.Middleware
                 AddLoggerDetailProperties(context.Request.Method, context.Response.StatusCode, context);
                 AddLoggerContentProperties(requestBodyContent, responseBodyContent, context);
 
-                switch (context.Response.StatusCode)
+                lock (_databaseAppenderLock)
                 {
-                    case StatusCodes.Status500InternalServerError:
-                        if (context.Items["Exception"] is Exception exception)
-                            LogRequestResponseContentOnException(exception);
-                        break;
-                    case >= StatusCodes.Status400BadRequest:
-                        LogRequestResponseContentInfo(context);
-                        break;
-                    default:
-                        LogRequestResponseContentDebug(context);
-                        break;
+                    SetDatabaseAppenderConnectionString();
+
+                    switch (context.Response.StatusCode)
+                    {
+                        case StatusCodes.Status500InternalServerError:
+                            if (context.Items["Exception"] is Exception exception)
+                                LogRequestResponseContentOnException(exception);
+                            break;
+                        case >= StatusCodes.Status400BadRequest:
+                            LogRequestResponseContentInfo(context);
+                            break;
+                        default:
+                            LogRequestResponseContentDebug(context);
+                            break;
+                    }
                 }
             }
             else
@@ -109,7 +116,14 @@ namespace EdFi.Ods.Api.Middleware
                     return;
 
                 var adoNetAppender = (AdoNetAppender)requestResponseAppenders[0];
-                adoNetAppender.ConnectionString = _connectionStringProvider.GetConnectionString();
+                var connectionString = _connectionStringProvider.GetConnectionString();
+
+                if (adoNetAppender.ConnectionString == connectionString)
+                    return;
+
+                // Write the buffered entries to the database they came from before switching databases
+                adoNetAppender.Flush();
+                adoNetAppender.ConnectionString = connectionString;
                 adoNetAppender.ActivateOptions();
             }
 
