@@ -12534,7 +12534,7 @@
         }
       ],
       "isAbstract": false,
-      "description": "The analyzed result of a student's response to an assessment item.. For example:    Correct    Incorrect    Met standard    ...",
+      "description": "The analyzed result of a student's response to an assessment item.. For example:\n    Correct\n    Incorrect\n    Met standard\n    ...",
       "domains": [
         "Assessment",
         "StudentAssessment"
@@ -202649,7 +202649,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
@@ -207725,7 +207725,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
@@ -211631,7 +211631,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
@@ -213785,7 +213785,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
@@ -214240,7 +214240,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
@@ -214386,7 +214386,7 @@
             "scale": 0,
             "isNullable": false
           },
-          "description": "A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.",
+          "description": "A code describing the attendance event, for example:\n        Present\n        Unexcused absence\n        Excused absence\n        Tardy.",
           "isIdentifying": true,
           "isServerAssigned": false,
           "columnNames": {
