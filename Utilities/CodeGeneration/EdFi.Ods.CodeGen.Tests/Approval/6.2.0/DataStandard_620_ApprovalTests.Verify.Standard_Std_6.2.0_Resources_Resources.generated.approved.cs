@@ -298474,7 +298474,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentInterventionAttendanceEven
         // -------------------------------------------------------------
 
         /// <summary>
-        /// A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.
+        /// A code describing the attendance event, for example:         Present         Unexcused absence         Excused absence         Tardy.
         /// </summary>
         // NOT in a reference, IS a lookup column 
         [RequiredWithNonDefault]
@@ -307830,7 +307830,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentProgramAttendanceEvent.EdF
         // -------------------------------------------------------------
 
         /// <summary>
-        /// A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.
+        /// A code describing the attendance event, for example:         Present         Unexcused absence         Excused absence         Tardy.
         /// </summary>
         // NOT in a reference, IS a lookup column 
         [RequiredWithNonDefault]
@@ -313089,7 +313089,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentSchoolAttendanceEvent.EdFi
         // -------------------------------------------------------------
 
         /// <summary>
-        /// A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.
+        /// A code describing the attendance event, for example:         Present         Unexcused absence         Excused absence         Tardy.
         /// </summary>
         // NOT in a reference, IS a lookup column 
         [RequiredWithNonDefault]
@@ -317225,7 +317225,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentSectionAttendanceEvent.EdF
         // -------------------------------------------------------------
 
         /// <summary>
-        /// A code describing the attendance event, for example:        Present        Unexcused absence        Excused absence        Tardy.
+        /// A code describing the attendance event, for example:         Present         Unexcused absence         Excused absence         Tardy.
         /// </summary>
         // NOT in a reference, IS a lookup column 
         [RequiredWithNonDefault]
