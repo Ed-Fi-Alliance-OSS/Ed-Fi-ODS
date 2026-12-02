@@ -5,8 +5,12 @@
 
 using System;
 using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Common.Configuration;
+using EdFi.Ods.Common.Context;
+using FakeItEasy;
 using NUnit.Framework;
 using Shouldly;
 
@@ -102,7 +106,87 @@ public class TokenRequestRateLimiterTests
 
         limiter.IsClientIdAllowed("clientId", out _).ShouldBeFalse();
         limiter.IsClientIdAllowed("otherClientId", out _).ShouldBeTrue();
-        limiter.IsClientIdAllowed("CLIENTID", out _).ShouldBeTrue();
+    }
+
+    [Test]
+    public void Client_ids_that_differ_only_in_case_or_trailing_spaces_share_a_limit()
+    {
+        // SQL Server finds the same client for all of them
+        using var limiter = CreateLimiter(failedAttemptsPerClientId: 3);
+
+        limiter.RecordFailedAuthentication("clientId");
+        limiter.RecordFailedAuthentication("CLIENTID");
+        limiter.RecordFailedAuthentication("clientId  ");
+
+        limiter.IsClientIdAllowed("ClientId", out _).ShouldBeFalse();
+    }
+
+    [Test]
+    public void A_client_id_has_its_own_limit_in_each_tenant()
+    {
+        var tenantContextProvider = A.Fake<IContextProvider<TenantConfiguration>>();
+        using var limiter = CreateLimiter(failedAttemptsPerClientId: 1, tenantContextProvider: tenantContextProvider);
+
+        A.CallTo(() => tenantContextProvider.Get()).Returns(new TenantConfiguration { TenantIdentifier = "TenantA" });
+        limiter.RecordFailedAuthentication("clientId");
+        limiter.IsClientIdAllowed("clientId", out _).ShouldBeFalse();
+
+        A.CallTo(() => tenantContextProvider.Get()).Returns(new TenantConfiguration { TenantIdentifier = "TenantB" });
+        limiter.IsClientIdAllowed("clientId", out _).ShouldBeTrue();
+    }
+
+    [Test]
+    public async Task A_client_id_waits_for_its_turn_while_another_authentication_for_it_is_in_progress()
+    {
+        using var limiter = CreateLimiter();
+
+        var firstTurn = await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
+        var secondTurn = limiter.WaitForClientIdTurnAsync("CLIENTID", CancellationToken.None).AsTask();
+        var otherClientTurn = await limiter.WaitForClientIdTurnAsync("otherClientId", CancellationToken.None);
+
+        otherClientTurn.ShouldNotBeNull();
+        (await Task.WhenAny(secondTurn, Task.Delay(200))).ShouldNotBe(secondTurn);
+
+        firstTurn.Dispose();
+
+        (await secondTurn).ShouldNotBeNull();
+    }
+
+    [Test]
+    public async Task A_client_id_gets_no_turn_when_too_many_requests_are_waiting()
+    {
+        using var limiter = CreateLimiter(permitsPerIpAddress: 1);
+
+        using var firstTurn = await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
+        var waitingTurn = limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
+
+        (await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None)).ShouldBeNull();
+
+        firstTurn.Dispose();
+        (await waitingTurn).ShouldNotBeNull();
+    }
+
+    [Test]
+    public void A_warning_is_returned_when_forwarded_headers_are_accepted_from_any_client()
+    {
+        var apiSettings = new ApiSettings
+        {
+            TokenRateLimit = new TokenRateLimitSettings { Enabled = true },
+            UseReverseProxyHeaders = true
+        };
+
+        TokenRequestRateLimiter.GetProxyConfigurationWarning(apiSettings).ShouldContain("X-Forwarded-For");
+
+        apiSettings.KnownProxies.Add("10.0.0.1");
+        TokenRequestRateLimiter.GetProxyConfigurationWarning(apiSettings).ShouldBeNull();
+
+        apiSettings.KnownProxies.Clear();
+        apiSettings.TokenRateLimit.Enabled = false;
+        TokenRequestRateLimiter.GetProxyConfigurationWarning(apiSettings).ShouldBeNull();
+
+        apiSettings.TokenRateLimit.Enabled = true;
+        apiSettings.UseReverseProxyHeaders = false;
+        TokenRequestRateLimiter.GetProxyConfigurationWarning(apiSettings).ShouldBeNull();
     }
 
     [Test]
@@ -124,7 +208,8 @@ public class TokenRequestRateLimiterTests
     private static TokenRequestRateLimiter CreateLimiter(
         int permitsPerIpAddress = 30,
         int failedAttemptsPerClientId = 10,
-        int windowSeconds = 60)
+        int windowSeconds = 60,
+        IContextProvider<TenantConfiguration> tenantContextProvider = null)
         => new(
             new ApiSettings
             {
@@ -135,5 +220,6 @@ public class TokenRequestRateLimiterTests
                     FailedAttemptsPerClientId = failedAttemptsPerClientId,
                     WindowSeconds = windowSeconds
                 }
-            });
+            },
+            tenantContextProvider);
 }

@@ -5,11 +5,14 @@
 
 using System;
 using System.Net;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace EdFi.Ods.Api.Security.Authentication;
 
 /// <summary>
-/// Limits the requests to the token endpoint per client IP address and the failed client authentications per client_id.
+/// Limits the requests to the token endpoint per client IP address and the failed client authentications per client_id
+/// (per tenant, without regard to case or trailing spaces, as SQL Server finds the client).
 /// </summary>
 public interface ITokenRequestRateLimiter
 {
@@ -19,6 +22,15 @@ public interface ITokenRequestRateLimiter
     /// <param name="ipAddress">The client's IP address, or <b>null</b> when it isn't known.</param>
     /// <param name="retryAfter">When the limit is exceeded, how long the client should wait.</param>
     bool TryAcquireForIpAddress(IPAddress ipAddress, out TimeSpan retryAfter);
+
+    /// <summary>
+    /// Waits until no other authentication for the client_id is in progress. Dispose the result when the
+    /// authentication is done, so that the next request for the client_id can go ahead.
+    /// </summary>
+    /// <param name="clientId">The client_id presented in the token request.</param>
+    /// <param name="cancellationToken">Cancels the wait, for example when the request is aborted.</param>
+    /// <returns>The turn to dispose, or <b>null</b> when too many requests for the client_id are already waiting.</returns>
+    ValueTask<IDisposable> WaitForClientIdTurnAsync(string clientId, CancellationToken cancellationToken);
 
     /// <summary>
     /// Reports whether the client_id may still attempt to authenticate, without counting the attempt.

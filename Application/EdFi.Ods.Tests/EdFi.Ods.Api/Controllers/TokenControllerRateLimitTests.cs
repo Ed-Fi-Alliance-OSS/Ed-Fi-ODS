@@ -4,7 +4,9 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 using System;
+using System.Linq;
 using System.Net;
+using System.Text;
 using System.Threading.Tasks;
 using EdFi.Common.Security;
 using EdFi.Ods.Api.Controllers;
@@ -129,10 +131,100 @@ public class TokenControllerRateLimitTests
         (await controller.PostAsync(Request("clientId", "rightSecret"))).ShouldBeOfType<OkObjectResult>();
     }
 
+    [Test]
+    public async Task A_client_id_over_its_limit_gets_a_message_about_failed_authentications()
+    {
+        var controller = CreateController(Enabled(failedAttemptsPerClientId: 1));
+
+        await controller.PostAsync(Request("clientId", "wrongSecret"));
+
+        var objectResult = (await controller.PostAsync(Request("clientId", "rightSecret"))).ShouldBeOfType<ObjectResult>();
+        objectResult.Value.ShouldBeOfType<TokenError>().Error_description.ShouldContain("failed authentications");
+    }
+
+    [Test]
+    public async Task Requests_sent_together_for_one_client_id_authenticate_one_at_a_time_within_its_limit()
+    {
+        var authenticationStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var releaseAuthentication = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("clientId", "wrongSecret"))
+            .ReturnsLazily(
+                async () =>
+                {
+                    authenticationStarted.TrySetResult();
+                    await releaseAuthentication.Task;
+                    return new ApiClientAuthenticator.AuthenticationResult { IsAuthenticated = false };
+                });
+
+        CreateController(Enabled(failedAttemptsPerClientId: 1));
+
+        // Each request has its own controller, as in the API, and they share the limiter
+        var requests = Enumerable.Range(0, 5)
+            .Select(_ => Task.Run(() => CreateController(_rateLimiter).PostAsync(Request("clientId", "wrongSecret"))))
+            .ToArray();
+
+        await authenticationStarted.Task;
+        await Task.Delay(200);
+        releaseAuthentication.SetResult();
+
+        var results = await Task.WhenAll(requests);
+
+        results.Count(r => r is UnauthorizedObjectResult).ShouldBe(1);
+        results.Count(r => r is ObjectResult { StatusCode: StatusCodes.Status429TooManyRequests }).ShouldBe(4);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync(A<string>._, A<string>._))
+            .MustHaveHappenedOnceExactly();
+    }
+
+    [Test]
+    public async Task A_client_id_over_its_limit_in_the_Authorization_header_gets_429_without_authenticating()
+    {
+        var controller = CreateController(Enabled(failedAttemptsPerClientId: 2));
+
+        for (int i = 0; i < 2; i++)
+        {
+            (await PostWithBasicHeader(controller, "clientId", "wrongSecret")).ShouldBeOfType<UnauthorizedObjectResult>();
+        }
+
+        AssertTooManyRequests(await PostWithBasicHeader(controller, "clientId", "rightSecret"), controller);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync(A<string>._, A<string>._))
+            .MustHaveHappenedTwiceExactly();
+    }
+
+    [Test]
+    public async Task Header_credentials_tried_decoded_and_as_received_count_one_failure_for_each_client_id()
+    {
+        // "a+b" decodes to "a b", so a failure is tried with both client_ids
+        var controller = CreateController(Enabled(failedAttemptsPerClientId: 1));
+
+        (await PostWithBasicHeader(controller, "a+b", "wrongSecret")).ShouldBeOfType<UnauthorizedObjectResult>();
+
+        _rateLimiter.IsClientIdAllowed("a b", out _).ShouldBeFalse();
+        _rateLimiter.IsClientIdAllowed("a+b", out _).ShouldBeFalse();
+    }
+
+    [Test]
+    public async Task Header_credentials_as_received_are_not_tried_when_that_client_id_is_over_its_limit()
+    {
+        var controller = CreateController(Enabled(failedAttemptsPerClientId: 1));
+        _rateLimiter.RecordFailedAuthentication("a+b");
+
+        AssertTooManyRequests(await PostWithBasicHeader(controller, "a+b", "rightSecret"), controller);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("a+b", A<string>._)).MustNotHaveHappened();
+    }
+
     private TokenController CreateController(TokenRateLimitSettings settings)
     {
         _rateLimiter = new TokenRequestRateLimiter(new ApiSettings { TokenRateLimit = settings });
 
+        return CreateController(_rateLimiter);
+    }
+
+    private TokenController CreateController(ITokenRequestRateLimiter rateLimiter)
+    {
         var tokenRequestProvider = new ClientCredentialsTokenRequestProvider(
             _apiClientAuthenticator,
             A.Fake<IAccessTokenFactory>(),
@@ -141,7 +233,7 @@ public class TokenControllerRateLimitTests
         var httpContext = new DefaultHttpContext();
         httpContext.Connection.RemoteIpAddress = IPAddress.Parse("192.0.2.10");
 
-        return new TokenController(tokenRequestProvider, _rateLimiter)
+        return new TokenController(tokenRequestProvider, rateLimiter)
         {
             ControllerContext = new ControllerContext { HttpContext = httpContext }
         };
@@ -155,6 +247,14 @@ public class TokenControllerRateLimitTests
             FailedAttemptsPerClientId = failedAttemptsPerClientId,
             WindowSeconds = 60
         };
+
+    private static Task<IActionResult> PostWithBasicHeader(TokenController controller, string clientId, string clientSecret)
+    {
+        controller.Request.Headers.Authorization =
+            "Basic " + Convert.ToBase64String(Encoding.UTF8.GetBytes($"{clientId}:{clientSecret}"));
+
+        return controller.PostAsync(new TokenRequest { Grant_type = ClientCredentialsGrantType });
+    }
 
     private static TokenRequest Request(string clientId, string clientSecret)
         => new()

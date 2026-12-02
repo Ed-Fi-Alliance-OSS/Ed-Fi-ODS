@@ -4,9 +4,14 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
+using System.Threading;
 using System.Threading.RateLimiting;
+using System.Threading.Tasks;
 using EdFi.Ods.Common.Configuration;
+using EdFi.Ods.Common.Context;
 
 namespace EdFi.Ods.Api.Security.Authentication;
 
@@ -16,18 +21,27 @@ namespace EdFi.Ods.Api.Security.Authentication;
 /// </summary>
 public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposable
 {
+    // The length of the Key column of the Admin database's ApiClients table. No client_id is longer, so longer values
+    // are cut to it, which also bounds the memory used per key.
+    private const int MaxClientIdLength = 50;
+
     private const string UnknownIpAddress = "unknown";
 
     private readonly bool _enabled;
     private readonly TimeSpan _window;
+    private readonly IContextProvider<TenantConfiguration> _tenantConfigurationContextProvider;
     private readonly PartitionedRateLimiter<string> _ipAddressLimiter;
     private readonly PartitionedRateLimiter<string> _clientIdLimiter;
+    private readonly PartitionedRateLimiter<string> _clientIdTurnLimiter;
 
-    public TokenRequestRateLimiter(ApiSettings apiSettings)
+    public TokenRequestRateLimiter(
+        ApiSettings apiSettings,
+        IContextProvider<TenantConfiguration> tenantConfigurationContextProvider = null)
     {
         var settings = apiSettings.TokenRateLimit ?? new TokenRateLimitSettings();
 
         _enabled = settings.Enabled;
+        _tenantConfigurationContextProvider = tenantConfigurationContextProvider;
 
         if (!_enabled)
         {
@@ -35,8 +49,42 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         }
 
         _window = TimeSpan.FromSeconds(settings.WindowSeconds);
-        _ipAddressLimiter = CreateLimiter(settings.PermitsPerIpAddress, _window);
-        _clientIdLimiter = CreateLimiter(settings.FailedAttemptsPerClientId, _window);
+        _ipAddressLimiter = CreateFixedWindowLimiter(settings.PermitsPerIpAddress, _window, StringComparer.Ordinal);
+
+        // SQL Server finds the client_id without regard to case or trailing spaces, so the keys are compared the same way
+        _clientIdLimiter = CreateFixedWindowLimiter(settings.FailedAttemptsPerClientId, _window, StringComparer.OrdinalIgnoreCase);
+
+        // One authentication at a time per client_id, so that requests sent together can't all be checked against the
+        // limit before any of their failures is counted. As many requests as one IP address may send in a window can
+        // wait for their turn; more get a 429.
+        _clientIdTurnLimiter = PartitionedRateLimiter.Create<string, string>(
+            key => RateLimitPartition.GetConcurrencyLimiter(
+                key,
+                _ => new ConcurrencyLimiterOptions
+                {
+                    PermitLimit = 1,
+                    QueueLimit = settings.PermitsPerIpAddress,
+                    QueueProcessingOrder = QueueProcessingOrder.OldestFirst
+                }),
+            StringComparer.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// Returns a warning when the per-IP limit can be avoided because forwarded headers are accepted from any client,
+    /// otherwise <b>null</b>.
+    /// </summary>
+    public static string GetProxyConfigurationWarning(ApiSettings apiSettings)
+    {
+        bool acceptsForwardedHeadersFromAnyClient = apiSettings.UseReverseProxyHeaders == true
+            && !(apiSettings.KnownProxies ?? new List<string>()).Any()
+            && !(apiSettings.KnownNetworks ?? new List<string>()).Any();
+
+        if (apiSettings.TokenRateLimit?.Enabled != true || !acceptsForwardedHeadersFromAnyClient)
+        {
+            return null;
+        }
+
+        return $"ApiSettings:{nameof(ApiSettings.TokenRateLimit)} is enabled and ApiSettings:{nameof(ApiSettings.UseReverseProxyHeaders)} is on without ApiSettings:{nameof(ApiSettings.KnownProxies)} or ApiSettings:{nameof(ApiSettings.KnownNetworks)}, so a client can set the IP address used for the per-IP limit with an X-Forwarded-For header. Configure the addresses of the reverse proxies.";
     }
 
     public bool TryAcquireForIpAddress(IPAddress ipAddress, out TimeSpan retryAfter)
@@ -51,6 +99,24 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         return TryAcquire(_ipAddressLimiter, ipAddress?.ToString() ?? UnknownIpAddress, 1, out retryAfter);
     }
 
+    public async ValueTask<IDisposable> WaitForClientIdTurnAsync(string clientId, CancellationToken cancellationToken)
+    {
+        if (!_enabled || clientId == null)
+        {
+            return NoTurn.Instance;
+        }
+
+        var lease = await _clientIdTurnLimiter.AcquireAsync(GetClientIdKey(clientId), 1, cancellationToken);
+
+        if (lease.IsAcquired)
+        {
+            return lease;
+        }
+
+        lease.Dispose();
+        return null;
+    }
+
     public bool IsClientIdAllowed(string clientId, out TimeSpan retryAfter)
     {
         retryAfter = TimeSpan.Zero;
@@ -61,7 +127,7 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         }
 
         // Acquiring zero permits checks whether any are left without using one
-        return TryAcquire(_clientIdLimiter, clientId, 0, out retryAfter);
+        return TryAcquire(_clientIdLimiter, GetClientIdKey(clientId), 0, out retryAfter);
     }
 
     public void RecordFailedAuthentication(string clientId)
@@ -71,13 +137,29 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
             return;
         }
 
-        using var lease = _clientIdLimiter.AttemptAcquire(clientId);
+        using var lease = _clientIdLimiter.AttemptAcquire(GetClientIdKey(clientId));
     }
 
     public void Dispose()
     {
         _ipAddressLimiter?.Dispose();
         _clientIdLimiter?.Dispose();
+        _clientIdTurnLimiter?.Dispose();
+    }
+
+    // Each tenant has its own clients, so a client_id is limited separately in each tenant
+    private string GetClientIdKey(string clientId)
+    {
+        var key = clientId.TrimEnd();
+
+        if (key.Length > MaxClientIdLength)
+        {
+            key = key[..MaxClientIdLength];
+        }
+
+        var tenantIdentifier = _tenantConfigurationContextProvider?.Get()?.TenantIdentifier;
+
+        return tenantIdentifier == null ? key : $"{tenantIdentifier}/{key}";
     }
 
     private bool TryAcquire(PartitionedRateLimiter<string> limiter, string key, int permits, out TimeSpan retryAfter)
@@ -97,7 +179,10 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         return false;
     }
 
-    private static PartitionedRateLimiter<string> CreateLimiter(int permitLimit, TimeSpan window)
+    private static PartitionedRateLimiter<string> CreateFixedWindowLimiter(
+        int permitLimit,
+        TimeSpan window,
+        StringComparer keyComparer)
         => PartitionedRateLimiter.Create<string, string>(
             key => RateLimitPartition.GetFixedWindowLimiter(
                 key,
@@ -108,5 +193,12 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
                     QueueLimit = 0,
                     AutoReplenishment = true
                 }),
-            StringComparer.Ordinal);
+            keyComparer);
+
+    private sealed class NoTurn : IDisposable
+    {
+        public static readonly NoTurn Instance = new();
+
+        public void Dispose() { }
+    }
 }
