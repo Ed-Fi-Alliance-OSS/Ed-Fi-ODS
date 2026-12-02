@@ -22248,6 +22248,60 @@ namespace EdFi.Ods.Api.Common.Models.Requests.StudentIEPGoals.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationGetByExample
+    {
+        public DateTime ContactResponsibilityBeginDate { get; set; }
+        public string ContactResponsibilityDescriptor { get; set; }
+        public DateTime ContactResponsibilityEndDate { get; set; }
+        public string ContactUniqueId { get; set; }
+        public long EducationOrganizationId { get; set; }
+        public Guid Id { get; set; }
+        public DateTime IEPFinalizedDate { get; set; }
+        public string StudentIEPIdentifier { get; set; }
+        public string StudentUniqueId { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationGetByIds : IHasIdentifiers<Guid>
+    {
+        public StudentIEPResponsibleContactAssociationGetByIds() { }
+
+        public StudentIEPResponsibleContactAssociationGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationPost : Resources.StudentIEPResponsibleContactAssociation.EdFi.StudentIEPResponsibleContactAssociation
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationPut : Resources.StudentIEPResponsibleContactAssociation.EdFi.StudentIEPResponsibleContactAssociation
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationDelete : IHasIdentifier
+    {
+        public StudentIEPResponsibleContactAssociationDelete() { }
+
+        public StudentIEPResponsibleContactAssociationDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
 namespace EdFi.Ods.Api.Common.Models.Requests.StudentIEPServiceDeliveries.EdFi
 {
 

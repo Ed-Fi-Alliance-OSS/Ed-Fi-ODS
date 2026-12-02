@@ -7719,6 +7719,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.ContactAggregate.EdFi
         protected virtual ICollection<NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationQ> StudentContactAssociations  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ> StudentIEPResponsibleContactAssociations  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentSpecialEducationProgramAssociationAggregate.EdFi.StudentSpecialEducationProgramAssociationResponsibleContactQ> StudentSpecialEducationProgramAssociationResponsibleContacts  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
@@ -8347,6 +8350,12 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.ContactResponsibilityDescript
         // -------------------------------------------------------------
 
         // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibilityQ> StudentContactAssociationContactResponsibilities  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ> StudentIEPResponsibleContactAssociations  { get; set; }
+    #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentSpecialEducationProgramAssociationAggregate.EdFi.StudentSpecialEducationProgramAssociationResponsibleContactQ> StudentSpecialEducationProgramAssociationResponsibleContacts  { get; set; }
     #pragma warning restore 114
@@ -34376,6 +34385,7 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggr
         // =============================================================
         //                          Collections
         // -------------------------------------------------------------
+        public virtual ICollection<StudentContactAssociationContactResponsibilityQ> StudentContactAssociationContactResponsibilities { get; set; }
 
         // -------------------------------------------------------------
 
@@ -34387,6 +34397,49 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggr
         protected virtual NHibernate.QueryModels.ContactAggregate.EdFi.ContactQ Contact { get; set; }
         protected virtual NHibernate.QueryModels.RelationDescriptorAggregate.EdFi.RelationDescriptorQ RelationDescriptor { get; set; }
         protected virtual NHibernate.QueryModels.StudentAggregate.EdFi.StudentQ Student { get; set; }
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentContactAssociationContactResponsibility table of the StudentContactAssociation aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentContactAssociationContactResponsibilityQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationQ StudentContactAssociation { get; set; }
+        [DomainSignature]
+        public virtual int ContactResponsibilityDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.ContactResponsibilityDescriptorAggregate.EdFi.ContactResponsibilityDescriptorQ ContactResponsibilityDescriptor { get; set; }
         // -------------------------------------------------------------
     }
 }
@@ -36584,6 +36637,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPAggregate.EdFi
         protected virtual ICollection<NHibernate.QueryModels.StudentIEPGoalAggregate.EdFi.StudentIEPGoalQ> StudentIEPGoals  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ> StudentIEPResponsibleContactAssociations  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentIEPServiceDeliveryAggregate.EdFi.StudentIEPServiceDeliveryQ> StudentIEPServiceDeliveries  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
@@ -36924,6 +36980,67 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPGoalAggregate.EdFi
 
         // External references for NHibernate mappings and HQL query usage
         protected virtual NHibernate.QueryModels.IDEAEventAggregate.EdFi.IDEAEventQ IDEAEvent { get; set; }
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: StudentIEPResponsibleContactAssociation
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.StudentIEPResponsibleContactAssociation table of the StudentIEPResponsibleContactAssociation aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationQ : AggregateRootWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual DateTime ContactResponsibilityBeginDate { get; set; }
+        [DomainSignature]
+        public virtual int ContactResponsibilityDescriptorId { get; set; }
+        [DomainSignature]
+        public virtual int ContactUSI { get; set; }
+        [DomainSignature]
+        public virtual long EducationOrganizationId { get; set; }
+        [DomainSignature]
+        public virtual DateTime IEPFinalizedDate { get; set; }
+        [DomainSignature]
+        public virtual string StudentIEPIdentifier { get; set; }
+        [DomainSignature]
+        public virtual int StudentUSI { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual DateTime? ContactResponsibilityEndDate  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.ContactAggregate.EdFi.ContactQ Contact { get; set; }
+        protected virtual NHibernate.QueryModels.ContactResponsibilityDescriptorAggregate.EdFi.ContactResponsibilityDescriptorQ ContactResponsibilityDescriptor { get; set; }
+        protected virtual NHibernate.QueryModels.StudentIEPAggregate.EdFi.StudentIEPQ StudentIEP { get; set; }
         // -------------------------------------------------------------
     }
 }
@@ -40398,6 +40515,7 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.SurveyQuestionResponseAggrega
         // =============================================================
         //                          Properties
         // -------------------------------------------------------------
+        public virtual decimal? DecimalResponse  { get; set; }
         public virtual int? NumericResponse  { get; set; }
         public virtual string TextResponse  { get; set; }
         // -------------------------------------------------------------

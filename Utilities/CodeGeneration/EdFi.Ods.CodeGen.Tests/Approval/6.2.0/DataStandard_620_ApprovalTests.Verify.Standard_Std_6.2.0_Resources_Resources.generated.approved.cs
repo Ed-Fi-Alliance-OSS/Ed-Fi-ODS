@@ -270143,6 +270143,10 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentContactAssociation.EdFi
         //                         Constructor
         // -------------------------------------------------------------
 
+        public StudentContactAssociation()
+        {
+            StudentContactAssociationContactResponsibilities = new List<StudentContactAssociationContactResponsibility>();
+        }
         
         // ------------------------------------------------------------
 
@@ -270429,6 +270433,36 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentContactAssociation.EdFi
         // =============================================================
         //                          Collections
         // -------------------------------------------------------------
+        private ICollection<StudentContactAssociationContactResponsibility> _studentContactAssociationContactResponsibilities;
+        private ICollection<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility> _studentContactAssociationContactResponsibilitiesCovariant;
+
+        [NoDuplicateMembers]
+        [DataMember(Name="contactResponsibilities")]
+        public ICollection<StudentContactAssociationContactResponsibility> StudentContactAssociationContactResponsibilities
+        {
+            get { return _studentContactAssociationContactResponsibilities; }
+            set
+            {
+                if (value == null) return;
+                // Initialize primary list with notifying adapter immediately wired up so existing items are associated with the parent
+                var list = new CollectionAdapterWithAddNotifications<StudentContactAssociationContactResponsibility>(value,
+                    (s, e) => ((Entities.Common.EdFi.IStudentContactAssociationContactResponsibility)e.Item).StudentContactAssociation = this);
+                _studentContactAssociationContactResponsibilities = list;
+
+                // Initialize covariant list with notifying adapter with deferred wire up so only new items are processed (optimization)
+                var covariantList = new CovariantCollectionAdapterWithAddNotifications<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility, StudentContactAssociationContactResponsibility>(value);
+                covariantList.ItemAdded += (s, e) => ((Entities.Common.EdFi.IStudentContactAssociationContactResponsibility)e.Item).StudentContactAssociation = this;
+                _studentContactAssociationContactResponsibilitiesCovariant = covariantList;
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility> Entities.Common.EdFi.IStudentContactAssociation.StudentContactAssociationContactResponsibilities
+        {
+            get { return _studentContactAssociationContactResponsibilitiesCovariant; }
+            set { StudentContactAssociationContactResponsibilities = new List<StudentContactAssociationContactResponsibility>(value.Cast<StudentContactAssociationContactResponsibility>()); }
+        }
+
         // -------------------------------------------------------------
 
         // =============================================================
@@ -270446,6 +270480,17 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentContactAssociation.EdFi
         // -------------------------------------------------------------
         //                        OnDeserialize
         // -------------------------------------------------------------
+
+        [OnDeserialized]
+        internal void OnDeserialized(StreamingContext context)
+        {
+            // Reconnect collection item parent references on deserialization
+            if (_studentContactAssociationContactResponsibilities != null) foreach (var item in _studentContactAssociationContactResponsibilities)
+            {
+                item.StudentContactAssociation = this;
+            }
+
+        }
         // ------------------------------------------------------------
 
         // ============================================================
@@ -270515,6 +270560,18 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentContactAssociation.EdFi
                 // ----------------------
                 //  Validate collections
                 // ----------------------
+                if (StudentContactAssociationContactResponsibilities.Any() && mappingContract?.IsMemberSupported("StudentContactAssociationContactResponsibilities") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentContactAssociationContactResponsibilities");
+    
+                    foreach (var result in ValidationHelpers.ValidateCollection(new ValidationContext(StudentContactAssociationContactResponsibilities, validationContext, validationContext.Items.ForCollection("StudentContactAssociationContactResponsibilities"))))
+                    {
+                        yield return result;
+                    }
+                }
+
 
                 // ---------------------------
                 //  Validate embedded objects
@@ -270562,7 +270619,315 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentContactAssociation.EdFi
     [ExcludeFromCodeCoverage]
     public class StudentContactAssociationPutPostRequestValidator : FluentValidation.AbstractValidator<StudentContactAssociation>
     {
+        private static readonly FullName _fullName_edfi_StudentContactAssociation = new FullName("edfi", "StudentContactAssociation");
+
+        // Declare collection item validators
+        private StudentContactAssociationContactResponsibilityPutPostRequestValidator _studentContactAssociationContactResponsibilitiesValidator = new ();
+
         protected override bool PreValidate(FluentValidation.ValidationContext<StudentContactAssociation> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            // Profile-based collection item filter validation
+            string profileName = null;
+
+            // Get the current mapping contract
+            var mappingContract = (StudentContactAssociationMappingContract) GeneratedArtifactStaticDependencies.MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentContactAssociation);
+
+            if (mappingContract != null)
+            {
+                if (mappingContract.IsStudentContactAssociationContactResponsibilityIncluded != null)
+                {
+                    var hasInvalidStudentContactAssociationContactResponsibilitiesItems = instance.StudentContactAssociationContactResponsibilities.Any(x => !mappingContract.IsStudentContactAssociationContactResponsibilityIncluded(x));
+        
+                    if (hasInvalidStudentContactAssociationContactResponsibilitiesItems)
+                    {
+                        profileName ??= GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                        failures.Add(new ValidationFailure("StudentContactAssociationContactResponsibilities", $"A supplied 'StudentContactAssociationContactResponsibility' has a descriptor value that does not conform with the filter values defined by profile '{profileName}'."));
+                    }
+                }
+
+            }
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentContactAssociationContactResponsibility table of the StudentContactAssociation aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentContactAssociationContactResponsibility : Entities.Common.EdFi.IStudentContactAssociationContactResponsibility, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentContactAssociationContactResponsibility");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentContactAssociationContactResponsibilityPutPostRequestValidator _validator = new StudentContactAssociationContactResponsibilityPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentContactAssociation _studentContactAssociation;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentContactAssociation IStudentContactAssociationContactResponsibility.StudentContactAssociation
+        {
+            get { return _studentContactAssociation; }
+            set { SetStudentContactAssociation(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentContactAssociation StudentContactAssociation
+        {
+            set { SetStudentContactAssociation(value); }
+        }
+
+        private void SetStudentContactAssociation(Entities.Common.EdFi.IStudentContactAssociation value)
+        {
+            _studentContactAssociation = value;
+        }
+
+        /// <summary>
+        /// Defines the type of responsibility a contact has for a specific student.
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="contactResponsibilityDescriptor")][DescriptorExists("ContactResponsibilityDescriptor")]
+        public string ContactResponsibilityDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentContactAssociationContactResponsibility;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentContactAssociation == null || !_studentContactAssociation.Equals(compareTo.StudentContactAssociation))
+                return false;
+
+
+            // Standard Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentContactAssociationContactResponsibility).ContactResponsibilityDescriptor, compareTo.ContactResponsibilityDescriptor))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentContactAssociation != null)
+                hash.Add(_studentContactAssociation);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentContactAssociationContactResponsibility).ContactResponsibilityDescriptor);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentContactAssociation", "StudentContactAssociationContactResponsibility")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentContactAssociationContactResponsibilityMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentContactAssociationContactResponsibility)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentContactAssociationContactResponsibilityMapper.MapTo(this, (Entities.Common.EdFi.IStudentContactAssociationContactResponsibility)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentContactAssociationContactResponsibilityPutPostRequestValidator : FluentValidation.AbstractValidator<StudentContactAssociationContactResponsibility>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentContactAssociationContactResponsibility> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {
@@ -293564,6 +293929,724 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentIEPGoal.EdFi
     public class StudentIEPGoalIDEAEventPutPostRequestValidator : FluentValidation.AbstractValidator<StudentIEPGoalIDEAEvent>
     {
         protected override bool PreValidate(FluentValidation.ValidationContext<StudentIEPGoalIDEAEvent> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: StudentIEPResponsibleContactAssociation
+
+namespace EdFi.Ods.Api.Common.Models.Resources.StudentIEPResponsibleContactAssociation.EdFi
+{
+    /// <summary>
+    /// Represents a reference to the StudentIEPResponsibleContactAssociation resource.
+    /// </summary>
+    [DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationReference : IResourceReference
+    {
+        [DataMember(Name="contactResponsibilityBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime ContactResponsibilityBeginDate { get; set; }
+
+        [DataMember(Name="contactResponsibilityDescriptor")][DescriptorExists("ContactResponsibilityDescriptor")]
+        public string ContactResponsibilityDescriptor { get; set; }
+
+        [DataMember(Name="contactUniqueId")]
+        public string ContactUniqueId 
+        {
+            get => _contactUniqueId;
+            set
+            {
+                _contactUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Contact", value);
+            }
+        }
+        private string _contactUniqueId;
+
+        [DataMember(Name="educationOrganizationId")]
+        public long EducationOrganizationId { get; set; }
+
+        [DataMember(Name="iepFinalizedDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime IEPFinalizedDate { get; set; }
+
+        [DataMember(Name="studentIEPIdentifier")]
+        public string StudentIEPIdentifier { get; set; }
+
+        [DataMember(Name="studentUniqueId")]
+        public string StudentUniqueId 
+        {
+            get => _studentUniqueId;
+            set
+            {
+                _studentUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Student", value);
+            }
+        }
+        private string _studentUniqueId;
+
+        /// <summary>
+        /// Gets or sets the resource identifier of the referenced resource.
+        /// </summary>
+        public Guid ResourceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the discriminator value which identifies the concrete sub-type of the referenced resource
+        /// when the referenced resource has been derived; otherwise <b>null</b>.
+        /// </summary>
+        public string Discriminator { get; set; }
+
+
+        private Link _link;
+
+        [DataMember(Name="link")]
+        public Link Link
+        {
+            get
+            {
+                if (_link == null)
+                {
+                    // Only generate links when all values are present
+                    if (GeneratedArtifactStaticDependencies.ResourceLinksEnabled && IsReferenceFullyDefined())
+                        _link = CreateLink();
+                }
+
+                return _link;
+            }
+        }
+
+        /// <summary>
+        /// Indicates whether the reference has been fully defined (all key values are currently assigned non-default values).
+        /// </summary>
+        /// <returns><b>true</b> if the reference's properties are all set to non-default values; otherwise <b>false</b>.</returns>
+        public bool IsReferenceFullyDefined()
+        {
+            return ContactResponsibilityBeginDate != default(DateTime) && ContactResponsibilityDescriptor != default(string) && ContactUniqueId != default(string) && EducationOrganizationId != default(long) && IEPFinalizedDate != default(DateTime) && StudentIEPIdentifier != default(string) && StudentUniqueId != default(string);
+        }
+
+        IEnumerable<string> IResourceReference.GetUndefinedProperties()
+        {
+            if (ContactResponsibilityBeginDate == default)
+            {
+                yield return "ContactResponsibilityBeginDate";
+            }
+
+            if (ContactResponsibilityDescriptor == default)
+            {
+                yield return "ContactResponsibilityDescriptor";
+            }
+
+            if (ContactUniqueId == default)
+            {
+                yield return "ContactUniqueId";
+            }
+
+            if (EducationOrganizationId == default)
+            {
+                yield return "EducationOrganizationId";
+            }
+
+            if (IEPFinalizedDate == default)
+            {
+                yield return "IEPFinalizedDate";
+            }
+
+            if (StudentIEPIdentifier == default)
+            {
+                yield return "StudentIEPIdentifier";
+            }
+
+            if (StudentUniqueId == default)
+            {
+                yield return "StudentUniqueId";
+            }
+
+        }
+
+        private Link CreateLink()
+        {
+            var link = new Link
+            {
+                Rel = "StudentIEPResponsibleContactAssociation",
+                Href = $"/ed-fi/studentIEPResponsibleContactAssociations/{ResourceId:n}"
+            };
+
+            if (string.IsNullOrEmpty(Discriminator))
+                return link;
+
+            string[] linkParts = Discriminator.Split('.');
+
+            if (linkParts.Length < 2)
+                return link;
+
+            var resource = GeneratedArtifactStaticDependencies.ResourceModelProvider.GetResourceModel()
+                .GetResourceByFullName(new FullName(linkParts[0], linkParts[1]));
+
+            // return the default link if the relationship is already correct, and/or if the resource is not found.
+            if (resource == null || link.Rel == resource.Name)
+                return link;
+
+            return new Link
+            {
+                Rel = resource.Name,
+                Href = $"/{resource.SchemaUriSegment()}/{resource.PluralName.ToCamelCase()}/{ResourceId:n}"
+            };
+        }
+    } // Aggregate reference
+
+    /// <summary>
+    /// A class which represents the edfi.StudentIEPResponsibleContactAssociation table of the StudentIEPResponsibleContactAssociation aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociation : Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation, IHasETag, IDateVersionedEntity, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentIEPResponsibleContactAssociation");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentIEPResponsibleContactAssociationPutPostRequestValidator _validator = new StudentIEPResponsibleContactAssociationPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the StudentIEPResponsibleContactAssociation resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+
+        private bool _contactReferenceExplicitlyAssigned;
+        private Contact.EdFi.ContactReference _contactReference;
+        private Contact.EdFi.ContactReference ImplicitContactReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_contactReference == null && !_contactReferenceExplicitlyAssigned)
+                    _contactReference = new Contact.EdFi.ContactReference();
+
+                return _contactReference;
+            }
+        }
+
+        [DataMember(Name="contactReference")]
+        [FullyDefinedReference][RequiredReference(isIdentifying: true)]
+        public Contact.EdFi.ContactReference ContactReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitContactReference != null
+                    && (_contactReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitContactReference.IsReferenceFullyDefined()))
+                    return ImplicitContactReference;
+
+                return null;
+            }
+            set
+            {
+                _contactReferenceExplicitlyAssigned = true;
+                _contactReference = value;
+            }
+        }
+        private bool _studentIEPReferenceExplicitlyAssigned;
+        private StudentIEP.EdFi.StudentIEPReference _studentIEPReference;
+        private StudentIEP.EdFi.StudentIEPReference ImplicitStudentIEPReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_studentIEPReference == null && !_studentIEPReferenceExplicitlyAssigned)
+                    _studentIEPReference = new StudentIEP.EdFi.StudentIEPReference();
+
+                return _studentIEPReference;
+            }
+        }
+
+        [DataMember(Name="studentIEPReference")]
+        [FullyDefinedReference][RequiredReference(isIdentifying: true)]
+        public StudentIEP.EdFi.StudentIEPReference StudentIEPReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitStudentIEPReference != null
+                    && (_studentIEPReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitStudentIEPReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentIEPReference;
+
+                return null;
+            }
+            set
+            {
+                _studentIEPReferenceExplicitlyAssigned = true;
+                _studentIEPReference = value;
+            }
+        }
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// The date on which the specific contact responsibility for the student IEP becomes effective. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [DataMember(Name="contactResponsibilityBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime ContactResponsibilityBeginDate { get; set; }
+
+        /// <summary>
+        /// Defines the type of responsibility a contact has for a specific student IEP. Examples include: IDEA Parent
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="contactResponsibilityDescriptor")][DescriptorExists("ContactResponsibilityDescriptor")]
+        public string ContactResponsibilityDescriptor { get; set; }
+
+        /// <summary>
+        /// A unique alphanumeric code assigned to a contact.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.ContactUniqueId
+        {
+            get
+            {
+                if (ImplicitContactReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitContactReference.IsReferenceFullyDefined()))
+                    return ImplicitContactReference.ContactUniqueId;
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // Contact
+                _contactReferenceExplicitlyAssigned = false;
+                ImplicitContactReference.ContactUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Contact", value);                
+            }
+        }
+
+        /// <summary>
+        /// The identifier assigned to an education organization.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        long Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.EducationOrganizationId
+        {
+            get
+            {
+                if (ImplicitStudentIEPReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStudentIEPReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentIEPReference.EducationOrganizationId;
+
+                return default(long);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // StudentIEP
+                _studentIEPReferenceExplicitlyAssigned = false;
+                ImplicitStudentIEPReference.EducationOrganizationId = value;
+            }
+        }
+
+        /// <summary>
+        /// The date the IEP was finalized. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        DateTime Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.IEPFinalizedDate
+        {
+            get
+            {
+                if (ImplicitStudentIEPReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStudentIEPReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentIEPReference.IEPFinalizedDate;
+
+                return default(DateTime);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // StudentIEP
+                _studentIEPReferenceExplicitlyAssigned = false;
+                ImplicitStudentIEPReference.IEPFinalizedDate = value;
+            }
+        }
+
+        /// <summary>
+        /// A unique identifier assigned by the provider or source system of IEP services.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentIEPIdentifier
+        {
+            get
+            {
+                if (ImplicitStudentIEPReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStudentIEPReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentIEPReference.StudentIEPIdentifier;
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // StudentIEP
+                _studentIEPReferenceExplicitlyAssigned = false;
+                ImplicitStudentIEPReference.StudentIEPIdentifier = value;
+            }
+        }
+
+        /// <summary>
+        /// A unique alphanumeric code assigned to a student.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentUniqueId
+        {
+            get
+            {
+                if (ImplicitStudentIEPReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStudentIEPReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentIEPReference.StudentUniqueId;
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // StudentIEP
+                _studentIEPReferenceExplicitlyAssigned = false;
+                ImplicitStudentIEPReference.StudentUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Student", value);                
+            }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Standard Property
+            if (!(this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactResponsibilityBeginDate.Equals(compareTo.ContactResponsibilityBeginDate))
+                return false;
+
+
+            // Standard Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactResponsibilityDescriptor, compareTo.ContactResponsibilityDescriptor))
+                return false;
+
+
+            // Referenced Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactUniqueId, compareTo.ContactUniqueId))
+                return false;
+
+
+            // Referenced Property
+            if (!(this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).EducationOrganizationId.Equals(compareTo.EducationOrganizationId))
+                return false;
+
+
+            // Referenced Property
+            if (!(this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).IEPFinalizedDate.Equals(compareTo.IEPFinalizedDate))
+                return false;
+
+
+            // Referenced Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).StudentIEPIdentifier, compareTo.StudentIEPIdentifier))
+                return false;
+
+
+            // Referenced Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).StudentUniqueId, compareTo.StudentUniqueId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactResponsibilityBeginDate);
+
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactResponsibilityDescriptor);
+
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).ContactUniqueId);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).EducationOrganizationId);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).IEPFinalizedDate);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).StudentIEPIdentifier);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation).StudentUniqueId);
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// The date on which the specific contact responsibility for the student IEP ends. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="contactResponsibilityEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? ContactResponsibilityEndDate { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentIEPResponsibleContactAssociation", "StudentIEPResponsibleContactAssociation")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentIEPResponsibleContactAssociationMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentIEPResponsibleContactAssociationMapper.MapTo(this, (Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        Guid? Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.ContactResourceId
+        {
+            get { return null; }
+            set { ImplicitContactReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.ContactDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitContactReference.Discriminator = value; }
+        }
+
+
+        Guid? Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentIEPResourceId
+        {
+            get { return null; }
+            set { ImplicitStudentIEPReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentIEPDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitStudentIEPReference.Discriminator = value; }
+        }
+
+
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationPutPostRequestValidator : FluentValidation.AbstractValidator<StudentIEPResponsibleContactAssociation>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentIEPResponsibleContactAssociation> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {
@@ -330529,7 +331612,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.SurveyQuestionResponse.EdFi
         /// The numeric response to the question.
         /// </summary>
         // NOT in a reference, NOT a lookup column 
-        [Range(0, 100, ErrorMessage=ValidationHelpers.RangeMessageFormat)]
+        [Range(0, 2147483647, ErrorMessage=ValidationHelpers.RangeMinOnlyMessageFormat)]
         [DataMember(Name="numericResponse")]
         public int? NumericResponse { get; set; }
 
@@ -330834,10 +331917,18 @@ namespace EdFi.Ods.Api.Common.Models.Resources.SurveyQuestionResponse.EdFi
         // -------------------------------------------------------------
 
         /// <summary>
+        /// A decimal response to the question.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [Range(typeof(decimal), "0", "9999999.9999", ErrorMessage=ValidationHelpers.RangeMessageFormat)]
+        [DataMember(Name="decimalResponse")]
+        public decimal? DecimalResponse { get; set; }
+
+        /// <summary>
         /// A numeric response to the question.
         /// </summary>
         // NOT in a reference, NOT a lookup column 
-        [Range(0, 100, ErrorMessage=ValidationHelpers.RangeMessageFormat)]
+        [Range(0, 2147483647, ErrorMessage=ValidationHelpers.RangeMinOnlyMessageFormat)]
         [DataMember(Name="numericResponse")]
         public int? NumericResponse { get; set; }
 

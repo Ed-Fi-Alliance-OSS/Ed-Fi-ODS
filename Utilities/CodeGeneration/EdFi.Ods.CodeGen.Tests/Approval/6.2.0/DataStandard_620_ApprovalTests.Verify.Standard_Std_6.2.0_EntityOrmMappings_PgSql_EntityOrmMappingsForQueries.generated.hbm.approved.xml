@@ -4763,6 +4763,13 @@
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationQ" />
     </set>
 
+    <set name="StudentIEPResponsibleContactAssociations" cascade="none" lazy="true">
+      <key>
+        <column name="ContactUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ" />
+    </set>
+
     <set name="StudentSpecialEducationProgramAssociationResponsibleContacts" cascade="none" lazy="true">
       <key>
         <column name="ContactUSI" />
@@ -8234,6 +8241,20 @@
           <!-- Aggregate references -->
 
           <!-- Collections -->
+          <set name="StudentContactAssociationContactResponsibilities" cascade="none" lazy="true">
+            <key>
+              <column name="ContactResponsibilityDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibilityQ" />
+          </set>
+
+          <set name="StudentIEPResponsibleContactAssociations" cascade="none" lazy="true">
+            <key>
+              <column name="ContactResponsibilityDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ" />
+          </set>
+
           <set name="StudentSpecialEducationProgramAssociationResponsibleContacts" cascade="none" lazy="true">
             <key>
               <column name="ContactResponsibilityDescriptorId" />
@@ -31015,6 +31036,42 @@
     </many-to-one>
 
     <!-- Collections -->
+    <set name="StudentContactAssociationContactResponsibilities" cascade="none" lazy="true">
+      <key>
+        <column name="ContactUSI" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibilityQ" />
+    </set>
+
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibilityQ" table="StudentContactAssociationContactResponsibility" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="ContactResponsibilityDescriptorId" column="ContactResponsibilityDescriptorId" type="int" />
+      <key-many-to-one name="StudentContactAssociation">
+        <column name="ContactUSI" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="ContactResponsibilityDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.ContactResponsibilityDescriptorAggregate.EdFi.ContactResponsibilityDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ContactResponsibilityDescriptorId" />
+    </many-to-one>
+
+    <!-- Collections -->
 </class>
 
 
@@ -32860,6 +32917,16 @@
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPAggregate.EdFi.StudentIEPIDEAEventQ" />
     </set>
 
+    <set name="StudentIEPResponsibleContactAssociations" cascade="none" lazy="true">
+      <key>
+        <column name="EducationOrganizationId" />
+        <column name="IEPFinalizedDate" />
+        <column name="StudentIEPIdentifier" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ" />
+    </set>
+
     <set name="StudentIEPServiceDeliveries" cascade="none" lazy="true">
       <key>
         <column name="EducationOrganizationId" />
@@ -33144,6 +33211,58 @@
         <column name="EducationOrganizationId" />
         <column name="IDEAEventIdentifier" />
         <column name="IDEAEventTypeDescriptorId" />
+        <column name="StudentUSI" />
+    </many-to-one>
+
+    <!-- Collections -->
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ" table="StudentIEPResponsibleContactAssociation" lazy="false" discriminator-value="null">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="ContactResponsibilityBeginDate" column="ContactResponsibilityBeginDate" type="date" />
+      <key-property name="ContactResponsibilityDescriptorId" column="ContactResponsibilityDescriptorId" type="int" />
+      <key-property name="ContactUSI" column="ContactUSI" type="int" />
+      <key-property name="EducationOrganizationId" column="EducationOrganizationId" type="long" />
+      <key-property name="IEPFinalizedDate" column="IEPFinalizedDate" type="date" />
+      <key-property name="StudentIEPIdentifier" column="StudentIEPIdentifier" type="string" length="120" />
+      <key-property name="StudentUSI" column="StudentUSI" type="int" />
+    </composite-id>
+
+    <!-- Discriminator -->
+    <discriminator column="Discriminator" type="string" />
+
+    <!-- Optimistic locking for aggregate root -->
+    <version name="LastModifiedDate" column="LastModifiedDate" type="UtcDateTime" />
+
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+    <!-- Unique Guid-based identifier for aggregate root -->
+    <property name="Id" column="Id" type="guid" not-null="true" />
+    <property name="AggregateId" column="AggregateId" type="int" not-null="true" insert="false" update="false" />
+
+    <!-- Properties -->
+    <!-- Readonly property to surface the discriminator value -->
+    <property name="Discriminator" column="Discriminator" type="string" insert="false" update="false" />
+    <property name="ContactResponsibilityEndDate" column="ContactResponsibilityEndDate" type="date" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="Contact" class="EdFi.Ods.Entities.NHibernate.QueryModels.ContactAggregate.EdFi.ContactQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ContactUSI" />
+    </many-to-one>
+    <many-to-one name="ContactResponsibilityDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.ContactResponsibilityDescriptorAggregate.EdFi.ContactResponsibilityDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ContactResponsibilityDescriptorId" />
+    </many-to-one>
+    <many-to-one name="StudentIEP" class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentIEPAggregate.EdFi.StudentIEPQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="EducationOrganizationId" />
+        <column name="IEPFinalizedDate" />
+        <column name="StudentIEPIdentifier" />
         <column name="StudentUSI" />
     </many-to-one>
 
@@ -35923,6 +36042,7 @@
 
 
     <!-- Properties -->
+    <property name="DecimalResponse" column="DecimalResponse" type="decimal" />
     <property name="NumericResponse" column="NumericResponse" type="int" />
     <property name="TextResponse" column="TextResponse" type="string" length="2048" />
 

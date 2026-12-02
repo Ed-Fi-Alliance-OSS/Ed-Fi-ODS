@@ -2489,6 +2489,12 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     }
 
     [ExcludeFromCodeCoverage]
+    public class StudentIEPResponsibleContactAssociationCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.StudentIEPResponsibleContactAssociation.EdFi.StudentIEPResponsibleContactAssociation, Entities.NHibernate.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociation>
+    {
+        public StudentIEPResponsibleContactAssociationCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
     public class StudentIEPServiceDeliveryCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.StudentIEPServiceDelivery.EdFi.StudentIEPServiceDelivery, Entities.NHibernate.StudentIEPServiceDeliveryAggregate.EdFi.StudentIEPServiceDelivery>
     {
         public StudentIEPServiceDeliveryCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }

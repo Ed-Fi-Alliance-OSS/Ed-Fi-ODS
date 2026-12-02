@@ -259631,6 +259631,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentContactAssociationAggregate.EdFi
 
         public StudentContactAssociation()
         {
+            StudentContactAssociationContactResponsibilities = new HashSet<StudentContactAssociationContactResponsibility>();
             Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentContactAssociation>(this));
             AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentContactAssociation>());
         }
@@ -260081,6 +260082,60 @@ namespace EdFi.Ods.Entities.NHibernate.StudentContactAssociationAggregate.EdFi
         //=============================================================
         //                          Collections
         // -------------------------------------------------------------
+
+        private ICollection<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility> _studentContactAssociationContactResponsibilities;
+        private ICollection<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility> _studentContactAssociationContactResponsibilitiesCovariant;
+        [Key(19)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility>))]
+        public virtual ICollection<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility> StudentContactAssociationContactResponsibilities
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentContactAssociationContactResponsibilities is DeserializedPersistentGenericSet<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility> set)
+                {
+                    set.Reattach(this, "StudentContactAssociationContactResponsibilities");
+                }
+            
+                foreach (var item in _studentContactAssociationContactResponsibilities)
+                    if (item.StudentContactAssociation == null)
+                        item.StudentContactAssociation = this;
+                // -------------------------------------------------------------
+
+                return _studentContactAssociationContactResponsibilities;
+            }
+            set
+            {
+                _studentContactAssociationContactResponsibilities = value;
+                _studentContactAssociationContactResponsibilitiesCovariant = new CovariantCollectionAdapter<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility, Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility>(value);
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentContactAssociationContactResponsibility> Entities.Common.EdFi.IStudentContactAssociation.StudentContactAssociationContactResponsibilities
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                foreach (var item in _studentContactAssociationContactResponsibilities)
+                    if (item.StudentContactAssociation == null)
+                        item.StudentContactAssociation = this;
+                // -------------------------------------------------------------
+
+                return _studentContactAssociationContactResponsibilitiesCovariant;
+            }
+            set
+            {
+                StudentContactAssociationContactResponsibilities = new HashSet<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility>(value.Cast<Entities.NHibernate.StudentContactAssociationAggregate.EdFi.StudentContactAssociationContactResponsibility>());
+            }
+        }
+
         // -------------------------------------------------------------
 
         // Provide lookup property map
@@ -260174,6 +260229,289 @@ namespace EdFi.Ods.Entities.NHibernate.StudentContactAssociationAggregate.EdFi
             this.MapTo((Entities.Common.EdFi.IStudentContactAssociation) target, null);
         }
 
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentContactAssociationContactResponsibility table of the StudentContactAssociation aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentContactAssociationContactResponsibility : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentContactAssociationContactResponsibility, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentContactAssociationContactResponsibility()
+        {
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentContactAssociationContactResponsibility>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentContactAssociationContactResponsibility>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentContactAssociation StudentContactAssociation { get; set; }
+
+        Entities.Common.EdFi.IStudentContactAssociation IStudentContactAssociationContactResponsibility.StudentContactAssociation
+        {
+            get { return StudentContactAssociation; }
+            set { StudentContactAssociation = (StudentContactAssociation) value; }
+        }
+
+        [DomainSignature]
+        [Key(1)]
+        public virtual int ContactResponsibilityDescriptorId 
+        {
+            get
+            {
+                if (_contactResponsibilityDescriptorId == default(int))
+                {
+                    _contactResponsibilityDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("ContactResponsibilityDescriptor", _contactResponsibilityDescriptor);
+                }
+
+                return _contactResponsibilityDescriptorId;
+            } 
+            set
+            {
+                _contactResponsibilityDescriptorId = value;
+                _contactResponsibilityDescriptor = null;
+            }
+        }
+
+        private int _contactResponsibilityDescriptorId;
+        private string _contactResponsibilityDescriptor;
+
+        [IgnoreMember]
+        public virtual string ContactResponsibilityDescriptor
+        {
+            get
+            {
+                if (_contactResponsibilityDescriptor == null)
+                    _contactResponsibilityDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("ContactResponsibilityDescriptor", _contactResponsibilityDescriptorId);
+                    
+                return _contactResponsibilityDescriptor;
+            }
+            set
+            {
+                _contactResponsibilityDescriptor = value;
+                _contactResponsibilityDescriptorId = default(int);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentContactAssociation", "StudentContactAssociationContactResponsibility")]
+        [Key(2)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentContactAssociation", "StudentContactAssociationContactResponsibility")]
+        [Key(3)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "ContactResponsibilityDescriptor", new LookupColumnDetails { PropertyName = "ContactResponsibilityDescriptorId", LookupTypeName = "ContactResponsibilityDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentContactAssociation as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ContactResponsibilityDescriptorId", ContactResponsibilityDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentContactAssociationContactResponsibility)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentContactAssociationContactResponsibility) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentContactAssociation = (StudentContactAssociation) value;
+        }
     }
 }
 // Aggregate: StudentCTEProgramAssociation
@@ -283918,6 +284256,1009 @@ namespace EdFi.Ods.Entities.NHibernate.StudentIEPGoalAggregate.EdFi
         {
             StudentIEPGoal = (StudentIEPGoal) value;
         }
+    }
+}
+// Aggregate: StudentIEPResponsibleContactAssociation
+
+namespace EdFi.Ods.Entities.NHibernate.StudentIEPResponsibleContactAssociationAggregate.EdFi
+{
+    /// <summary>
+    /// Represents a read-only reference to the <see cref="StudentIEPResponsibleContactAssociation"/> entity.
+    /// </summary>
+    [MessagePackObject]
+    public class StudentIEPResponsibleContactAssociationReferenceData : IEntityReferenceData
+    {
+        private bool _trackLookupContext;
+        private Action<StudentIEPResponsibleContactAssociationReferenceData> _contextualValuesInitializer;
+        private bool _contextualValuesInitialized;
+
+        // Default constructor (used by NHibernate)
+        public StudentIEPResponsibleContactAssociationReferenceData() { }
+
+        // Constructor used for deferred initialization when the parent reference hasn't yet been initialized because we're falling back from stale serialized data to NHibernate hydration
+        public StudentIEPResponsibleContactAssociationReferenceData(Action<StudentIEPResponsibleContactAssociationReferenceData> contextualValuesInitializer)
+        {
+            _trackLookupContext = true;
+            _contextualValuesInitializer = contextualValuesInitializer;
+        }
+
+        // Constructor used for link support with Serialized Data feature
+        public StudentIEPResponsibleContactAssociationReferenceData(DateTime contextualContactResponsibilityBeginDate = default, int contextualContactResponsibilityDescriptorId = default, int contextualContactUSI = default, long contextualEducationOrganizationId = default, DateTime contextualIEPFinalizedDate = default, string contextualStudentIEPIdentifier = default, int contextualStudentUSI = default, bool trackLookupContext = true)
+        {
+            _trackLookupContext = trackLookupContext;
+    
+            // Assign supplied contextual values (values pre-determined from parent context)
+            _contactResponsibilityBeginDate = contextualContactResponsibilityBeginDate;
+            _contactResponsibilityDescriptorId = contextualContactResponsibilityDescriptorId;
+            _contactUSI = contextualContactUSI;
+            _educationOrganizationId = contextualEducationOrganizationId;
+            _iepFinalizedDate = contextualIEPFinalizedDate;
+            _studentIEPIdentifier = contextualStudentIEPIdentifier;
+            _studentUSI = contextualStudentUSI;
+
+            _contextualValuesInitialized = true;
+        }
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Guid? _id;
+
+        /// <summary>
+        /// The id of the referenced entity (used as the resource identifier in the API).
+        /// </summary>
+        [Key(0)]
+        public virtual Guid? Id
+        {
+            get => _id;
+            set
+            {
+                _id = value;
+
+                if (_trackLookupContext || (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled))
+                {
+                    // If explicitly setting this to a non-value, it needs to be resolved.
+                    if (value == default(Guid) || value == null)
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+            }
+        }
+
+        private DateTime _contactResponsibilityBeginDate;
+
+        [Key(1)]
+        public virtual DateTime ContactResponsibilityBeginDate
+        {
+            get { EnsureContextualValuesInitialized(); return _contactResponsibilityBeginDate; }
+            set
+            {
+                var originalValue = _contactResponsibilityBeginDate;
+                _contactResponsibilityBeginDate = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private int _contactResponsibilityDescriptorId;
+
+        [Key(2)]
+        public virtual int ContactResponsibilityDescriptorId
+        {
+            get { EnsureContextualValuesInitialized(); return _contactResponsibilityDescriptorId; }
+            set
+            {
+                var originalValue = _contactResponsibilityDescriptorId;
+                _contactResponsibilityDescriptorId = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private int _contactUSI;
+
+        [Key(3)]
+        public virtual int ContactUSI
+        {
+            get { EnsureContextualValuesInitialized(); return _contactUSI; }
+            set
+            {
+                var originalValue = _contactUSI;
+                _contactUSI = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private long _educationOrganizationId;
+
+        [Key(4)]
+        public virtual long EducationOrganizationId
+        {
+            get { EnsureContextualValuesInitialized(); return _educationOrganizationId; }
+            set
+            {
+                var originalValue = _educationOrganizationId;
+                _educationOrganizationId = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private DateTime _iepFinalizedDate;
+
+        [Key(5)]
+        public virtual DateTime IEPFinalizedDate
+        {
+            get { EnsureContextualValuesInitialized(); return _iepFinalizedDate; }
+            set
+            {
+                var originalValue = _iepFinalizedDate;
+                _iepFinalizedDate = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private string _studentIEPIdentifier;
+
+        [Key(6)]
+        public virtual string StudentIEPIdentifier
+        {
+            get { EnsureContextualValuesInitialized(); return _studentIEPIdentifier; }
+            set
+            {
+                var originalValue = _studentIEPIdentifier;
+                _studentIEPIdentifier = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private int _studentUSI;
+
+        [Key(7)]
+        public virtual int StudentUSI
+        {
+            get { EnsureContextualValuesInitialized(); return _studentUSI; }
+            set
+            {
+                var originalValue = _studentUSI;
+                _studentUSI = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+
+        private void EnsureContextualValuesInitialized()
+        {
+            if (!_contextualValuesInitialized && _contextualValuesInitializer != null)
+            {
+                _contextualValuesInitializer(this);
+                _contextualValuesInitialized = true;
+            }
+        }
+
+        public virtual bool IsFullyDefined()
+        {
+            return
+                _contactResponsibilityBeginDate != default
+                            && _contactResponsibilityDescriptorId != default
+                            && _contactUSI != default
+                            && _educationOrganizationId != default
+                            && _iepFinalizedDate != default
+                            && _studentIEPIdentifier != default
+                            && _studentUSI != default
+            ;
+        }
+
+        /// <summary>
+        /// Gets and sets the discriminator value which identifies the concrete sub-type of the referenced entity
+        /// when that entity has been derived; otherwise <b>null</b>.
+        /// </summary>
+        [Key(8)]
+        public virtual string Discriminator { get; set; }
+
+        private static FullName _fullName = new FullName("edfi", "StudentIEPResponsibleContactAssociation"); 
+        FullName IEntityReferenceData.FullName { get => _fullName; }
+    
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ContactResponsibilityBeginDate", ContactResponsibilityBeginDate);
+            keyValues.Add("ContactResponsibilityDescriptorId", ContactResponsibilityDescriptorId);
+            keyValues.Add("ContactUSI", ContactUSI);
+            keyValues.Add("EducationOrganizationId", EducationOrganizationId);
+            keyValues.Add("IEPFinalizedDate", IEPFinalizedDate);
+            keyValues.Add("StudentIEPIdentifier", StudentIEPIdentifier);
+            keyValues.Add("StudentUSI", StudentUSI);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                    return false;
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                hashCode.Add(entry.Value);
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+    }
+
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentIEPResponsibleContactAssociation table of the StudentIEPResponsibleContactAssociation aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentIEPResponsibleContactAssociation : AggregateRootWithCompositeKey,
+        Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentIEPResponsibleContactAssociation()
+        {
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentIEPResponsibleContactAssociation>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentIEPResponsibleContactAssociation>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        private NHibernate.ContactAggregate.EdFi.ContactReferenceData _contactReferenceData;
+
+        private bool ContactReferenceDataIsProxied()
+        {
+            return _contactReferenceData != null 
+                && _contactReferenceData.GetType() != typeof(NHibernate.ContactAggregate.EdFi.ContactReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.ContactAggregate.EdFi.ContactReferenceData ContactReferenceData
+        {
+            get => _contactReferenceData;
+            set
+            {
+                _contactReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !ContactReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(6)]
+        public virtual NHibernate.ContactAggregate.EdFi.ContactReferenceData ContactSerializedReferenceData { get => _contactSerializedReferenceData; set { if (value != null) _contactSerializedReferenceData = value; } }
+        private NHibernate.ContactAggregate.EdFi.ContactReferenceData _contactSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the Contact discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.ContactDiscriminator
+        {
+            get
+            {
+                return ContactReferenceDataIsProxied()
+                    ? (ContactSerializedReferenceData ?? ContactReferenceData)?.Discriminator
+                    : (ContactReferenceData ?? ContactSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the Contact resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.ContactResourceId
+        {
+            get
+            {
+                return ContactReferenceDataIsProxied()
+                    ? (ContactSerializedReferenceData ?? ContactReferenceData)?.Id
+                    : (ContactReferenceData ?? ContactSerializedReferenceData)?.Id;
+            }
+            set { if (ContactSerializedReferenceData?.IsFullyDefined() == true) ContactSerializedReferenceData.Id = value; }
+        }
+
+        private NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData _studentIEPReferenceData;
+
+        private bool StudentIEPReferenceDataIsProxied()
+        {
+            return _studentIEPReferenceData != null 
+                && _studentIEPReferenceData.GetType() != typeof(NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData StudentIEPReferenceData
+        {
+            get => _studentIEPReferenceData;
+            set
+            {
+                _studentIEPReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !StudentIEPReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(7)]
+        public virtual NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData StudentIEPSerializedReferenceData { get => _studentIEPSerializedReferenceData; set { if (value != null) _studentIEPSerializedReferenceData = value; } }
+        private NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData _studentIEPSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the StudentIEP discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentIEPDiscriminator
+        {
+            get
+            {
+                return StudentIEPReferenceDataIsProxied()
+                    ? (StudentIEPSerializedReferenceData ?? StudentIEPReferenceData)?.Discriminator
+                    : (StudentIEPReferenceData ?? StudentIEPSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the StudentIEP resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation.StudentIEPResourceId
+        {
+            get
+            {
+                return StudentIEPReferenceDataIsProxied()
+                    ? (StudentIEPSerializedReferenceData ?? StudentIEPReferenceData)?.Id
+                    : (StudentIEPReferenceData ?? StudentIEPSerializedReferenceData)?.Id;
+            }
+            set { if (StudentIEPSerializedReferenceData?.IsFullyDefined() == true) StudentIEPSerializedReferenceData.Id = value; }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [Key(8)]
+        public virtual DateTime ContactResponsibilityBeginDate 
+        {
+            get { return _contactResponsibilityBeginDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _contactResponsibilityBeginDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _contactResponsibilityBeginDate;
+
+        [DomainSignature]
+        [Key(9)]
+        public virtual int ContactResponsibilityDescriptorId 
+        {
+            get
+            {
+                if (_contactResponsibilityDescriptorId == default(int))
+                {
+                    _contactResponsibilityDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("ContactResponsibilityDescriptor", _contactResponsibilityDescriptor);
+                }
+
+                return _contactResponsibilityDescriptorId;
+            } 
+            set
+            {
+                _contactResponsibilityDescriptorId = value;
+                _contactResponsibilityDescriptor = null;
+            }
+        }
+
+        private int _contactResponsibilityDescriptorId;
+        private string _contactResponsibilityDescriptor;
+
+        [IgnoreMember]
+        public virtual string ContactResponsibilityDescriptor
+        {
+            get
+            {
+                if (_contactResponsibilityDescriptor == null)
+                    _contactResponsibilityDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("ContactResponsibilityDescriptor", _contactResponsibilityDescriptorId);
+                    
+                return _contactResponsibilityDescriptor;
+            }
+            set
+            {
+                _contactResponsibilityDescriptor = value;
+                _contactResponsibilityDescriptorId = default(int);
+            }
+        }
+
+        [Display(Name="ContactUniqueId")][DomainSignature]
+        [Key(10)]
+        public virtual int ContactUSI 
+        {
+            get
+            {
+                if (_contactUSI == default(int) && _contactUniqueId != null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Contact", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_contactUniqueId, out var usi))
+                    {
+                        _contactUSI = usi;
+
+                        if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                        {
+                            ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                            ContactSerializedReferenceData.ContactUSI = _contactUSI;
+                        }
+                    }
+                }
+
+                return _contactUSI;
+            } 
+            set
+            {
+                _contactUSI = value;
+                GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().AddLookup("Contact", value);
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                    ContactSerializedReferenceData.ContactUSI = value;
+                }
+            }
+        }
+
+        private int _contactUSI;
+        private string _contactUniqueId;
+
+        [IgnoreMember]
+        public virtual string ContactUniqueId
+        {
+            get
+            {
+                if (_contactUniqueId == null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().UniqueIdByUsiByPersonType.TryGetValue("Contact", out var uniqueIdByUsi)
+                        && uniqueIdByUsi.TryGetValue(_contactUSI, out var uniqueId))
+                    {
+                        _contactUniqueId = uniqueId;
+                    }
+                }
+
+                return _contactUniqueId;
+            }
+            set
+            {
+                if (_contactUniqueId != value)
+                        _contactUSI = default(int);
+
+                _contactUniqueId = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Contact", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_contactUniqueId, out var usi))
+                    {
+                        ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                        ContactSerializedReferenceData.ContactUSI = usi;
+                    }
+                }
+            }
+        }
+
+        [DomainSignature]
+        [Key(11)]
+        public virtual long EducationOrganizationId 
+        {
+            get => _educationOrganizationId;
+            set
+            {
+                _educationOrganizationId = value;
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                    StudentIEPSerializedReferenceData.EducationOrganizationId = value;
+                }
+            }
+        }
+
+        private long _educationOrganizationId;
+
+        [DomainSignature]
+        [Key(12)]
+        public virtual DateTime IEPFinalizedDate 
+        {
+            get { return _iepFinalizedDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set
+            {
+                _iepFinalizedDate = new DateTime(value.Year, value.Month, value.Day);
+
+                if (_iepFinalizedDate != default && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                    StudentIEPSerializedReferenceData.IEPFinalizedDate = _iepFinalizedDate;
+                }
+            }
+        }
+
+        private DateTime _iepFinalizedDate;
+
+        [DomainSignature]
+        [Key(13)]
+        public virtual string StudentIEPIdentifier 
+        {
+            get => _studentIEPIdentifier;
+            set
+            {
+                _studentIEPIdentifier = value;
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                    StudentIEPSerializedReferenceData.StudentIEPIdentifier = value;
+                }
+            }
+        }
+
+        private string _studentIEPIdentifier;
+
+        [Display(Name="StudentUniqueId")][DomainSignature]
+        [Key(14)]
+        public virtual int StudentUSI 
+        {
+            get
+            {
+                if (_studentUSI == default(int) && _studentUniqueId != null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Student", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_studentUniqueId, out var usi))
+                    {
+                        _studentUSI = usi;
+
+                        if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                        {
+                            StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                            StudentIEPSerializedReferenceData.StudentUSI = _studentUSI;
+                        }
+                    }
+                }
+
+                return _studentUSI;
+            } 
+            set
+            {
+                _studentUSI = value;
+                GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().AddLookup("Student", value);
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                    StudentIEPSerializedReferenceData.StudentUSI = value;
+                }
+            }
+        }
+
+        private int _studentUSI;
+        private string _studentUniqueId;
+
+        [IgnoreMember]
+        public virtual string StudentUniqueId
+        {
+            get
+            {
+                if (_studentUniqueId == null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().UniqueIdByUsiByPersonType.TryGetValue("Student", out var uniqueIdByUsi)
+                        && uniqueIdByUsi.TryGetValue(_studentUSI, out var uniqueId))
+                    {
+                        _studentUniqueId = uniqueId;
+                    }
+                }
+
+                return _studentUniqueId;
+            }
+            set
+            {
+                if (_studentUniqueId != value)
+                        _studentUSI = default(int);
+
+                _studentUniqueId = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Student", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_studentUniqueId, out var usi))
+                    {
+                        StudentIEPSerializedReferenceData ??= new NHibernate.StudentIEPAggregate.EdFi.StudentIEPReferenceData(trackLookupContext: true);
+                        StudentIEPSerializedReferenceData.StudentUSI = usi;
+                    }
+                }
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(15)]
+        public virtual DateTime? ContactResponsibilityEndDate 
+        {
+            get { return _contactResponsibilityEndDate; }
+            set 
+            { 
+                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+                if(value == null)
+                {
+                    _contactResponsibilityEndDate = null;
+                } else
+                {
+                    var given = (DateTime) value;
+                    _contactResponsibilityEndDate = new DateTime(given.Year, given.Month, given.Day);
+                }
+            }
+        }
+
+        private DateTime? _contactResponsibilityEndDate;
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentIEPResponsibleContactAssociation", "StudentIEPResponsibleContactAssociation")]
+        [Key(16)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentIEPResponsibleContactAssociation", "StudentIEPResponsibleContactAssociation")]
+        [Key(17)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "ContactResponsibilityDescriptor", new LookupColumnDetails { PropertyName = "ContactResponsibilityDescriptorId", LookupTypeName = "ContactResponsibilityDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ContactResponsibilityBeginDate", ContactResponsibilityBeginDate);
+            keyValues.Add("ContactResponsibilityDescriptorId", ContactResponsibilityDescriptorId);
+            keyValues.Add("ContactUSI", ContactUSI);
+            keyValues.Add("EducationOrganizationId", EducationOrganizationId);
+            keyValues.Add("IEPFinalizedDate", IEPFinalizedDate);
+            keyValues.Add("StudentIEPIdentifier", StudentIEPIdentifier);
+            keyValues.Add("StudentUSI", StudentUSI);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation) target, null);
+        }
+
     }
 }
 // Aggregate: StudentIEPServiceDelivery
@@ -320312,10 +321653,14 @@ namespace EdFi.Ods.Entities.NHibernate.SurveyQuestionResponseAggregate.EdFi
         //                          Properties
         // -------------------------------------------------------------
         [Key(2)]
+        public virtual decimal? DecimalResponse { get => _decimalResponse; set { _decimalResponse = value; } }
+        private decimal? _decimalResponse;
+
+        [Key(3)]
         public virtual int? NumericResponse { get => _numericResponse; set { _numericResponse = value; } }
         private int? _numericResponse;
 
-        [Key(3)]
+        [Key(4)]
         public virtual string TextResponse { get => _textResponse; set { _textResponse = value; } }
         private string _textResponse;
 
@@ -320332,7 +321677,7 @@ namespace EdFi.Ods.Entities.NHibernate.SurveyQuestionResponseAggregate.EdFi
         private IDictionary _extensions;
 
         [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "SurveyQuestionResponse", "SurveyQuestionResponseValue")]
-        [Key(4)]
+        [Key(5)]
         public IDictionary Extensions
         {
             get 
@@ -320373,7 +321718,7 @@ namespace EdFi.Ods.Entities.NHibernate.SurveyQuestionResponseAggregate.EdFi
         private IDictionary _aggregateExtensions;
 
         [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "SurveyQuestionResponse", "SurveyQuestionResponseValue")]
-        [Key(5)]
+        [Key(6)]
         public IDictionary AggregateExtensions
         { 
             get
