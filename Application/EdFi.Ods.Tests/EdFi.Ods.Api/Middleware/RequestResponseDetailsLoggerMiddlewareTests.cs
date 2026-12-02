@@ -79,7 +79,12 @@ public class RequestResponseDetailsLoggerMiddlewareTests
     private RequestResponseDetailsLoggerMiddleware CreateMiddleware(int logRequestResponseContentForMinutes = 10)
     {
         var connectionStringProvider = A.Fake<IOdsDatabaseConnectionStringProvider>();
-        A.CallTo(() => connectionStringProvider.GetConnectionString()).ReturnsLazily(() => _currentOdsConnectionString.Value);
+
+        // Like the real provider, it throws when there is no ODS instance in context
+        A.CallTo(() => connectionStringProvider.GetConnectionString())
+            .ReturnsLazily(
+                () => _currentOdsConnectionString.Value
+                    ?? throw new InvalidOperationException("The ODS instance has not been set in the current context."));
 
         return new RequestResponseDetailsLoggerMiddleware(
             new ReverseProxySettings(false, null, null),
@@ -92,7 +97,8 @@ public class RequestResponseDetailsLoggerMiddlewareTests
         RequestResponseDetailsLoggerMiddleware middleware,
         string odsConnectionString,
         string requestBody,
-        Func<Task> whileProcessing = null)
+        Func<Task> whileProcessing = null,
+        int statusCode = StatusCodes.Status201Created)
     {
         _currentOdsConnectionString.Value = odsConnectionString;
 
@@ -113,12 +119,17 @@ public class RequestResponseDetailsLoggerMiddlewareTests
                     await whileProcessing();
                 }
 
-                ctx.Response.StatusCode = StatusCodes.Status201Created;
+                ctx.Response.StatusCode = statusCode;
+
+                if (statusCode == StatusCodes.Status500InternalServerError)
+                {
+                    ctx.Items["Exception"] = new Exception("Unexpected error");
+                }
             });
     }
 
     [Test]
-    public async Task Concurrent_requests_to_different_ODS_instances_are_logged_to_their_own_databases()
+    public async Task A_request_that_completes_while_another_is_running_is_logged_to_its_own_database()
     {
         UseContentAppender(bufferSize: 1);
         var middleware = CreateMiddleware();
@@ -151,6 +162,91 @@ public class RequestResponseDetailsLoggerMiddlewareTests
                 ("Database=EdFi_Ods_A", "student from instance A")
             ],
             ignoreOrder: true);
+    }
+
+    [Test]
+    public async Task A_request_waits_while_another_request_points_the_appender_at_its_database_and_writes_its_entry()
+    {
+        UseContentAppender(bufferSize: 1);
+        var middleware = CreateMiddleware();
+
+        // Hold the first request after the appender has been pointed at its database, before its entry is written
+        using var firstRequestActivated = new ManualResetEventSlim();
+        using var releaseFirstRequest = new ManualResetEventSlim();
+        _appender.BlockNextActivation(firstRequestActivated, releaseFirstRequest);
+
+        var firstRequest = Task.Run(() => SendRequest(middleware, "Database=EdFi_Ods_A", "student from instance A"));
+        firstRequestActivated.Wait(TimeSpan.FromSeconds(10)).ShouldBeTrue();
+
+        var secondRequest = Task.Run(() => SendRequest(middleware, "Database=EdFi_Ods_B", "student from instance B"));
+
+        // Without the lock, the second request would point the appender at its own database now, and the first
+        // request's entry would be written there
+        (await Task.WhenAny(secondRequest, Task.Delay(TimeSpan.FromMilliseconds(500)))).ShouldNotBe(secondRequest);
+        _appender.ConnectionsCreated.ShouldBe(["Database=EdFi_Ods_A"]);
+
+        releaseFirstRequest.Set();
+        await Task.WhenAll(firstRequest, secondRequest);
+
+        _appender.Written.ShouldBe(
+            [
+                ("Database=EdFi_Ods_A", "student from instance A"),
+                ("Database=EdFi_Ods_B", "student from instance B")
+            ]);
+    }
+
+    [TestCase(StatusCodes.Status400BadRequest)]
+    [TestCase(StatusCodes.Status500InternalServerError)]
+    public async Task Failed_requests_are_logged_to_their_own_databases(int statusCode)
+    {
+        UseContentAppender(bufferSize: 1);
+        var middleware = CreateMiddleware();
+
+        await SendRequest(middleware, "Database=EdFi_Ods_A", "student from instance A", statusCode: statusCode);
+        await SendRequest(middleware, "Database=EdFi_Ods_B", "student from instance B", statusCode: statusCode);
+
+        _appender.Written.ShouldBe(
+            [
+                ("Database=EdFi_Ods_A", "student from instance A"),
+                ("Database=EdFi_Ods_B", "student from instance B")
+            ]);
+    }
+
+    [Test]
+    public async Task Without_an_ODS_instance_in_context_nothing_is_written_and_a_warning_is_logged()
+    {
+        UseContentAppender(bufferSize: 1);
+        var middleware = CreateMiddleware();
+        _middlewareLogAppender.Clear();
+
+        await Should.NotThrowAsync(() => SendRequest(middleware, odsConnectionString: null, "student"));
+
+        _appender.Written.ShouldBeEmpty();
+
+        var warning = _middlewareLogAppender.GetEvents().ShouldHaveSingleItem();
+        warning.Level.ShouldBe(Level.Warn);
+        warning.ExceptionObject.ShouldBeOfType<InvalidOperationException>();
+        warning.RenderedMessage.ShouldNotContain("student");
+    }
+
+    [Test]
+    public void The_appender_reconnects_after_a_failed_connection()
+    {
+        UseContentAppender(bufferSize: 1);
+
+        CreateMiddleware();
+
+        _appender.ReconnectOnError.ShouldBeTrue();
+    }
+
+    [Test]
+    public void A_warning_is_logged_when_content_logging_is_enabled_but_the_database_appender_is_not_configured()
+    {
+        CreateMiddleware(logRequestResponseContentForMinutes: 15);
+
+        var warning = _middlewareLogAppender.GetEvents().ShouldHaveSingleItem();
+        warning.Level.ShouldBe(Level.Warn);
+        warning.RenderedMessage.ShouldContain("will not be logged");
     }
 
     [Test]
@@ -199,7 +295,7 @@ public class RequestResponseDetailsLoggerMiddlewareTests
 
         var warning = _middlewareLogAppender.GetEvents().ShouldHaveSingleItem();
         warning.Level.ShouldBe(Level.Warn);
-        warning.RenderedMessage.ShouldContain("15 minutes");
+        warning.RenderedMessage.ShouldContain("15 minutes, until");
         warning.RenderedMessage.ShouldContain("ODS database");
     }
 
@@ -235,6 +331,23 @@ public class RequestResponseDetailsLoggerMiddlewareTests
         public List<(string ConnectionString, string RequestBody)> Written { get; } = new();
 
         public List<string> ConnectionsCreated { get; } = new();
+
+        private (ManualResetEventSlim Activated, ManualResetEventSlim Release)? _nextActivationBlock;
+
+        public void BlockNextActivation(ManualResetEventSlim activated, ManualResetEventSlim release)
+            => _nextActivationBlock = (activated, release);
+
+        public override void ActivateOptions()
+        {
+            base.ActivateOptions();
+
+            if (_nextActivationBlock is { } block)
+            {
+                _nextActivationBlock = null;
+                block.Activated.Set();
+                block.Release.Wait(TimeSpan.FromSeconds(10));
+            }
+        }
 
         protected override Type ResolveConnectionType() => typeof(RecordingConnection);
 
