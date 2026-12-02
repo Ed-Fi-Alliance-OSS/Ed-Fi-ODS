@@ -414,6 +414,7 @@
 <node id="/ed-fi/studentIdentificationCodes"/>
 <node id="/ed-fi/studentIdentificationSystemDescriptors"/>
 <node id="/ed-fi/studentIEPGoals"/>
+<node id="/ed-fi/studentIEPResponsibleContactAssociations"/>
 <node id="/ed-fi/studentIEPs"/>
 <node id="/ed-fi/studentIEPServiceDeliveries"/>
 <node id="/ed-fi/studentIEPServicePrescriptions"/>
@@ -775,9 +776,12 @@
 <edge source="/ed-fi/competencyLevelDescriptors" target="/ed-fi/studentGradebookEntries"/>
 <edge source="/ed-fi/competencyObjectives" target="/ed-fi/studentCompetencyObjectives"/>
 <edge source="/ed-fi/contactIdentificationSystemDescriptors" target="/ed-fi/contactIdentificationCodes"/>
+<edge source="/ed-fi/contactResponsibilityDescriptors" target="/ed-fi/studentContactAssociations"/>
+<edge source="/ed-fi/contactResponsibilityDescriptors" target="/ed-fi/studentIEPResponsibleContactAssociations"/>
 <edge source="/ed-fi/contactResponsibilityDescriptors" target="/ed-fi/studentSpecialEducationProgramAssociations"/>
 <edge source="/ed-fi/contacts" target="/ed-fi/studentContactAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/contactIdentificationCodes"/>
+<edge source="/ed-fi/contacts#Retry" target="/ed-fi/studentIEPResponsibleContactAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/studentSpecialEducationProgramAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/surveyResponses"/>
 <edge source="/ed-fi/contentClassDescriptors" target="/ed-fi/educationContents"/>
@@ -1961,6 +1965,7 @@
 <edge source="/ed-fi/studentHomelessProgramAssociations" target="/ed-fi/studentCompetencyObjectives"/>
 <edge source="/ed-fi/studentIdentificationSystemDescriptors" target="/ed-fi/studentIdentificationCodes"/>
 <edge source="/ed-fi/studentIEPs" target="/ed-fi/studentIEPGoals"/>
+<edge source="/ed-fi/studentIEPs" target="/ed-fi/studentIEPResponsibleContactAssociations"/>
 <edge source="/ed-fi/studentIEPs" target="/ed-fi/studentIEPServiceDeliveries"/>
 <edge source="/ed-fi/studentIEPs" target="/ed-fi/studentIEPServicePrescriptions"/>
 <edge source="/ed-fi/studentIEPServicePrescriptions" target="/ed-fi/studentIEPServiceDeliveries"/>
