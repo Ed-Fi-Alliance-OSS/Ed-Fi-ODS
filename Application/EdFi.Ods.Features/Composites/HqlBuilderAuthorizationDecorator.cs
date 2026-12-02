@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using EdFi.Common;
 using EdFi.Ods.Common.Constants;
 using EdFi.Ods.Common.Models.Domain;
@@ -182,9 +183,9 @@ namespace EdFi.Ods.Features.Composites
         /// </summary>
         /// <param name="processorContext"></param>
         /// <param name="builderContext">The builder context.</param>
-        public void ApplyRootResource(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
+        public Task ApplyRootResourceAsync(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
         {
-            _next.ApplyRootResource(processorContext, builderContext);
+            return _next.ApplyRootResourceAsync(processorContext, builderContext);
         }
 
         /// <summary>
