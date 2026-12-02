@@ -86,11 +86,12 @@ public class JwtTokenValidationParametersFactoryTests
             .ClockSkew.ShouldBe(TimeSpan.FromSeconds(30));
     }
 
-    [Test]
-    public void Clock_skew_comes_from_the_setting()
+    [TestCase(0)]
+    [TestCase(120)]
+    public void Clock_skew_comes_from_the_setting(int clockSkewSeconds)
     {
-        JwtTokenValidationParametersFactory.Create(CreateJwtSettings(clockSkewSeconds: 0), _key)
-            .ClockSkew.ShouldBe(TimeSpan.Zero);
+        JwtTokenValidationParametersFactory.Create(CreateJwtSettings(clockSkewSeconds), _key)
+            .ClockSkew.ShouldBe(TimeSpan.FromSeconds(clockSkewSeconds));
     }
 
     [Test]
@@ -124,6 +125,15 @@ public class JwtTokenValidationParametersFactoryTests
         var token = CreateToken(DateTime.UtcNow.AddSeconds(5), DateTime.UtcNow.AddMinutes(30));
 
         IsValid(token, CreateJwtSettings()).ShouldBeTrue();
+    }
+
+    [Test]
+    public void A_token_issued_by_a_server_whose_clock_is_two_minutes_ahead_is_rejected_with_the_default_clock_skew()
+    {
+        // The library's 5 minute default would accept it
+        var token = CreateToken(DateTime.UtcNow.AddMinutes(2), DateTime.UtcNow.AddMinutes(30));
+
+        IsValid(token, CreateJwtSettings()).ShouldBeFalse();
     }
 
     [Test]
