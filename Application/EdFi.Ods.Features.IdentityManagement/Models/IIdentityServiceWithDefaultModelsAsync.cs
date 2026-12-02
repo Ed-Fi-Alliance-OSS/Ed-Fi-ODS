@@ -9,5 +9,9 @@ namespace EdFi.Ods.Features.IdentityManagement.Models;
 /// Defines an interface that closes the generic types of the <see cref="IIdentityServiceAsync{TSearchRequest,TSearchResponse,TIdentityResponse}" />
 /// with the default Identities request/response models.
 /// </summary>
+/// <remarks>
+/// Implementations are responsible for authorizing every operation against the caller. See the remarks on
+/// <see cref="IIdentityServiceAsync{TSearchRequest,TSearchResponse,TIdentityResponse}" />.
+/// </remarks>
 public interface IIdentityServiceWithDefaultModelsAsync
     : IIdentityServiceAsync<IdentitySearchRequest, IdentitySearchResponse<IdentityResponse>, IdentityResponse> { };
