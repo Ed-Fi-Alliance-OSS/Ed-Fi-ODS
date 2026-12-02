@@ -5264,6 +5264,12 @@ COMMENT ON COLUMN edfi.StudentContactAssociation.LivesWith IS 'Indicator of whet
 COMMENT ON COLUMN edfi.StudentContactAssociation.PrimaryContactStatus IS 'Indicator of whether the person is a primary contact for the student.';
 COMMENT ON COLUMN edfi.StudentContactAssociation.RelationDescriptorId IS 'The nature of an individual''s relationship to a student, primarily used to capture family relationships.';
 
+-- Extended Properties [edfi].[StudentContactAssociationContactResponsibility] --
+COMMENT ON TABLE edfi.StudentContactAssociationContactResponsibility IS 'Defines the type of responsibility a contact has for a specific student.';
+COMMENT ON COLUMN edfi.StudentContactAssociationContactResponsibility.ContactUSI IS 'A unique alphanumeric code assigned to a contact.';
+COMMENT ON COLUMN edfi.StudentContactAssociationContactResponsibility.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentContactAssociationContactResponsibility.ContactResponsibilityDescriptorId IS 'Defines the type of responsibility a contact has for a specific student.';
+
 -- Extended Properties [edfi].[StudentCTEProgramAssociation] --
 COMMENT ON TABLE edfi.StudentCTEProgramAssociation IS 'This association represents the career and technical education (CTE) program that a student participates in. The association is a subclass of the GeneralStudentProgramAssociation specifically designed for CTE programs.';
 COMMENT ON COLUMN edfi.StudentCTEProgramAssociation.BeginDate IS 'The earliest date the student is involved with the program. Typically, this is the date the student becomes eligible for the program.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
@@ -5742,6 +5748,17 @@ COMMENT ON COLUMN edfi.StudentIEPIDEAEvent.StudentIEPIdentifier IS 'A unique ide
 COMMENT ON COLUMN edfi.StudentIEPIDEAEvent.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentIEPIDEAEvent.IDEAEventIdentifier IS '	A unique identifier for the event record as assigned by the provider of IEP services.';
 COMMENT ON COLUMN edfi.StudentIEPIDEAEvent.IDEAEventTypeDescriptorId IS 'The specific legal step, procedure, or standard event milestone captured as part of IDEA compliance requirements.';
+
+-- Extended Properties [edfi].[StudentIEPResponsibleContactAssociation] --
+COMMENT ON TABLE edfi.StudentIEPResponsibleContactAssociation IS 'EARLY ACCESS: This association relates a contact to a student''s Individualized Education Program (IEP) and identifies the responsibility the contact has for the student, effective beginning on a specific date.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.ContactResponsibilityBeginDate IS 'The date on which the specific contact responsibility for the student IEP becomes effective. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.ContactResponsibilityDescriptorId IS 'Defines the type of responsibility a contact has for a specific student IEP. Examples include: IDEA Parent';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.ContactUSI IS 'A unique alphanumeric code assigned to a contact.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.IEPFinalizedDate IS 'The date the IEP was finalized. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.StudentIEPIdentifier IS 'A unique identifier assigned by the provider or source system of IEP services.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentIEPResponsibleContactAssociation.ContactResponsibilityEndDate IS 'The date on which the specific contact responsibility for the student IEP ends. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 
 -- Extended Properties [edfi].[StudentIEPServiceDelivery] --
 COMMENT ON TABLE edfi.StudentIEPServiceDelivery IS 'EARLY ACCESS: Services delivered to a student as prescribed by their Individual Education Program (IEP).';
@@ -6575,6 +6592,7 @@ COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.QuestionCode IS 'The identify
 COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.SurveyIdentifier IS 'The unique survey identifier from the survey tool.';
 COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.SurveyResponseIdentifier IS 'The identifier of the survey typically from the survey application.';
 COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.SurveyQuestionResponseValueIdentifier IS 'Primary key for the response value; a unique, usually sequential numeric value for a collection of responses, or potentially the value of NumericResponse for a single response.';
+COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.DecimalResponse IS 'A decimal response to the question.';
 COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.NumericResponse IS 'A numeric response to the question.';
 COMMENT ON COLUMN edfi.SurveyQuestionResponseValue.TextResponse IS 'A text response to the question.';
 

@@ -583,6 +583,10 @@ CREATE SEQUENCE [edfi].[StudentIEPGoal_AggSeq] START WITH -2147483648 INCREMENT 
 ALTER TABLE [edfi].[StudentIEPGoal] ADD AggregateId int NOT NULL DEFAULT NEXT VALUE FOR [edfi].[StudentIEPGoal_AggSeq], AggregateData varbinary(8000);
 CREATE INDEX [IX_StudentIEPGoal_AggregateId] ON [edfi].[StudentIEPGoal] (AggregateId);
 
+CREATE SEQUENCE [edfi].[StudentIEPResponsibleContactAssociation_AggSeq] START WITH -2147483648 INCREMENT BY 1;
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD AggregateId int NOT NULL DEFAULT NEXT VALUE FOR [edfi].[StudentIEPResponsibleContactAssociation_AggSeq], AggregateData varbinary(8000);
+CREATE INDEX [IX_StudentIEPResponsibleContactAssociation_AggregateId] ON [edfi].[StudentIEPResponsibleContactAssociation] (AggregateId);
+
 CREATE SEQUENCE [edfi].[StudentIEPServiceDelivery_AggSeq] START WITH -2147483648 INCREMENT BY 1;
 ALTER TABLE [edfi].[StudentIEPServiceDelivery] ADD AggregateId int NOT NULL DEFAULT NEXT VALUE FOR [edfi].[StudentIEPServiceDelivery_AggSeq], AggregateData varbinary(8000);
 CREATE INDEX [IX_StudentIEPServiceDelivery_AggregateId] ON [edfi].[StudentIEPServiceDelivery] (AggregateId);

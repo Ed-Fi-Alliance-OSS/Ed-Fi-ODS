@@ -293,6 +293,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS UX_d153ae_Id ON edfi.StudentIEP(Id);
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_5453a5_Id ON edfi.StudentIEPGoal(Id);
 
+CREATE UNIQUE INDEX IF NOT EXISTS UX_56367c_Id ON edfi.StudentIEPResponsibleContactAssociation(Id);
+
 CREATE UNIQUE INDEX IF NOT EXISTS UX_524fcd_Id ON edfi.StudentIEPServiceDelivery(Id);
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_d0ad1a_Id ON edfi.StudentIEPServicePrescription(Id);

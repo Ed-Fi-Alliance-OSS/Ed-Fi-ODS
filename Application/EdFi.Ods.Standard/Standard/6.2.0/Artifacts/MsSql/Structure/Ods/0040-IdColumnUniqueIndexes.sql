@@ -1019,6 +1019,13 @@ BEGIN TRANSACTION
 COMMIT
 
 BEGIN TRANSACTION
+    IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentIEPResponsibleContactAssociation') AND name = N'UX_StudentIEPResponsibleContactAssociation_Id')
+    CREATE UNIQUE NONCLUSTERED INDEX UX_StudentIEPResponsibleContactAssociation_Id ON [edfi].[StudentIEPResponsibleContactAssociation]
+    (Id) WITH (PAD_INDEX = ON, FILLFACTOR = 75, STATISTICS_NORECOMPUTE = OFF) ON [PRIMARY]
+    GO
+COMMIT
+
+BEGIN TRANSACTION
     IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentIEPServiceDelivery') AND name = N'UX_StudentIEPServiceDelivery_Id')
     CREATE UNIQUE NONCLUSTERED INDEX UX_StudentIEPServiceDelivery_Id ON [edfi].[StudentIEPServiceDelivery]
     (Id) WITH (PAD_INDEX = ON, FILLFACTOR = 75, STATISTICS_NORECOMPUTE = OFF) ON [PRIMARY]

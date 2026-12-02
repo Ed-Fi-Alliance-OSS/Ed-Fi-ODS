@@ -868,6 +868,12 @@ BEGIN TRANSACTION
 COMMIT
 
 BEGIN TRANSACTION
+    IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentIEPResponsibleContactAssociation') AND name = N'UX_StudentIEPResponsibleContactAssociation_ChangeVersion')
+    CREATE INDEX [UX_StudentIEPResponsibleContactAssociation_ChangeVersion] ON [edfi].[StudentIEPResponsibleContactAssociation] ([ChangeVersion] ASC)
+    GO
+COMMIT
+
+BEGIN TRANSACTION
     IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentIEPServiceDelivery') AND name = N'UX_StudentIEPServiceDelivery_ChangeVersion')
     CREATE INDEX [UX_StudentIEPServiceDelivery_ChangeVersion] ON [edfi].[StudentIEPServiceDelivery] ([ChangeVersion] ASC)
     GO

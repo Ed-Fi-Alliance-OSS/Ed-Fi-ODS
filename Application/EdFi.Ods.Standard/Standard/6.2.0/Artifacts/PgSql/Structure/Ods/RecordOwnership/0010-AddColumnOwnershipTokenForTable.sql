@@ -293,6 +293,8 @@ ALTER TABLE edfi.StudentIEP ADD CreatedByOwnershipTokenId SMALLINT NULL;
 
 ALTER TABLE edfi.StudentIEPGoal ADD CreatedByOwnershipTokenId SMALLINT NULL;
 
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD CreatedByOwnershipTokenId SMALLINT NULL;
+
 ALTER TABLE edfi.StudentIEPServiceDelivery ADD CreatedByOwnershipTokenId SMALLINT NULL;
 
 ALTER TABLE edfi.StudentIEPServicePrescription ADD CreatedByOwnershipTokenId SMALLINT NULL;
