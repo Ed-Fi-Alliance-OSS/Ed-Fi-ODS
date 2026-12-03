@@ -25,6 +25,7 @@ using EdFi.Ods.Api.InversionOfControl;
 using EdFi.Ods.Api.Jobs.Extensions;
 using EdFi.Ods.Api.MediaTypeFormatters;
 using EdFi.Ods.Api.Middleware;
+using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Api.Validation;
 using EdFi.Ods.Common;
 using EdFi.Ods.Common.Caching;
@@ -202,6 +203,13 @@ namespace EdFi.Ods.Api.Startup
             {
                 _logger.Warn(
                     $"ApiSettings:{nameof(ApiSettings.EnableHttpsRedirection)} is enabled but ApiSettings:{nameof(ApiSettings.UseReverseProxyHeaders)} is not. Behind a reverse proxy that terminates TLS, every request will be redirected.");
+            }
+
+            var tokenRateLimitProxyWarning = TokenRequestRateLimiter.GetProxyConfigurationWarning(_apiSettings);
+
+            if (tokenRateLimitProxyWarning != null)
+            {
+                _logger.Warn(tokenRateLimitProxyWarning);
             }
 
             services.AddCors();
