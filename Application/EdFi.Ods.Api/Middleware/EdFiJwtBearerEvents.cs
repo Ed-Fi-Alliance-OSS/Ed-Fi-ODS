@@ -60,6 +60,13 @@ public class EdFiJwtBearerEvents : JwtBearerEvents
                 $"JWT validation failed with {context.Exception.GetType().Name}. Check the Security:Jwt Issuer, Audiences and SigningKey settings.");
         }
 
+        else if (context.Exception is SecurityTokenNotYetValidException)
+        {
+            // A token from a server whose clock is ahead fails this way, so log it at the default thresholds too
+            _logger.Warn(
+                "JWT validation failed because the token is not valid yet. Check that the servers' clocks are in sync, or the Security:Jwt:ClockSkewSeconds setting.");
+        }
+
         // Don't expose token validation details (e.g. IdentityModel IDX messages) to the caller
         _logger.Debug("JWT validation failed.", context.Exception);
         context.Fail(AuthenticationFailureMessages.InvalidToken);

@@ -261,17 +261,8 @@ namespace EdFi.Ods.Api.Startup
                 services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                     .AddJwtBearer(options =>
                     {
-                        options.TokenValidationParameters = new TokenValidationParameters
-                        {
-                            ValidateIssuerSigningKey = true,
-                            ValidateIssuer = true,
-                            ValidateAudience = true,
-                            ValidateLifetime = true,
-
-                            IssuerSigningKey = verificationKey,
-                            ValidIssuer = securitySettings.Jwt.Issuer,
-                            ValidAudiences = securitySettings.Jwt.Audiences,
-                        };
+                        options.TokenValidationParameters = JwtTokenValidationParametersFactory.Create(
+                            securitySettings.Jwt, verificationKey);
 
                         options.Events = new EdFiJwtBearerEvents();
                     });

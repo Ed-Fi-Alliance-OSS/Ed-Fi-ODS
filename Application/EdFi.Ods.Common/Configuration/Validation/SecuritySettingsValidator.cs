@@ -32,6 +32,7 @@ public class JwtSettingsValidator : AbstractValidator<SecuritySettings.JwtSettin
         RuleFor(x => x.Issuer).NotEmpty();
         RuleFor(x => x.SigningKey).NotNull().WithName(nameof(SecuritySettings.JwtSettings.SigningKey));
         RuleFor(x => x.SigningKey).SetValidator(new SigningKeySettingsValidator());
+        RuleFor(x => x.ClockSkewSeconds).InclusiveBetween(0, SecuritySettings.MaxClockSkewSeconds);
     }
 }
 

@@ -5,6 +5,7 @@
 
 using System;
 using System.IdentityModel.Tokens.Jwt;
+using System.Linq;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text.Encodings.Web;
@@ -14,6 +15,10 @@ using EdFi.Ods.Common.Configuration;
 using EdFi.Ods.Common.Context;
 using EdFi.Ods.Common.Security;
 using FakeItEasy;
+using log4net;
+using log4net.Appender;
+using log4net.Core;
+using log4net.Repository.Hierarchy;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Http;
@@ -105,7 +110,31 @@ public class EdFiJwtBearerEventsTests
         return await handler.AuthenticateAsync();
     }
 
-    private string CreateJwt(RSA key, DateTime expires, string tokenTenantIdentifier = null)
+    // Logging is off in the test run, so it is turned on for the events' logger only while the action runs
+    private static async Task<LoggingEvent[]> CaptureLogEventsAsync(Func<Task> action)
+    {
+        var repository = (Hierarchy) LogManager.GetRepository(typeof(EdFiJwtBearerEvents).Assembly);
+        var logger = (Logger) repository.GetLogger(typeof(EdFiJwtBearerEvents).FullName);
+        var appender = new MemoryAppender();
+        var wasConfigured = repository.Configured;
+
+        logger.AddAppender(appender);
+        repository.Configured = true;
+
+        try
+        {
+            await action();
+        }
+        finally
+        {
+            logger.RemoveAppender(appender);
+            repository.Configured = wasConfigured;
+        }
+
+        return appender.GetEvents();
+    }
+
+    private string CreateJwt(RSA key, DateTime expires, string tokenTenantIdentifier = null, DateTime? notBefore = null)
     {
         var subject = new ClaimsIdentity([new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))]);
 
@@ -119,7 +148,7 @@ public class EdFiJwtBearerEventsTests
             Issuer = Issuer,
             Audience = Audience,
             Subject = subject,
-            NotBefore = expires.AddHours(-1),
+            NotBefore = notBefore ?? expires.AddHours(-1),
             Expires = expires,
             SigningCredentials = new SigningCredentials(new RsaSecurityKey(key), SecurityAlgorithms.RsaSha256)
         };
@@ -175,6 +204,32 @@ public class EdFiJwtBearerEventsTests
         var result = await AuthenticateAsync($"Bearer {CreateJwt(_signingKey, DateTime.UtcNow.AddHours(-1))}");
 
         (result.Failure?.Message).ShouldBe(AuthenticationFailureMessages.InvalidToken);
+    }
+
+    [Test]
+    public async Task Should_fail_with_invalid_token_and_log_a_warning_when_the_token_is_not_valid_yet()
+    {
+        // As issued by a server whose clock is ahead by more than the clock skew (the library's 5 minute default here)
+        var token = CreateJwt(_signingKey, DateTime.UtcNow.AddMinutes(30), notBefore: DateTime.UtcNow.AddMinutes(10));
+
+        AuthenticateResult result = null;
+        var logEvents = await CaptureLogEventsAsync(async () => result = await AuthenticateAsync($"Bearer {token}"));
+
+        (result.Failure?.Message).ShouldBe(AuthenticationFailureMessages.InvalidToken);
+
+        logEvents.Where(e => e.Level == Level.Warn)
+            .Select(e => e.RenderedMessage)
+            .ShouldContain(message => message.Contains("Security:Jwt:ClockSkewSeconds"));
+    }
+
+    [Test]
+    public async Task Should_not_log_a_warning_when_the_token_is_expired()
+    {
+        var token = CreateJwt(_signingKey, DateTime.UtcNow.AddHours(-1));
+
+        var logEvents = await CaptureLogEventsAsync(() => AuthenticateAsync($"Bearer {token}"));
+
+        logEvents.ShouldNotContain(e => e.Level >= Level.Warn);
     }
 
     [Test]
