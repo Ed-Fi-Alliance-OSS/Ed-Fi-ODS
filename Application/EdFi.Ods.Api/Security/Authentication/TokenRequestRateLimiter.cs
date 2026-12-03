@@ -99,22 +99,46 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         return TryAcquire(_ipAddressLimiter, ipAddress?.ToString() ?? UnknownIpAddress, 1, out retryAfter);
     }
 
-    public async ValueTask<IDisposable> WaitForClientIdTurnAsync(string clientId, CancellationToken cancellationToken)
+    public async ValueTask<IDisposable> WaitForClientIdTurnAsync(
+        IReadOnlyCollection<string> clientIds,
+        CancellationToken cancellationToken)
     {
-        if (!_enabled || clientId == null)
+        if (!_enabled)
         {
             return NoTurn.Instance;
         }
 
-        var lease = await _clientIdTurnLimiter.AcquireAsync(GetClientIdKey(clientId), 1, cancellationToken);
+        // The turns are taken in the same order by every request, so two requests waiting for each other's client_id
+        // can't block each other
+        var keys = clientIds.Where(clientId => clientId != null)
+            .Select(GetClientIdKey)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(key => key, StringComparer.OrdinalIgnoreCase)
+            .ToList();
 
-        if (lease.IsAcquired)
+        var turns = new Turns();
+
+        try
         {
-            return lease;
+            foreach (var key in keys)
+            {
+                var lease = await _clientIdTurnLimiter.AcquireAsync(key, 1, cancellationToken);
+                turns.Add(lease);
+
+                if (!lease.IsAcquired)
+                {
+                    turns.Dispose();
+                    return null;
+                }
+            }
+        }
+        catch
+        {
+            turns.Dispose();
+            throw;
         }
 
-        lease.Dispose();
-        return null;
+        return turns;
     }
 
     public bool IsClientIdAllowed(string clientId, out TimeSpan retryAfter)
@@ -150,12 +174,12 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
     // Each tenant has its own clients, so a client_id is limited separately in each tenant
     private string GetClientIdKey(string clientId)
     {
-        var key = clientId.TrimEnd();
+        // Like SQL Server, cut the value to the column's length, then ignore trailing spaces (only spaces)
+        var key = clientId.Length > MaxClientIdLength
+            ? clientId[..MaxClientIdLength]
+            : clientId;
 
-        if (key.Length > MaxClientIdLength)
-        {
-            key = key[..MaxClientIdLength];
-        }
+        key = key.TrimEnd(' ');
 
         var tenantIdentifier = _tenantConfigurationContextProvider?.Get()?.TenantIdentifier;
 
@@ -200,5 +224,22 @@ public sealed class TokenRequestRateLimiter : ITokenRequestRateLimiter, IDisposa
         public static readonly NoTurn Instance = new();
 
         public void Dispose() { }
+    }
+
+    private sealed class Turns : IDisposable
+    {
+        private readonly List<RateLimitLease> _leases = new();
+
+        public void Add(RateLimitLease lease) => _leases.Add(lease);
+
+        public void Dispose()
+        {
+            for (int i = _leases.Count - 1; i >= 0; i--)
+            {
+                _leases[i].Dispose();
+            }
+
+            _leases.Clear();
+        }
     }
 }

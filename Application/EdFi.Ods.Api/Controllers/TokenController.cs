@@ -49,6 +49,9 @@ namespace EdFi.Ods.Api.Controllers
         private const string TooManyFailedAuthenticationsDescription =
             "Too many failed authentications for this client_id. Wait for the time in the Retry-After header before trying again.";
 
+        private const string TooManyConcurrentRequestsDescription =
+            "Too many token requests for this client_id at the same time. Wait for the time in the Retry-After header before trying again.";
+
         // The client_id comes from the request and may not belong to any client, so it's cut to this length in the log
         private const int MaxLoggedClientIdLength = 100;
 
@@ -104,37 +107,23 @@ namespace EdFi.Ods.Api.Controllers
                 return InvalidClientWithChallenge();
             }
 
-            var (authenticationResult, tooManyRequestsResult) = await AuthenticateWithinClientIdLimitAsync(tokenRequest);
+            AuthenticationResponse authenticationResult;
+            ObjectResult tooManyRequestsResult;
+
+            try
+            {
+                (authenticationResult, tooManyRequestsResult) =
+                    await AuthenticateWithinClientIdLimitAsync(tokenRequest, headerCredentials);
+            }
+            catch (OperationCanceledException) when (HttpContext?.RequestAborted.IsCancellationRequested == true)
+            {
+                _logger.Debug("The client disconnected while its token request waited for its turn");
+                return StatusCode(StatusCodes.Status499ClientClosedRequest);
+            }
 
             if (tooManyRequestsResult != null)
             {
                 return tooManyRequestsResult;
-            }
-
-            if (authenticationResult.ClientAuthenticationFailed && headerCredentials is { DecodingChangedValues: true })
-            {
-                // Credentials created before the decoding was introduced may contain '+' or '%' characters
-                // that their clients send without form-urlencoding them, so try the values as received. The second
-                // attempt is limited and counted for the client_id it uses.
-                tokenRequest.Client_id = headerCredentials.RawClientId;
-                tokenRequest.Client_secret = headerCredentials.RawClientSecret;
-
-                (authenticationResult, tooManyRequestsResult) = await AuthenticateWithinClientIdLimitAsync(tokenRequest);
-
-                if (tooManyRequestsResult != null)
-                {
-                    return tooManyRequestsResult;
-                }
-
-                if (authenticationResult.ClientAuthenticationFailed)
-                {
-                    _logger.Debug("Client authentication failed with the header credentials both decoded and as received");
-                }
-                else
-                {
-                    _logger.Info(
-                        $"Client '{ForLog(tokenRequest.Client_id)}' authenticated with Basic credentials that were not form-urlencoded.");
-                }
             }
 
             if (authenticationResult.TokenError != null
@@ -163,30 +152,76 @@ namespace EdFi.Ods.Api.Controllers
         // server's CPU, and counts a failed authentication against it. Requests for the same client_id take turns, so that
         // requests sent together can't all pass the check before any failure is counted.
         private async Task<(AuthenticationResponse AuthenticationResult, ObjectResult TooManyRequestsResult)>
-            AuthenticateWithinClientIdLimitAsync(TokenRequest tokenRequest)
+            AuthenticateWithinClientIdLimitAsync(TokenRequest tokenRequest, BasicCredentials headerCredentials)
         {
             var clientId = tokenRequest.Client_id;
 
+            // Credentials created before the decoding was introduced may contain '+' or '%' characters that their clients
+            // send without form-urlencoding them, so a failure is tried again with the values as received
+            bool canRetryAsReceived = headerCredentials is { DecodingChangedValues: true };
+
+            var clientIds = canRetryAsReceived
+                ? new[] { clientId, headerCredentials.RawClientId }
+                : new[] { clientId };
+
             using var turn = await _rateLimiter.WaitForClientIdTurnAsync(
-                clientId,
+                clientIds,
                 HttpContext?.RequestAborted ?? CancellationToken.None);
 
-            var clientIdRetryAfter = TimeSpan.FromSeconds(1);
-
-            if (turn == null || !_rateLimiter.IsClientIdAllowed(clientId, out clientIdRetryAfter))
+            if (turn == null)
             {
-                _logger.Warn($"Token request rate limit for failed authentications exceeded for client '{ForLog(clientId)}'.");
-                return (null, TooManyRequests(clientIdRetryAfter, TooManyFailedAuthenticationsDescription));
+                _logger.Warn($"Too many token requests are waiting for client '{ForLog(clientId)}'.");
+                return (null, TooManyRequests(TimeSpan.FromSeconds(1), TooManyConcurrentRequestsDescription));
+            }
+
+            if (!_rateLimiter.IsClientIdAllowed(clientId, out var clientIdRetryAfter))
+            {
+                return (null, TooManyFailedAuthentications(clientId, clientIdRetryAfter));
             }
 
             var authenticationResult = await _requestProvider.HandleAsync(tokenRequest);
 
-            if (authenticationResult.ClientAuthenticationFailed)
+            if (!authenticationResult.ClientAuthenticationFailed)
             {
-                _rateLimiter.RecordFailedAuthentication(clientId);
+                return (authenticationResult, null);
             }
 
+            if (canRetryAsReceived)
+            {
+                // The decoded attempt's failure is counted only if the values as received fail too, so that a client
+                // whose credentials need the retry doesn't use up its limit by logging in
+                if (!_rateLimiter.IsClientIdAllowed(headerCredentials.RawClientId, out var rawClientIdRetryAfter))
+                {
+                    _rateLimiter.RecordFailedAuthentication(clientId);
+                    return (null, TooManyFailedAuthentications(headerCredentials.RawClientId, rawClientIdRetryAfter));
+                }
+
+                tokenRequest.Client_id = headerCredentials.RawClientId;
+                tokenRequest.Client_secret = headerCredentials.RawClientSecret;
+
+                authenticationResult = await _requestProvider.HandleAsync(tokenRequest);
+
+                if (!authenticationResult.ClientAuthenticationFailed)
+                {
+                    _logger.Info(
+                        $"Client '{ForLog(tokenRequest.Client_id)}' authenticated with Basic credentials that were not form-urlencoded.");
+
+                    return (authenticationResult, null);
+                }
+
+                _logger.Debug("Client authentication failed with the header credentials both decoded and as received");
+                _rateLimiter.RecordFailedAuthentication(headerCredentials.RawClientId);
+            }
+
+            _rateLimiter.RecordFailedAuthentication(clientId);
+
             return (authenticationResult, null);
+        }
+
+        private ObjectResult TooManyFailedAuthentications(string clientId, TimeSpan retryAfter)
+        {
+            _logger.Warn($"Token request rate limit for failed authentications exceeded for client '{ForLog(clientId)}'.");
+            return TooManyRequests(retryAfter, TooManyFailedAuthenticationsDescription);
         }
 
         private bool TryParseBasicCredentials(

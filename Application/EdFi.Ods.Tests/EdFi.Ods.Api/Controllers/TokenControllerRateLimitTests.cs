@@ -7,6 +7,7 @@ using System;
 using System.Linq;
 using System.Net;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using EdFi.Common.Security;
 using EdFi.Ods.Api.Controllers;
@@ -216,6 +217,103 @@ public class TokenControllerRateLimitTests
         A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("a+b", A<string>._)).MustNotHaveHappened();
     }
 
+    [Test]
+    public async Task A_client_that_logs_in_with_credentials_as_received_does_not_use_up_its_limit()
+    {
+        // "right+Secret" decodes to "right Secret", which fails; the value as received is the client's secret
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("clientId", "right+Secret"))
+            .Returns(
+                new ApiClientAuthenticator.AuthenticationResult
+                {
+                    IsAuthenticated = true,
+                    ApiClientDetails = new ApiClientDetails { ApiKey = "clientId", ApiClientId = 1 }
+                });
+
+        var controller = CreateController(Enabled(failedAttemptsPerClientId: 1));
+
+        for (int i = 0; i < 3; i++)
+        {
+            (await PostWithBasicHeader(controller, "clientId", "right+Secret")).ShouldBeOfType<OkObjectResult>();
+        }
+
+        _rateLimiter.IsClientIdAllowed("clientId", out _).ShouldBeTrue();
+    }
+
+    [Test]
+    public async Task Requests_over_the_waiting_limit_for_a_client_id_get_a_message_about_requests_at_the_same_time()
+    {
+        var authenticationStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var releaseAuthentication = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("clientId", "rightSecret"))
+            .ReturnsLazily(
+                async () =>
+                {
+                    authenticationStarted.TrySetResult();
+                    await releaseAuthentication.Task;
+
+                    return new ApiClientAuthenticator.AuthenticationResult
+                    {
+                        IsAuthenticated = true,
+                        ApiClientDetails = new ApiClientDetails { ApiKey = "clientId", ApiClientId = 1 }
+                    };
+                });
+
+        // One request may wait while another authenticates
+        CreateController(Enabled(permitsPerIpAddress: 1));
+
+        var first = Task.Run(() => CreateController(_rateLimiter, "192.0.2.11").PostAsync(Request("clientId", "rightSecret")));
+        await authenticationStarted.Task;
+
+        var waiting = Task.Run(() => CreateController(_rateLimiter, "192.0.2.12").PostAsync(Request("clientId", "rightSecret")));
+        await Task.Delay(200);
+
+        var controller = CreateController(_rateLimiter, "192.0.2.13");
+        var objectResult = (await controller.PostAsync(Request("clientId", "rightSecret"))).ShouldBeOfType<ObjectResult>();
+
+        releaseAuthentication.SetResult();
+
+        objectResult.StatusCode.ShouldBe(StatusCodes.Status429TooManyRequests);
+        objectResult.Value.ShouldBeOfType<TokenError>().Error_description.ShouldContain("at the same time");
+
+        (await first).ShouldBeOfType<OkObjectResult>();
+        (await waiting).ShouldBeOfType<OkObjectResult>();
+        _rateLimiter.IsClientIdAllowed("clientId", out _).ShouldBeTrue();
+    }
+
+    [Test]
+    public async Task A_request_whose_client_disconnects_while_it_waits_gets_499_without_an_exception()
+    {
+        var releaseAuthentication = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var authenticationStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        A.CallTo(() => _apiClientAuthenticator.TryAuthenticateAsync("clientId", "wrongSecret"))
+            .ReturnsLazily(
+                async () =>
+                {
+                    authenticationStarted.TrySetResult();
+                    await releaseAuthentication.Task;
+                    return new ApiClientAuthenticator.AuthenticationResult { IsAuthenticated = false };
+                });
+
+        CreateController(Enabled());
+
+        var first = Task.Run(() => CreateController(_rateLimiter).PostAsync(Request("clientId", "wrongSecret")));
+        await authenticationStarted.Task;
+
+        using var requestAborted = new CancellationTokenSource();
+        var controller = CreateController(_rateLimiter);
+        controller.HttpContext.RequestAborted = requestAborted.Token;
+
+        var waiting = controller.PostAsync(Request("clientId", "wrongSecret"));
+        requestAborted.Cancel();
+
+        (await waiting).ShouldBeOfType<StatusCodeResult>().StatusCode.ShouldBe(StatusCodes.Status499ClientClosedRequest);
+
+        releaseAuthentication.SetResult();
+        await first;
+    }
+
     private TokenController CreateController(TokenRateLimitSettings settings)
     {
         _rateLimiter = new TokenRequestRateLimiter(new ApiSettings { TokenRateLimit = settings });
@@ -223,7 +321,7 @@ public class TokenControllerRateLimitTests
         return CreateController(_rateLimiter);
     }
 
-    private TokenController CreateController(ITokenRequestRateLimiter rateLimiter)
+    private TokenController CreateController(ITokenRequestRateLimiter rateLimiter, string ipAddress = "192.0.2.10")
     {
         var tokenRequestProvider = new ClientCredentialsTokenRequestProvider(
             _apiClientAuthenticator,
@@ -231,7 +329,7 @@ public class TokenControllerRateLimitTests
             new OptionsWrapper<SecuritySettings>(new SecuritySettings()));
 
         var httpContext = new DefaultHttpContext();
-        httpContext.Connection.RemoteIpAddress = IPAddress.Parse("192.0.2.10");
+        httpContext.Connection.RemoteIpAddress = IPAddress.Parse(ipAddress);
 
         return new TokenController(tokenRequestProvider, rateLimiter)
         {

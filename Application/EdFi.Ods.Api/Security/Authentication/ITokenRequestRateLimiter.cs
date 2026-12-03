@@ -4,6 +4,7 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
@@ -24,13 +25,15 @@ public interface ITokenRequestRateLimiter
     bool TryAcquireForIpAddress(IPAddress ipAddress, out TimeSpan retryAfter);
 
     /// <summary>
-    /// Waits until no other authentication for the client_id is in progress. Dispose the result when the
-    /// authentication is done, so that the next request for the client_id can go ahead.
+    /// Waits until no other authentication for any of the client_ids is in progress. Dispose the result when the
+    /// authentication is done, so that the next request for the client_ids can go ahead.
     /// </summary>
-    /// <param name="clientId">The client_id presented in the token request.</param>
+    /// <param name="clientIds">The client_ids the token request will try, for example a Basic header's client_id both
+    /// decoded and as received.</param>
     /// <param name="cancellationToken">Cancels the wait, for example when the request is aborted.</param>
-    /// <returns>The turn to dispose, or <b>null</b> when too many requests for the client_id are already waiting.</returns>
-    ValueTask<IDisposable> WaitForClientIdTurnAsync(string clientId, CancellationToken cancellationToken);
+    /// <returns>The turn to dispose, or <b>null</b> when too many requests for one of the client_ids are already
+    /// waiting.</returns>
+    ValueTask<IDisposable> WaitForClientIdTurnAsync(IReadOnlyCollection<string> clientIds, CancellationToken cancellationToken);
 
     /// <summary>
     /// Reports whether the client_id may still attempt to authenticate, without counting the attempt.

@@ -122,6 +122,29 @@ public class TokenRequestRateLimiterTests
     }
 
     [Test]
+    public void A_client_id_longer_than_the_Key_column_is_cut_before_its_trailing_spaces_are_ignored()
+    {
+        // SQL Server cuts the value to nvarchar(50), then ignores the spaces left at the end
+        using var limiter = CreateLimiter(failedAttemptsPerClientId: 1);
+
+        limiter.RecordFailedAuthentication(new string('a', 48) + "  b");
+
+        limiter.IsClientIdAllowed(new string('a', 48), out _).ShouldBeFalse();
+    }
+
+    [Test]
+    public void Trailing_characters_other_than_spaces_are_not_ignored()
+    {
+        // SQL Server ignores only trailing spaces, not tabs or no-break spaces
+        using var limiter = CreateLimiter(failedAttemptsPerClientId: 1);
+
+        limiter.RecordFailedAuthentication("clientId\t");
+        limiter.RecordFailedAuthentication("clientId ");
+
+        limiter.IsClientIdAllowed("clientId", out _).ShouldBeTrue();
+    }
+
+    [Test]
     public void A_client_id_has_its_own_limit_in_each_tenant()
     {
         var tenantContextProvider = A.Fake<IContextProvider<TenantConfiguration>>();
@@ -140,9 +163,9 @@ public class TokenRequestRateLimiterTests
     {
         using var limiter = CreateLimiter();
 
-        var firstTurn = await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
-        var secondTurn = limiter.WaitForClientIdTurnAsync("CLIENTID", CancellationToken.None).AsTask();
-        var otherClientTurn = await limiter.WaitForClientIdTurnAsync("otherClientId", CancellationToken.None);
+        var firstTurn = await limiter.WaitForClientIdTurnAsync(new[] { "clientId" }, CancellationToken.None);
+        var secondTurn = limiter.WaitForClientIdTurnAsync(new[] { "CLIENTID" }, CancellationToken.None).AsTask();
+        var otherClientTurn = await limiter.WaitForClientIdTurnAsync(new[] { "otherClientId" }, CancellationToken.None);
 
         otherClientTurn.ShouldNotBeNull();
         (await Task.WhenAny(secondTurn, Task.Delay(200))).ShouldNotBe(secondTurn);
@@ -157,13 +180,32 @@ public class TokenRequestRateLimiterTests
     {
         using var limiter = CreateLimiter(permitsPerIpAddress: 1);
 
-        using var firstTurn = await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
-        var waitingTurn = limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None);
+        using var firstTurn = await limiter.WaitForClientIdTurnAsync(new[] { "clientId" }, CancellationToken.None);
+        var waitingTurn = limiter.WaitForClientIdTurnAsync(new[] { "clientId" }, CancellationToken.None);
 
-        (await limiter.WaitForClientIdTurnAsync("clientId", CancellationToken.None)).ShouldBeNull();
+        (await limiter.WaitForClientIdTurnAsync(new[] { "clientId" }, CancellationToken.None)).ShouldBeNull();
 
         firstTurn.Dispose();
         (await waitingTurn).ShouldNotBeNull();
+    }
+
+    [Test]
+    public async Task A_turn_for_two_client_ids_waits_for_both_and_takes_one_turn_when_they_are_the_same()
+    {
+        using var limiter = CreateLimiter();
+
+        var otherClientTurn = await limiter.WaitForClientIdTurnAsync(new[] { "a+b" }, CancellationToken.None);
+        var bothTurn = limiter.WaitForClientIdTurnAsync(new[] { "a b", "a+b" }, CancellationToken.None).AsTask();
+
+        (await Task.WhenAny(bothTurn, Task.Delay(200))).ShouldNotBe(bothTurn);
+
+        otherClientTurn.Dispose();
+        (await bothTurn).Dispose();
+
+        // A client_id that is the same both ways, for example when only the secret changed, takes a single turn
+        var sameClientIdTurn = limiter.WaitForClientIdTurnAsync(new[] { "clientId", "CLIENTID " }, CancellationToken.None).AsTask();
+        (await Task.WhenAny(sameClientIdTurn, Task.Delay(1000))).ShouldBe(sameClientIdTurn);
+        (await sameClientIdTurn).ShouldNotBeNull();
     }
 
     [Test]
