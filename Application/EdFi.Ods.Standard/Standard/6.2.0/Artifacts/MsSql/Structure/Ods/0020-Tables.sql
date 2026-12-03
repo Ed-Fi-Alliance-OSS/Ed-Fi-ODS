@@ -12208,6 +12208,22 @@ GO
 ALTER TABLE [edfi].[StudentContactAssociation] ADD CONSTRAINT [StudentContactAssociation_DF_LastModifiedDate] DEFAULT (getutcdate()) FOR [LastModifiedDate]
 GO
 
+-- Table [edfi].[StudentContactAssociationContactResponsibility] --
+CREATE TABLE [edfi].[StudentContactAssociationContactResponsibility] (
+    [ContactUSI] [INT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [ContactResponsibilityDescriptorId] [INT] NOT NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentContactAssociationContactResponsibility_PK] PRIMARY KEY CLUSTERED (
+        [ContactUSI] ASC,
+        [StudentUSI] ASC,
+        [ContactResponsibilityDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentContactAssociationContactResponsibility] ADD CONSTRAINT [StudentContactAssociationContactResponsibility_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
 -- Table [edfi].[StudentCTEProgramAssociation] --
 CREATE TABLE [edfi].[StudentCTEProgramAssociation] (
     [BeginDate] [DATE] NOT NULL,
@@ -13337,6 +13353,38 @@ CREATE TABLE [edfi].[StudentIEPIDEAEvent] (
 ) ON [PRIMARY]
 GO
 ALTER TABLE [edfi].[StudentIEPIDEAEvent] ADD CONSTRAINT [StudentIEPIDEAEvent_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
+-- Table [edfi].[StudentIEPResponsibleContactAssociation] --
+CREATE TABLE [edfi].[StudentIEPResponsibleContactAssociation] (
+    [ContactResponsibilityBeginDate] [DATE] NOT NULL,
+    [ContactResponsibilityDescriptorId] [INT] NOT NULL,
+    [ContactUSI] [INT] NOT NULL,
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [IEPFinalizedDate] [DATE] NOT NULL,
+    [StudentIEPIdentifier] [NVARCHAR](120) NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [ContactResponsibilityEndDate] [DATE] NULL,
+    [Discriminator] [NVARCHAR](128) NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    [LastModifiedDate] [DATETIME2] NOT NULL,
+    [Id] [UNIQUEIDENTIFIER] NOT NULL,
+    CONSTRAINT [StudentIEPResponsibleContactAssociation_PK] PRIMARY KEY CLUSTERED (
+        [ContactResponsibilityBeginDate] ASC,
+        [ContactResponsibilityDescriptorId] ASC,
+        [ContactUSI] ASC,
+        [EducationOrganizationId] ASC,
+        [IEPFinalizedDate] ASC,
+        [StudentIEPIdentifier] ASC,
+        [StudentUSI] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD CONSTRAINT [StudentIEPResponsibleContactAssociation_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD CONSTRAINT [StudentIEPResponsibleContactAssociation_DF_Id] DEFAULT (newid()) FOR [Id]
+GO
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD CONSTRAINT [StudentIEPResponsibleContactAssociation_DF_LastModifiedDate] DEFAULT (getutcdate()) FOR [LastModifiedDate]
 GO
 
 -- Table [edfi].[StudentIEPServiceDelivery] --
@@ -15124,6 +15172,7 @@ CREATE TABLE [edfi].[SurveyQuestionResponseValue] (
     [SurveyIdentifier] [NVARCHAR](120) NOT NULL,
     [SurveyResponseIdentifier] [NVARCHAR](120) NOT NULL,
     [SurveyQuestionResponseValueIdentifier] [INT] NOT NULL,
+    [DecimalResponse] [DECIMAL](11, 4) NULL,
     [NumericResponse] [INT] NULL,
     [TextResponse] [NVARCHAR](2048) NULL,
     [CreateDate] [DATETIME2] NOT NULL,

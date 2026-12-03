@@ -222,6 +222,8 @@ CREATE INDEX IF NOT EXISTS IX_StudentIEP_EducationOrganizationId ON edfi.Student
 
 CREATE INDEX IF NOT EXISTS IX_StudentIEPGoal_EducationOrganizationId ON edfi.StudentIEPGoal(EducationOrganizationId) INCLUDE (Id);
 
+CREATE INDEX IF NOT EXISTS IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId ON edfi.StudentIEPResponsibleContactAssociation(EducationOrganizationId) INCLUDE (Id);
+
 CREATE INDEX IF NOT EXISTS IX_StudentIEPServiceDelivery_EducationOrganizationId ON edfi.StudentIEPServiceDelivery(EducationOrganizationId) INCLUDE (Id);
 
 CREATE INDEX IF NOT EXISTS IX_StudentIEPServicePrescription_EducationOrganizationId ON edfi.StudentIEPServicePrescription(EducationOrganizationId) INCLUDE (Id);

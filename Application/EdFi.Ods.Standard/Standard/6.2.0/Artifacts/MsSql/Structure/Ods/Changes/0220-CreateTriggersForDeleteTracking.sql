@@ -8648,6 +8648,32 @@ ALTER TABLE [edfi].[StudentIEPGoal] ENABLE TRIGGER [edfi_StudentIEPGoal_TR_Delet
 GO
 
 
+DROP TRIGGER IF EXISTS [edfi].[edfi_StudentIEPResponsibleContactAssociation_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_StudentIEPResponsibleContactAssociation_TR_DeleteTracking] ON [edfi].[StudentIEPResponsibleContactAssociation] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[StudentIEPResponsibleContactAssociation](OldContactResponsibilityBeginDate, OldContactResponsibilityDescriptorId, OldContactResponsibilityDescriptorNamespace, OldContactResponsibilityDescriptorCodeValue, OldContactUSI, OldContactUniqueId, OldEducationOrganizationId, OldIEPFinalizedDate, OldStudentIEPIdentifier, OldStudentUSI, OldStudentUniqueId, Id, Discriminator, ChangeVersion)
+    SELECT d.ContactResponsibilityBeginDate, d.ContactResponsibilityDescriptorId, j0.Namespace, j0.CodeValue, d.ContactUSI, j1.ContactUniqueId, d.EducationOrganizationId, d.IEPFinalizedDate, d.StudentIEPIdentifier, d.StudentUSI, j2.StudentUniqueId, d.Id, d.Discriminator, (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+        INNER JOIN edfi.Descriptor j0
+            ON d.ContactResponsibilityDescriptorId = j0.DescriptorId
+        INNER JOIN edfi.Contact j1
+            ON d.ContactUSI = j1.ContactUSI
+        INNER JOIN edfi.Student j2
+            ON d.StudentUSI = j2.StudentUSI
+END
+GO
+
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ENABLE TRIGGER [edfi_StudentIEPResponsibleContactAssociation_TR_DeleteTracking]
+GO
+
+
 DROP TRIGGER IF EXISTS [edfi].[edfi_StudentIEPServiceDelivery_TR_DeleteTracking]
 GO
 

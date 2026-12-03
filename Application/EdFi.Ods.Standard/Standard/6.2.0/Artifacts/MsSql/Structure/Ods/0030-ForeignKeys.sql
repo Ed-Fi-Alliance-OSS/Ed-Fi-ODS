@@ -8521,6 +8521,19 @@ CREATE NONCLUSTERED INDEX [FK_StudentContactAssociation_Student]
 ON [edfi].[StudentContactAssociation] ([StudentUSI] ASC)
 GO
 
+ALTER TABLE [edfi].[StudentContactAssociationContactResponsibility] WITH CHECK ADD CONSTRAINT [FK_StudentContactAssociationContactResponsibility_ContactResponsibilityDescriptor] FOREIGN KEY ([ContactResponsibilityDescriptorId])
+REFERENCES [edfi].[ContactResponsibilityDescriptor] ([ContactResponsibilityDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentContactAssociationContactResponsibility_ContactResponsibilityDescriptor]
+ON [edfi].[StudentContactAssociationContactResponsibility] ([ContactResponsibilityDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentContactAssociationContactResponsibility] WITH CHECK ADD CONSTRAINT [FK_StudentContactAssociationContactResponsibility_StudentContactAssociation] FOREIGN KEY ([ContactUSI], [StudentUSI])
+REFERENCES [edfi].[StudentContactAssociation] ([ContactUSI], [StudentUSI])
+ON DELETE CASCADE
+GO
+
 ALTER TABLE [edfi].[StudentCTEProgramAssociation] WITH CHECK ADD CONSTRAINT [FK_StudentCTEProgramAssociation_GeneralStudentProgramAssociation] FOREIGN KEY ([BeginDate], [EducationOrganizationId], [ProgramEducationOrganizationId], [ProgramName], [ProgramTypeDescriptorId], [StudentUSI])
 REFERENCES [edfi].[GeneralStudentProgramAssociation] ([BeginDate], [EducationOrganizationId], [ProgramEducationOrganizationId], [ProgramName], [ProgramTypeDescriptorId], [StudentUSI])
 ON DELETE CASCADE
@@ -9340,6 +9353,30 @@ GO
 ALTER TABLE [edfi].[StudentIEPIDEAEvent] WITH CHECK ADD CONSTRAINT [FK_StudentIEPIDEAEvent_StudentIEP] FOREIGN KEY ([EducationOrganizationId], [IEPFinalizedDate], [StudentIEPIdentifier], [StudentUSI])
 REFERENCES [edfi].[StudentIEP] ([EducationOrganizationId], [IEPFinalizedDate], [StudentIEPIdentifier], [StudentUSI])
 ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] WITH CHECK ADD CONSTRAINT [FK_StudentIEPResponsibleContactAssociation_Contact] FOREIGN KEY ([ContactUSI])
+REFERENCES [edfi].[Contact] ([ContactUSI])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentIEPResponsibleContactAssociation_Contact]
+ON [edfi].[StudentIEPResponsibleContactAssociation] ([ContactUSI] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] WITH CHECK ADD CONSTRAINT [FK_StudentIEPResponsibleContactAssociation_ContactResponsibilityDescriptor] FOREIGN KEY ([ContactResponsibilityDescriptorId])
+REFERENCES [edfi].[ContactResponsibilityDescriptor] ([ContactResponsibilityDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentIEPResponsibleContactAssociation_ContactResponsibilityDescriptor]
+ON [edfi].[StudentIEPResponsibleContactAssociation] ([ContactResponsibilityDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] WITH CHECK ADD CONSTRAINT [FK_StudentIEPResponsibleContactAssociation_StudentIEP] FOREIGN KEY ([EducationOrganizationId], [IEPFinalizedDate], [StudentIEPIdentifier], [StudentUSI])
+REFERENCES [edfi].[StudentIEP] ([EducationOrganizationId], [IEPFinalizedDate], [StudentIEPIdentifier], [StudentUSI])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentIEPResponsibleContactAssociation_StudentIEP]
+ON [edfi].[StudentIEPResponsibleContactAssociation] ([EducationOrganizationId] ASC, [IEPFinalizedDate] ASC, [StudentIEPIdentifier] ASC, [StudentUSI] ASC)
 GO
 
 ALTER TABLE [edfi].[StudentIEPServiceDelivery] WITH CHECK ADD CONSTRAINT [FK_StudentIEPServiceDelivery_ServiceDeliveryDescriptor] FOREIGN KEY ([ServiceDeliveryDescriptorId])

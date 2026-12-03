@@ -726,6 +726,11 @@ ALTER TABLE edfi.StudentIEPGoal ADD ChangeVersion BIGINT DEFAULT (0) NOT NULL;
 ALTER TABLE edfi.StudentIEPGoal ALTER ChangeVersion SET DEFAULT nextval('changes.ChangeVersionSequence');
 END IF;
 
+IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='edfi' AND table_name='studentiepresponsiblecontactassociation' AND column_name='changeversion') THEN
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD ChangeVersion BIGINT DEFAULT (0) NOT NULL;
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ALTER ChangeVersion SET DEFAULT nextval('changes.ChangeVersionSequence');
+END IF;
+
 IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='edfi' AND table_name='studentiepservicedelivery' AND column_name='changeversion') THEN
 ALTER TABLE edfi.StudentIEPServiceDelivery ADD ChangeVersion BIGINT DEFAULT (0) NOT NULL;
 ALTER TABLE edfi.StudentIEPServiceDelivery ALTER ChangeVersion SET DEFAULT nextval('changes.ChangeVersionSequence');

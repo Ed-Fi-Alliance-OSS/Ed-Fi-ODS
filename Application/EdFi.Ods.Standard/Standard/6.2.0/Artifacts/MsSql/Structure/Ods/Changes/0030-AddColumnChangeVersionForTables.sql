@@ -1157,6 +1157,14 @@ ALTER TABLE [edfi].[StudentIEPGoal] ADD CONSTRAINT StudentIEPGoal_DF_ChangeVersi
 END
 
 
+IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'[edfi].[StudentIEPResponsibleContactAssociation]') AND name = 'ChangeVersion')
+BEGIN
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD [ChangeVersion] [BIGINT] CONSTRAINT StudentIEPResponsibleContactAssociation_DF_ChangeVersion DEFAULT (0) NOT NULL;
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] DROP CONSTRAINT StudentIEPResponsibleContactAssociation_DF_ChangeVersion;
+ALTER TABLE [edfi].[StudentIEPResponsibleContactAssociation] ADD CONSTRAINT StudentIEPResponsibleContactAssociation_DF_ChangeVersion DEFAULT (NEXT VALUE FOR [changes].[ChangeVersionSequence]) For [ChangeVersion];
+END
+
+
 IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID(N'[edfi].[StudentIEPServiceDelivery]') AND name = 'ChangeVersion')
 BEGIN
 ALTER TABLE [edfi].[StudentIEPServiceDelivery] ADD [ChangeVersion] [BIGINT] CONSTRAINT StudentIEPServiceDelivery_DF_ChangeVersion DEFAULT (0) NOT NULL;

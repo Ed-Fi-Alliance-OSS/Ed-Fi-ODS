@@ -9159,6 +9159,16 @@ GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The nature of an individual''s relationship to a student, primarily used to capture family relationships.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentContactAssociation', @level2type=N'COLUMN', @level2name=N'RelationDescriptorId'
 GO
 
+-- Extended Properties [edfi].[StudentContactAssociationContactResponsibility] --
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Defines the type of responsibility a contact has for a specific student.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentContactAssociationContactResponsibility'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A unique alphanumeric code assigned to a contact.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentContactAssociationContactResponsibility', @level2type=N'COLUMN', @level2name=N'ContactUSI'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A unique alphanumeric code assigned to a student.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentContactAssociationContactResponsibility', @level2type=N'COLUMN', @level2name=N'StudentUSI'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Defines the type of responsibility a contact has for a specific student.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentContactAssociationContactResponsibility', @level2type=N'COLUMN', @level2name=N'ContactResponsibilityDescriptorId'
+GO
+
 -- Extended Properties [edfi].[StudentCTEProgramAssociation] --
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'This association represents the career and technical education (CTE) program that a student participates in. The association is a subclass of the GeneralStudentProgramAssociation specifically designed for CTE programs.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentCTEProgramAssociation'
 GO
@@ -10011,6 +10021,26 @@ GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'	A unique identifier for the event record as assigned by the provider of IEP services.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPIDEAEvent', @level2type=N'COLUMN', @level2name=N'IDEAEventIdentifier'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The specific legal step, procedure, or standard event milestone captured as part of IDEA compliance requirements.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPIDEAEvent', @level2type=N'COLUMN', @level2name=N'IDEAEventTypeDescriptorId'
+GO
+
+-- Extended Properties [edfi].[StudentIEPResponsibleContactAssociation] --
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'EARLY ACCESS: This association relates a contact to a student''s Individualized Education Program (IEP) and identifies the responsibility the contact has for the student, effective beginning on a specific date.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The date on which the specific contact responsibility for the student IEP becomes effective. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'ContactResponsibilityBeginDate'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Defines the type of responsibility a contact has for a specific student IEP. Examples include: IDEA Parent', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'ContactResponsibilityDescriptorId'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A unique alphanumeric code assigned to a contact.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'ContactUSI'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The identifier assigned to an education organization.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'EducationOrganizationId'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The date the IEP was finalized. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'IEPFinalizedDate'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A unique identifier assigned by the provider or source system of IEP services.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'StudentIEPIdentifier'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A unique alphanumeric code assigned to a student.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'StudentUSI'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The date on which the specific contact responsibility for the student IEP ends. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'StudentIEPResponsibleContactAssociation', @level2type=N'COLUMN', @level2name=N'ContactResponsibilityEndDate'
 GO
 
 -- Extended Properties [edfi].[StudentIEPServiceDelivery] --
@@ -11517,6 +11547,8 @@ GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'The identifier of the survey typically from the survey application.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'SurveyQuestionResponseValue', @level2type=N'COLUMN', @level2name=N'SurveyResponseIdentifier'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'Primary key for the response value; a unique, usually sequential numeric value for a collection of responses, or potentially the value of NumericResponse for a single response.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'SurveyQuestionResponseValue', @level2type=N'COLUMN', @level2name=N'SurveyQuestionResponseValueIdentifier'
+GO
+EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A decimal response to the question.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'SurveyQuestionResponseValue', @level2type=N'COLUMN', @level2name=N'DecimalResponse'
 GO
 EXEC sys.sp_addextendedproperty @name=N'MS_Description', @value=N'A numeric response to the question.', @level0type=N'SCHEMA', @level0name=N'edfi', @level1type=N'TABLE', @level1name=N'SurveyQuestionResponseValue', @level2type=N'COLUMN', @level2name=N'NumericResponse'
 GO

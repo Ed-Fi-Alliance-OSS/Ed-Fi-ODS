@@ -5952,6 +5952,10 @@
         {
           "schema": "edfi",
           "name": "StudentContactAssociation"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentContactAssociationContactResponsibility"
         }
       ]
     },
@@ -6280,6 +6284,18 @@
         {
           "schema": "edfi",
           "name": "StudentIEPGoalIDEAEvent"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "StudentIEPResponsibleContactAssociation"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "StudentIEPResponsibleContactAssociation"
         }
       ]
     },
@@ -21372,7 +21388,12 @@
       ],
       "isAbstract": false,
       "description": "Defines the type of responsibility a contact has for a specific student.",
-      "domains": [],
+      "domains": [
+        "AlternativeAndSupplementalServices",
+        "SpecialEducation",
+        "SpecialEducationDataModel",
+        "StudentIdentificationAndDemographics"
+      ],
       "tableNames": {
         "sqlServer": "ContactResponsibilityDescriptor",
         "postgreSql": "ContactResponsibilityDescriptor"
@@ -61027,6 +61048,54 @@
     },
     {
       "schema": "edfi",
+      "name": "StudentContactAssociationContactResponsibility",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentContactAssociationContactResponsibility_PK",
+          "identifyingPropertyNames": [
+            "ContactUSI",
+            "StudentUSI",
+            "ContactResponsibilityDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentContactAssociationContactResponsibility_PK",
+            "postgreSql": "StudentContactAssociationContactResponsibility_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Defines the type of responsibility a contact has for a specific student.",
+      "domains": [
+        "StudentIdentificationAndDemographics"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentContactAssociationContactResponsibility",
+        "postgreSql": "StudentContactAssociationContactResponsibility"
+      }
+    },
+    {
+      "schema": "edfi",
       "name": "StudentCTEProgramAssociation",
       "locallyDefinedProperties": [
         {
@@ -65824,6 +65893,140 @@
       "tableNames": {
         "sqlServer": "StudentIEPIDEAEvent",
         "postgreSql": "StudentIEPIDEAEvent"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentIEPResponsibleContactAssociation",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "ContactResponsibilityBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The date on which the specific contact responsibility for the student IEP becomes effective. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityBeginDate",
+            "postgreSql": "ContactResponsibilityBeginDate"
+          }
+        },
+        {
+          "propertyName": "ContactResponsibilityEndDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "The date on which the specific contact responsibility for the student IEP ends. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityEndDate",
+            "postgreSql": "ContactResponsibilityEndDate"
+          }
+        },
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "Id",
+          "propertyType": {
+            "dbType": "Guid",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "Id",
+            "postgreSql": "Id"
+          }
+        },
+        {
+          "propertyName": "LastModifiedDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "LastModifiedDate",
+            "postgreSql": "LastModifiedDate"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentIEPResponsibleContactAssociation_PK",
+          "identifyingPropertyNames": [
+            "ContactResponsibilityBeginDate",
+            "ContactResponsibilityDescriptorId",
+            "ContactUSI",
+            "EducationOrganizationId",
+            "IEPFinalizedDate",
+            "StudentIEPIdentifier",
+            "StudentUSI"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentIEPResponsibleContactAssociation_PK",
+            "postgreSql": "StudentIEPResponsibleContactAssociation_PK"
+          }
+        },
+        {
+          "identifierName": "UX_StudentIEPResponsibleContactAssociation_Id",
+          "identifyingPropertyNames": [
+            "Id"
+          ],
+          "isPrimary": false,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "UX_StudentIEPResponsibleContactAssociation_Id",
+            "postgreSql": "UX_56367c_Id"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "EARLY ACCESS: This association relates a contact to a student's Individualized Education Program (IEP) and identifies the responsibility the contact has for the student, effective beginning on a specific date.",
+      "domains": [
+        "SpecialEducationDataModel"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentIEPResponsibleContactAssociation",
+        "postgreSql": "StudentIEPResponsibleContactAssociation"
       }
     },
     {
@@ -73040,8 +73243,7 @@
             "precision": 10,
             "scale": 0,
             "isNullable": true,
-            "minValue": 0,
-            "maxValue": 100
+            "minValue": 0
           },
           "description": "The numeric response to the question.",
           "isIdentifying": false,
@@ -73120,6 +73322,24 @@
           }
         },
         {
+          "propertyName": "DecimalResponse",
+          "propertyType": {
+            "dbType": "Decimal",
+            "maxLength": 0,
+            "precision": 11,
+            "scale": 4,
+            "isNullable": true,
+            "minValue": 0
+          },
+          "description": "A decimal response to the question.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "DecimalResponse",
+            "postgreSql": "DecimalResponse"
+          }
+        },
+        {
           "propertyName": "NumericResponse",
           "propertyType": {
             "dbType": "Int32",
@@ -73127,8 +73347,7 @@
             "precision": 10,
             "scale": 0,
             "isNullable": true,
-            "minValue": 0,
-            "maxValue": 100
+            "minValue": 0
           },
           "description": "A numeric response to the question.",
           "isIdentifying": false,
@@ -188391,6 +188610,160 @@
     {
       "fullName": {
         "schema": "edfi",
+        "name": "FK_StudentContactAssociationContactResponsibility_ContactResponsibilityDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ContactResponsibilityDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ContactResponsibilityDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityDescriptorId",
+            "postgreSql": "ContactResponsibilityDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentContactAssociationContactResponsibility"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ContactResponsibilityDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Defines the type of responsibility a contact has for a specific student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityDescriptorId",
+            "postgreSql": "ContactResponsibilityDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentContactAssociationContactResponsibility_ContactResponsibilityDescriptor",
+        "postgreSql": "FK_ec683a_ContactResponsibilityDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentContactAssociationContactResponsibility_StudentContactAssociation"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentContactAssociation"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentContactAssociationContactResponsibility"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentContactAssociationContactResponsibility_StudentContactAssociation",
+        "postgreSql": "FK_ec683a_StudentContactAssociation"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
         "name": "FK_StudentCTEProgramAssociation_GeneralStudentProgramAssociation"
       },
       "cardinality": "OneToOneInheritance",
@@ -199589,6 +199962,292 @@
       "constraintNames": {
         "sqlServer": "FK_StudentIEPIDEAEvent_StudentIEP",
         "postgreSql": "FK_879a3f_StudentIEP"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentIEPResponsibleContactAssociation_Contact"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Contact"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentIEPResponsibleContactAssociation"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentIEPResponsibleContactAssociation_Contact",
+        "postgreSql": "FK_56367c_Contact"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentIEPResponsibleContactAssociation_ContactResponsibilityDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ContactResponsibilityDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ContactResponsibilityDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityDescriptorId",
+            "postgreSql": "ContactResponsibilityDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentIEPResponsibleContactAssociation"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ContactResponsibilityDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Defines the type of responsibility a contact has for a specific student IEP. Examples include: IDEA Parent",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactResponsibilityDescriptorId",
+            "postgreSql": "ContactResponsibilityDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentIEPResponsibleContactAssociation_ContactResponsibilityDescriptor",
+        "postgreSql": "FK_56367c_ContactResponsibilityDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentIEPResponsibleContactAssociation_StudentIEP"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentIEP"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "IEPFinalizedDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The date the IEP was finalized. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "IEPFinalizedDate",
+            "postgreSql": "IEPFinalizedDate"
+          }
+        },
+        {
+          "propertyName": "StudentIEPIdentifier",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier assigned by the provider or source system of IEP services.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentIEPIdentifier",
+            "postgreSql": "StudentIEPIdentifier"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentIEPResponsibleContactAssociation"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "IEPFinalizedDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The date the IEP was finalized. Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "IEPFinalizedDate",
+            "postgreSql": "IEPFinalizedDate"
+          }
+        },
+        {
+          "propertyName": "StudentIEPIdentifier",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier assigned by the provider or source system of IEP services.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentIEPIdentifier",
+            "postgreSql": "StudentIEPIdentifier"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentIEPResponsibleContactAssociation_StudentIEP",
+        "postgreSql": "FK_56367c_StudentIEP"
       },
       "potentiallyLogical": false
     },

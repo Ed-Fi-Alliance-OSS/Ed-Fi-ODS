@@ -7828,6 +7828,36 @@ CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.studentiepgoal
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.studentiepgoal_deleted();
 END IF;
 
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.studentiepresponsiblecontactassociation_deleted()
+    RETURNS trigger AS
+$BODY$
+DECLARE
+    dj0 edfi.descriptor%ROWTYPE;
+    dj1 edfi.contact%ROWTYPE;
+    dj2 edfi.student%ROWTYPE;
+BEGIN
+    SELECT INTO dj0 * FROM edfi.descriptor j0 WHERE descriptorid = old.contactresponsibilitydescriptorid;
+
+    SELECT INTO dj1 * FROM edfi.contact j1 WHERE contactusi = old.contactusi;
+
+    SELECT INTO dj2 * FROM edfi.student j2 WHERE studentusi = old.studentusi;
+
+    INSERT INTO tracked_changes_edfi.studentiepresponsiblecontactassociation(
+        oldcontactresponsibilitybegindate, oldcontactresponsibilitydescriptorid, oldcontactresponsibilitydescriptornamespace, oldcontactresponsibilitydescriptorcodevalue, oldcontactusi, oldcontactuniqueid, oldeducationorganizationid, oldiepfinalizeddate, oldstudentiepidentifier, oldstudentusi, oldstudentuniqueid,
+        id, discriminator, changeversion)
+    VALUES (
+        OLD.contactresponsibilitybegindate, OLD.contactresponsibilitydescriptorid, dj0.namespace, dj0.codevalue, OLD.contactusi, dj1.contactuniqueid, OLD.educationorganizationid, OLD.iepfinalizeddate, OLD.studentiepidentifier, OLD.studentusi, dj2.studentuniqueid, 
+        OLD.id, OLD.discriminator, nextval('changes.changeversionsequence'));
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'studentiepresponsiblecontactassociation') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.studentiepresponsiblecontactassociation 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.studentiepresponsiblecontactassociation_deleted();
+END IF;
+
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.studentiepservicedelivery_deleted()
     RETURNS trigger AS
 $BODY$

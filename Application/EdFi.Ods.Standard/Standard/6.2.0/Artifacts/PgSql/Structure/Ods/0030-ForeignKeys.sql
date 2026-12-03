@@ -7843,6 +7843,18 @@ REFERENCES edfi.Student (StudentUSI)
 CREATE INDEX FK_e2733e_Student
 ON edfi.StudentContactAssociation (StudentUSI ASC);
 
+ALTER TABLE edfi.StudentContactAssociationContactResponsibility ADD CONSTRAINT FK_ec683a_ContactResponsibilityDescriptor FOREIGN KEY (ContactResponsibilityDescriptorId)
+REFERENCES edfi.ContactResponsibilityDescriptor (ContactResponsibilityDescriptorId)
+;
+
+CREATE INDEX FK_ec683a_ContactResponsibilityDescriptor
+ON edfi.StudentContactAssociationContactResponsibility (ContactResponsibilityDescriptorId ASC);
+
+ALTER TABLE edfi.StudentContactAssociationContactResponsibility ADD CONSTRAINT FK_ec683a_StudentContactAssociation FOREIGN KEY (ContactUSI, StudentUSI)
+REFERENCES edfi.StudentContactAssociation (ContactUSI, StudentUSI)
+ON DELETE CASCADE
+;
+
 ALTER TABLE edfi.StudentCTEProgramAssociation ADD CONSTRAINT FK_000ac5_GeneralStudentProgramAssociation FOREIGN KEY (BeginDate, EducationOrganizationId, ProgramEducationOrganizationId, ProgramName, ProgramTypeDescriptorId, StudentUSI)
 REFERENCES edfi.GeneralStudentProgramAssociation (BeginDate, EducationOrganizationId, ProgramEducationOrganizationId, ProgramName, ProgramTypeDescriptorId, StudentUSI)
 ON DELETE CASCADE
@@ -8595,6 +8607,27 @@ ALTER TABLE edfi.StudentIEPIDEAEvent ADD CONSTRAINT FK_879a3f_StudentIEP FOREIGN
 REFERENCES edfi.StudentIEP (EducationOrganizationId, IEPFinalizedDate, StudentIEPIdentifier, StudentUSI)
 ON DELETE CASCADE
 ;
+
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD CONSTRAINT FK_56367c_Contact FOREIGN KEY (ContactUSI)
+REFERENCES edfi.Contact (ContactUSI)
+;
+
+CREATE INDEX FK_56367c_Contact
+ON edfi.StudentIEPResponsibleContactAssociation (ContactUSI ASC);
+
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD CONSTRAINT FK_56367c_ContactResponsibilityDescriptor FOREIGN KEY (ContactResponsibilityDescriptorId)
+REFERENCES edfi.ContactResponsibilityDescriptor (ContactResponsibilityDescriptorId)
+;
+
+CREATE INDEX FK_56367c_ContactResponsibilityDescriptor
+ON edfi.StudentIEPResponsibleContactAssociation (ContactResponsibilityDescriptorId ASC);
+
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD CONSTRAINT FK_56367c_StudentIEP FOREIGN KEY (EducationOrganizationId, IEPFinalizedDate, StudentIEPIdentifier, StudentUSI)
+REFERENCES edfi.StudentIEP (EducationOrganizationId, IEPFinalizedDate, StudentIEPIdentifier, StudentUSI)
+;
+
+CREATE INDEX FK_56367c_StudentIEP
+ON edfi.StudentIEPResponsibleContactAssociation (EducationOrganizationId ASC, IEPFinalizedDate ASC, StudentIEPIdentifier ASC, StudentUSI ASC);
 
 ALTER TABLE edfi.StudentIEPServiceDelivery ADD CONSTRAINT FK_524fcd_ServiceDeliveryDescriptor FOREIGN KEY (ServiceDeliveryDescriptorId)
 REFERENCES edfi.ServiceDeliveryDescriptor (ServiceDeliveryDescriptorId)

@@ -8116,6 +8116,16 @@ ALTER TABLE edfi.StudentContactAssociation ALTER COLUMN CreateDate SET DEFAULT c
 ALTER TABLE edfi.StudentContactAssociation ALTER COLUMN Id SET DEFAULT gen_random_uuid();
 ALTER TABLE edfi.StudentContactAssociation ALTER COLUMN LastModifiedDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
 
+-- Table edfi.StudentContactAssociationContactResponsibility --
+CREATE TABLE edfi.StudentContactAssociationContactResponsibility (
+    ContactUSI INT NOT NULL,
+    StudentUSI INT NOT NULL,
+    ContactResponsibilityDescriptorId INT NOT NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentContactAssociationContactResponsibility_PK PRIMARY KEY (ContactUSI, StudentUSI, ContactResponsibilityDescriptorId)
+);
+ALTER TABLE edfi.StudentContactAssociationContactResponsibility ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
 -- Table edfi.StudentCTEProgramAssociation --
 CREATE TABLE edfi.StudentCTEProgramAssociation (
     BeginDate DATE NOT NULL,
@@ -8856,6 +8866,26 @@ CREATE TABLE edfi.StudentIEPIDEAEvent (
     CONSTRAINT StudentIEPIDEAEvent_PK PRIMARY KEY (EducationOrganizationId, IEPFinalizedDate, StudentIEPIdentifier, StudentUSI, IDEAEventIdentifier, IDEAEventTypeDescriptorId)
 );
 ALTER TABLE edfi.StudentIEPIDEAEvent ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentIEPResponsibleContactAssociation --
+CREATE TABLE edfi.StudentIEPResponsibleContactAssociation (
+    ContactResponsibilityBeginDate DATE NOT NULL,
+    ContactResponsibilityDescriptorId INT NOT NULL,
+    ContactUSI INT NOT NULL,
+    EducationOrganizationId BIGINT NOT NULL,
+    IEPFinalizedDate DATE NOT NULL,
+    StudentIEPIdentifier VARCHAR(120) NOT NULL,
+    StudentUSI INT NOT NULL,
+    ContactResponsibilityEndDate DATE NULL,
+    Discriminator VARCHAR(128) NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    LastModifiedDate TIMESTAMP NOT NULL,
+    Id UUID NOT NULL,
+    CONSTRAINT StudentIEPResponsibleContactAssociation_PK PRIMARY KEY (ContactResponsibilityBeginDate, ContactResponsibilityDescriptorId, ContactUSI, EducationOrganizationId, IEPFinalizedDate, StudentIEPIdentifier, StudentUSI)
+);
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ALTER COLUMN Id SET DEFAULT gen_random_uuid();
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ALTER COLUMN LastModifiedDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
 
 -- Table edfi.StudentIEPServiceDelivery --
 CREATE TABLE edfi.StudentIEPServiceDelivery (
@@ -10021,6 +10051,7 @@ CREATE TABLE edfi.SurveyQuestionResponseValue (
     SurveyIdentifier VARCHAR(120) NOT NULL,
     SurveyResponseIdentifier VARCHAR(120) NOT NULL,
     SurveyQuestionResponseValueIdentifier INT NOT NULL,
+    DecimalResponse DECIMAL(11, 4) NULL,
     NumericResponse INT NULL,
     TextResponse VARCHAR(2048) NULL,
     CreateDate TIMESTAMP NOT NULL,

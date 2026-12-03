@@ -1104,6 +1104,11 @@ CREATE TRIGGER UpdateChangeVersion BEFORE UPDATE ON edfi.studentiepgoal
     FOR EACH ROW EXECUTE PROCEDURE changes.UpdateChangeVersion();
 END IF;
 
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'updatechangeversion' AND event_object_schema = 'edfi' AND event_object_table = 'studentiepresponsiblecontactassociation') THEN
+CREATE TRIGGER UpdateChangeVersion BEFORE UPDATE ON edfi.studentiepresponsiblecontactassociation
+    FOR EACH ROW EXECUTE PROCEDURE changes.UpdateChangeVersion();
+END IF;
+
 IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'updatechangeversion' AND event_object_schema = 'edfi' AND event_object_table = 'studentiepservicedelivery') THEN
 CREATE TRIGGER UpdateChangeVersion BEFORE UPDATE ON edfi.studentiepservicedelivery
     FOR EACH ROW EXECUTE PROCEDURE changes.UpdateChangeVersion();

@@ -549,6 +549,11 @@ BEGIN
     CREATE INDEX IX_StudentIEPGoal_EducationOrganizationId ON [edfi].[StudentIEPGoal](EducationOrganizationId) INCLUDE (Id)
 END;
 
+IF NOT EXISTS(SELECT * FROM sys.indexes WHERE name='IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId' AND object_id = OBJECT_ID('edfi.StudentIEPResponsibleContactAssociation')) 
+BEGIN
+    CREATE INDEX IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId ON [edfi].[StudentIEPResponsibleContactAssociation](EducationOrganizationId) INCLUDE (Id)
+END;
+
 IF NOT EXISTS(SELECT * FROM sys.indexes WHERE name='IX_StudentIEPServiceDelivery_EducationOrganizationId' AND object_id = OBJECT_ID('edfi.StudentIEPServiceDelivery')) 
 BEGIN
     CREATE INDEX IX_StudentIEPServiceDelivery_EducationOrganizationId ON [edfi].[StudentIEPServiceDelivery](EducationOrganizationId) INCLUDE (Id)

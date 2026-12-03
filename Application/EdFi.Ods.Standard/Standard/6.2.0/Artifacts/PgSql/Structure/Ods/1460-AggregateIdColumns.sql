@@ -729,6 +729,11 @@ ALTER TABLE edfi.StudentIEPGoal ADD COLUMN AggregateId int NOT NULL DEFAULT next
 CREATE INDEX ix_StudentIEPGoal_aggid ON edfi.StudentIEPGoal (AggregateId);
 
 
+CREATE SEQUENCE edfi.StudentIEPResponsibleContactAssociation_aggseq START WITH -2147483648 INCREMENT BY 1 MINVALUE -2147483648;
+ALTER TABLE edfi.StudentIEPResponsibleContactAssociation ADD COLUMN AggregateId int NOT NULL DEFAULT nextval('edfi.StudentIEPResponsibleContactAssociation_aggseq'), ADD COLUMN AggregateData bytea;
+CREATE INDEX ix_StudentIEPResponsibleContactAssociation_aggid ON edfi.StudentIEPResponsibleContactAssociation (AggregateId);
+
+
 CREATE SEQUENCE edfi.StudentIEPServiceDelivery_aggseq START WITH -2147483648 INCREMENT BY 1 MINVALUE -2147483648;
 ALTER TABLE edfi.StudentIEPServiceDelivery ADD COLUMN AggregateId int NOT NULL DEFAULT nextval('edfi.StudentIEPServiceDelivery_aggseq'), ADD COLUMN AggregateData bytea;
 CREATE INDEX ix_StudentIEPServiceDelivery_aggid ON edfi.StudentIEPServiceDelivery (AggregateId);

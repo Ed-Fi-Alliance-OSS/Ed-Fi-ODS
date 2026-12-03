@@ -2895,6 +2895,37 @@ CREATE TABLE [tracked_changes_edfi].[StudentIEPGoal]
        CreateDate DateTime2 NOT NULL DEFAULT (getutcdate()),
        CONSTRAINT PK_StudentIEPGoal PRIMARY KEY CLUSTERED (ChangeVersion)
 )
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE object_id = OBJECT_ID(N'[tracked_changes_edfi].[StudentIEPResponsibleContactAssociation]'))
+CREATE TABLE [tracked_changes_edfi].[StudentIEPResponsibleContactAssociation]
+(
+       OldContactResponsibilityBeginDate [DATE] NOT NULL,
+       OldContactResponsibilityDescriptorId [INT] NOT NULL,
+       OldContactResponsibilityDescriptorNamespace [NVARCHAR](255) NOT NULL,
+       OldContactResponsibilityDescriptorCodeValue [NVARCHAR](50) NOT NULL,
+       OldContactUSI [INT] NOT NULL,
+       OldContactUniqueId [NVARCHAR](32) NOT NULL,
+       OldEducationOrganizationId [BIGINT] NOT NULL,
+       OldIEPFinalizedDate [DATE] NOT NULL,
+       OldStudentIEPIdentifier [NVARCHAR](120) NOT NULL,
+       OldStudentUSI [INT] NOT NULL,
+       OldStudentUniqueId [NVARCHAR](32) NOT NULL,
+       NewContactResponsibilityBeginDate [DATE] NULL,
+       NewContactResponsibilityDescriptorId [INT] NULL,
+       NewContactResponsibilityDescriptorNamespace [NVARCHAR](255) NULL,
+       NewContactResponsibilityDescriptorCodeValue [NVARCHAR](50) NULL,
+       NewContactUSI [INT] NULL,
+       NewContactUniqueId [NVARCHAR](32) NULL,
+       NewEducationOrganizationId [BIGINT] NULL,
+       NewIEPFinalizedDate [DATE] NULL,
+       NewStudentIEPIdentifier [NVARCHAR](120) NULL,
+       NewStudentUSI [INT] NULL,
+       NewStudentUniqueId [NVARCHAR](32) NULL,
+       Id uniqueidentifier NOT NULL,
+       ChangeVersion bigint NOT NULL,
+       Discriminator [NVARCHAR](128) NULL,
+       CreateDate DateTime2 NOT NULL DEFAULT (getutcdate()),
+       CONSTRAINT PK_StudentIEPResponsibleContactAssociation PRIMARY KEY CLUSTERED (ChangeVersion)
+)
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE object_id = OBJECT_ID(N'[tracked_changes_edfi].[StudentIEPServiceDelivery]'))
 CREATE TABLE [tracked_changes_edfi].[StudentIEPServiceDelivery]
 (

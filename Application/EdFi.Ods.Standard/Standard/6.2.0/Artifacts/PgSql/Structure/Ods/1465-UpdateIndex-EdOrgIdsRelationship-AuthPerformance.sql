@@ -443,6 +443,13 @@ CREATE INDEX IF NOT EXISTS IX_StudentIEPGoal_EducationOrganizationId ON edfi.Stu
 
 CREATE INDEX IF NOT EXISTS IX_StudentIEPGoal_StudentUSI ON edfi.StudentIEPGoal(StudentUSI) INCLUDE (AggregateId);
 
+DROP INDEX IF EXISTS IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId;
+CREATE INDEX IF NOT EXISTS IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId ON edfi.StudentIEPResponsibleContactAssociation(EducationOrganizationId) INCLUDE (AggregateId);
+
+CREATE INDEX IF NOT EXISTS IX_StudentIEPResponsibleContactAssociation_ContactUSI ON edfi.StudentIEPResponsibleContactAssociation(ContactUSI) INCLUDE (AggregateId);
+
+CREATE INDEX IF NOT EXISTS IX_StudentIEPResponsibleContactAssociation_StudentUSI ON edfi.StudentIEPResponsibleContactAssociation(StudentUSI) INCLUDE (AggregateId);
+
 DROP INDEX IF EXISTS IX_StudentIEPServiceDelivery_EducationOrganizationId;
 CREATE INDEX IF NOT EXISTS IX_StudentIEPServiceDelivery_EducationOrganizationId ON edfi.StudentIEPServiceDelivery(EducationOrganizationId) INCLUDE (AggregateId);
 

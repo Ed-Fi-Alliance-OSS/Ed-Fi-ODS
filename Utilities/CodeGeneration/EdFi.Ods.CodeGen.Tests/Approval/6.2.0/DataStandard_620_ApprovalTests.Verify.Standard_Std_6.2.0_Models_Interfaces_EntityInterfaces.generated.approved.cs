@@ -59077,6 +59077,7 @@ namespace EdFi.Ods.Entities.Common.EdFi
         // One-to-one relationships
 
         // Lists
+        ICollection<IStudentContactAssociationContactResponsibility> StudentContactAssociationContactResponsibilities { get; set; }
 
         // Resource reference data
         Guid? ContactResourceId { get; set; }
@@ -59100,7 +59101,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
             bool isLivesWithSupported,
             bool isPrimaryContactStatusSupported,
             bool isRelationDescriptorSupported,
+            bool isStudentContactAssociationContactResponsibilitiesSupported,
             bool isStudentReferenceSupported,
+            bool isStudentContactAssociationContactResponsibilitiesItemCreatable,
+            Func<IStudentContactAssociationContactResponsibility, bool> isStudentContactAssociationContactResponsibilityIncluded,
             IReadOnlyList<string> supportedExtensions
             )
         {
@@ -59112,7 +59116,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
             IsLivesWithSupported = isLivesWithSupported;
             IsPrimaryContactStatusSupported = isPrimaryContactStatusSupported;
             IsRelationDescriptorSupported = isRelationDescriptorSupported;
+            IsStudentContactAssociationContactResponsibilitiesSupported = isStudentContactAssociationContactResponsibilitiesSupported;
             IsStudentReferenceSupported = isStudentReferenceSupported;
+            IsStudentContactAssociationContactResponsibilitiesItemCreatable = isStudentContactAssociationContactResponsibilitiesItemCreatable;
+            IsStudentContactAssociationContactResponsibilityIncluded = isStudentContactAssociationContactResponsibilityIncluded;
             SupportedExtensions = supportedExtensions;
         }
 
@@ -59124,7 +59131,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
         public bool IsLivesWithSupported { get; }
         public bool IsPrimaryContactStatusSupported { get; }
         public bool IsRelationDescriptorSupported { get; }
+        public bool IsStudentContactAssociationContactResponsibilitiesSupported { get; }
         public bool IsStudentReferenceSupported { get; }
+        public bool IsStudentContactAssociationContactResponsibilitiesItemCreatable { get; }
+        public Func<IStudentContactAssociationContactResponsibility, bool> IsStudentContactAssociationContactResponsibilityIncluded { get; }
 
         bool IMappingContract.IsMemberSupported(string memberName)
         {
@@ -59146,12 +59156,78 @@ namespace EdFi.Ods.Entities.Common.EdFi
                     return IsPrimaryContactStatusSupported;
                 case "RelationDescriptor":
                     return IsRelationDescriptorSupported;
+                case "StudentContactAssociationContactResponsibilities":
+                    return IsStudentContactAssociationContactResponsibilitiesSupported;
                 case "StudentReference":
                     return IsStudentReferenceSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
                 case "ContactUniqueId":
                     return true;
                 case "StudentUniqueId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName)
+        {
+            switch (memberName)
+            {
+                case "StudentContactAssociationContactResponsibilities":
+                    return IsStudentContactAssociationContactResponsibilitiesItemCreatable;
+                default:
+                    throw new Exception($"Unknown child item '{memberName}'.");
+            }
+        }
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentContactAssociationContactResponsibility model.
+    /// </summary>
+    public interface IStudentContactAssociationContactResponsibility : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentContactAssociation StudentContactAssociation { get; set; }
+        
+        string ContactResponsibilityDescriptor { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentContactAssociationContactResponsibilityMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentContactAssociationContactResponsibilityMappingContract(
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            SupportedExtensions = supportedExtensions;
+        }
+
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ContactResponsibilityDescriptor":
                     return true;
                 default:
                     throw new Exception($"Unknown member '{memberName}'.");
@@ -63757,6 +63833,104 @@ namespace EdFi.Ods.Entities.Common.EdFi
                 case "IDEAEventIdentifier":
                     return true;
                 case "IDEAEventTypeDescriptor":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentIEPResponsibleContactAssociation model.
+    /// </summary>
+    public interface IStudentIEPResponsibleContactAssociation : ISynchronizable, IMappable, IHasExtensions, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        
+        DateTime ContactResponsibilityBeginDate { get; set; }
+        
+        string ContactResponsibilityDescriptor { get; set; }
+        
+        string ContactUniqueId { get; set; }
+        
+        long EducationOrganizationId { get; set; }
+        
+        DateTime IEPFinalizedDate { get; set; }
+        
+        string StudentIEPIdentifier { get; set; }
+        
+        string StudentUniqueId { get; set; }
+
+        // Non-PK properties
+        DateTime? ContactResponsibilityEndDate { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+        Guid? ContactResourceId { get; set; }
+        string ContactDiscriminator { get; set; }
+        Guid? StudentIEPResourceId { get; set; }
+        string StudentIEPDiscriminator { get; set; }
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentIEPResponsibleContactAssociationMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentIEPResponsibleContactAssociationMappingContract(
+            bool isContactReferenceSupported,
+            bool isContactResponsibilityEndDateSupported,
+            bool isStudentIEPReferenceSupported,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsContactReferenceSupported = isContactReferenceSupported;
+            IsContactResponsibilityEndDateSupported = isContactResponsibilityEndDateSupported;
+            IsStudentIEPReferenceSupported = isStudentIEPReferenceSupported;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsContactReferenceSupported { get; }
+        public bool IsContactResponsibilityEndDateSupported { get; }
+        public bool IsStudentIEPReferenceSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "ContactReference":
+                    return IsContactReferenceSupported;
+                case "ContactResponsibilityEndDate":
+                    return IsContactResponsibilityEndDateSupported;
+                case "StudentIEPReference":
+                    return IsStudentIEPReferenceSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ContactResponsibilityBeginDate":
+                    return true;
+                case "ContactResponsibilityDescriptor":
+                    return true;
+                case "ContactUniqueId":
+                    return true;
+                case "EducationOrganizationId":
+                    return true;
+                case "IEPFinalizedDate":
+                    return true;
+                case "StudentIEPIdentifier":
+                    return true;
+                case "StudentUniqueId":
                     return true;
                 default:
                     throw new Exception($"Unknown member '{memberName}'.");
@@ -70794,6 +70968,7 @@ namespace EdFi.Ods.Entities.Common.EdFi
         int SurveyQuestionResponseValueIdentifier { get; set; }
 
         // Non-PK properties
+        decimal? DecimalResponse { get; set; }
         int? NumericResponse { get; set; }
         string TextResponse { get; set; }
 
@@ -70811,16 +70986,19 @@ namespace EdFi.Ods.Entities.Common.EdFi
     public class SurveyQuestionResponseValueMappingContract : IMappingContract, IExtensionsMappingContract
     {
         public SurveyQuestionResponseValueMappingContract(
+            bool isDecimalResponseSupported,
             bool isNumericResponseSupported,
             bool isTextResponseSupported,
             IReadOnlyList<string> supportedExtensions
             )
         {
+            IsDecimalResponseSupported = isDecimalResponseSupported;
             IsNumericResponseSupported = isNumericResponseSupported;
             IsTextResponseSupported = isTextResponseSupported;
             SupportedExtensions = supportedExtensions;
         }
 
+        public bool IsDecimalResponseSupported { get; }
         public bool IsNumericResponseSupported { get; }
         public bool IsTextResponseSupported { get; }
 
@@ -70828,6 +71006,8 @@ namespace EdFi.Ods.Entities.Common.EdFi
         {
             switch (memberName)
             {
+                case "DecimalResponse":
+                    return IsDecimalResponseSupported;
                 case "NumericResponse":
                     return IsNumericResponseSupported;
                 case "TextResponse":

@@ -3188,6 +3188,39 @@ CREATE TABLE tracked_changes_edfi.studentiepgoal
 );
 END IF;
 
+IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'tracked_changes_edfi' AND table_name = 'studentiepresponsiblecontactassociation') THEN
+CREATE TABLE tracked_changes_edfi.studentiepresponsiblecontactassociation
+(
+       oldcontactresponsibilitybegindate DATE NOT NULL,
+       oldcontactresponsibilitydescriptorid INT NOT NULL,
+       oldcontactresponsibilitydescriptornamespace VARCHAR(255) NOT NULL,
+       oldcontactresponsibilitydescriptorcodevalue VARCHAR(50) NOT NULL,
+       oldcontactusi INT NOT NULL,
+       oldcontactuniqueid VARCHAR(32) NOT NULL,
+       oldeducationorganizationid BIGINT NOT NULL,
+       oldiepfinalizeddate DATE NOT NULL,
+       oldstudentiepidentifier VARCHAR(120) NOT NULL,
+       oldstudentusi INT NOT NULL,
+       oldstudentuniqueid VARCHAR(32) NOT NULL,
+       newcontactresponsibilitybegindate DATE NULL,
+       newcontactresponsibilitydescriptorid INT NULL,
+       newcontactresponsibilitydescriptornamespace VARCHAR(255) NULL,
+       newcontactresponsibilitydescriptorcodevalue VARCHAR(50) NULL,
+       newcontactusi INT NULL,
+       newcontactuniqueid VARCHAR(32) NULL,
+       neweducationorganizationid BIGINT NULL,
+       newiepfinalizeddate DATE NULL,
+       newstudentiepidentifier VARCHAR(120) NULL,
+       newstudentusi INT NULL,
+       newstudentuniqueid VARCHAR(32) NULL,
+       id uuid NOT NULL,
+       changeversion bigint NOT NULL,
+       discriminator varchar(128) NULL,
+       createdate timestamp NOT NULL DEFAULT (now()),
+       CONSTRAINT studentiepresponsiblecontactassociation_pk PRIMARY KEY (ChangeVersion)
+);
+END IF;
+
 IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'tracked_changes_edfi' AND table_name = 'studentiepservicedelivery') THEN
 CREATE TABLE tracked_changes_edfi.studentiepservicedelivery
 (

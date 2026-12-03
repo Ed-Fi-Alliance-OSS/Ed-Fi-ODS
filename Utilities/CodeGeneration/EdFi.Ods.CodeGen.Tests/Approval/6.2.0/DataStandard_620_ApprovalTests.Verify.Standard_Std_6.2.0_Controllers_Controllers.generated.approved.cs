@@ -15640,6 +15640,44 @@ namespace EdFi.Ods.Api.Services.Controllers.StudentIEPGoals.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Services.Controllers.StudentIEPResponsibleContactAssociations.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/studentIEPResponsibleContactAssociations")]
+    public partial class StudentIEPResponsibleContactAssociationsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.StudentIEPResponsibleContactAssociation.EdFi.StudentIEPResponsibleContactAssociation,
+        Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation,
+        Entities.NHibernate.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociation,
+        Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi.StudentIEPResponsibleContactAssociationPut,
+        Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi.StudentIEPResponsibleContactAssociationPost,
+        Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi.StudentIEPResponsibleContactAssociationDelete,
+        Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi.StudentIEPResponsibleContactAssociationGetByExample>
+    {
+        public StudentIEPResponsibleContactAssociationsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.StudentIEPResponsibleContactAssociations.EdFi.StudentIEPResponsibleContactAssociationGetByExample request, Entities.Common.EdFi.IStudentIEPResponsibleContactAssociation specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.ContactResponsibilityBeginDate = request.ContactResponsibilityBeginDate;
+            specification.ContactResponsibilityDescriptor = request.ContactResponsibilityDescriptor;
+            specification.ContactResponsibilityEndDate = request.ContactResponsibilityEndDate;
+            specification.ContactUniqueId = request.ContactUniqueId;
+            specification.EducationOrganizationId = request.EducationOrganizationId;
+            specification.Id = request.Id;
+            specification.IEPFinalizedDate = request.IEPFinalizedDate;
+            specification.StudentIEPIdentifier = request.StudentIEPIdentifier;
+            specification.StudentUniqueId = request.StudentUniqueId;
+        }
+    }
+}
+
 namespace EdFi.Ods.Api.Services.Controllers.StudentIEPServiceDeliveries.EdFi
 {
     [ApiExplorerSettings(IgnoreApi = true)]

@@ -3483,6 +3483,14 @@
     ]
   },
   {
+    "resource": "/ed-fi/studentIEPResponsibleContactAssociations",
+    "order": 16,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
     "resource": "/ed-fi/staffEducationOrganizationEmploymentAssociations",
     "order": 17,
     "operations": [

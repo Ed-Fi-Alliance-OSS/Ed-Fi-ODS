@@ -611,6 +611,19 @@ BEGIN
     CREATE INDEX IX_StudentIEPGoal_StudentUSI ON [edfi].[StudentIEPGoal](StudentUSI) INCLUDE (AggregateId)
 END;
 
+DROP INDEX IF EXISTS IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId ON [edfi].[StudentIEPResponsibleContactAssociation];
+CREATE INDEX IX_StudentIEPResponsibleContactAssociation_EducationOrganizationId ON [edfi].[StudentIEPResponsibleContactAssociation](EducationOrganizationId) INCLUDE (AggregateId);
+
+IF NOT EXISTS(SELECT * FROM sys.indexes WHERE name='IX_StudentIEPResponsibleContactAssociation_ContactUSI' AND object_id = OBJECT_ID('edfi.StudentIEPResponsibleContactAssociation')) 
+BEGIN
+    CREATE INDEX IX_StudentIEPResponsibleContactAssociation_ContactUSI ON [edfi].[StudentIEPResponsibleContactAssociation](ContactUSI) INCLUDE (AggregateId)
+END;
+
+IF NOT EXISTS(SELECT * FROM sys.indexes WHERE name='IX_StudentIEPResponsibleContactAssociation_StudentUSI' AND object_id = OBJECT_ID('edfi.StudentIEPResponsibleContactAssociation')) 
+BEGIN
+    CREATE INDEX IX_StudentIEPResponsibleContactAssociation_StudentUSI ON [edfi].[StudentIEPResponsibleContactAssociation](StudentUSI) INCLUDE (AggregateId)
+END;
+
 DROP INDEX IF EXISTS IX_StudentIEPServiceDelivery_EducationOrganizationId ON [edfi].[StudentIEPServiceDelivery];
 CREATE INDEX IX_StudentIEPServiceDelivery_EducationOrganizationId ON [edfi].[StudentIEPServiceDelivery](EducationOrganizationId) INCLUDE (AggregateId);
 

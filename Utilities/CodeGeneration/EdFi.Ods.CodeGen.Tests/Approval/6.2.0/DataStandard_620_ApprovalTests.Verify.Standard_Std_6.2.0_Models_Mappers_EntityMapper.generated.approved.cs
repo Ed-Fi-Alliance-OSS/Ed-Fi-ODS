@@ -97562,6 +97562,19 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentContactAssociationAggregate
 
 
             // Sync lists
+            if (mappingContract?.IsStudentContactAssociationContactResponsibilitiesSupported ?? true)
+            {
+                isModified |=
+                    source.StudentContactAssociationContactResponsibilities.SynchronizeCollectionTo(
+                        target.StudentContactAssociationContactResponsibilities,
+                        onChildAdded: child =>
+                            {
+                                child.StudentContactAssociation = target;
+                            },
+                        itemCreatable: mappingContract?.IsStudentContactAssociationContactResponsibilitiesItemCreatable ?? true,
+                        includeItem: item => mappingContract?.IsStudentContactAssociationContactResponsibilityIncluded?.Invoke(item) ?? true);
+            }
+
             // Sync extensions
             isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
 
@@ -97638,6 +97651,82 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentContactAssociationAggregate
                 }
             }
 
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            if (mappingContract?.IsStudentContactAssociationContactResponsibilitiesSupported != false)
+            {
+                source.StudentContactAssociationContactResponsibilities.MapCollectionTo(target.StudentContactAssociationContactResponsibilities, mappingContract?.IsStudentContactAssociationContactResponsibilitiesItemCreatable ?? true, target, mappingContract?.IsStudentContactAssociationContactResponsibilityIncluded);
+            }
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentContactAssociationContactResponsibilityMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentContactAssociationContactResponsibility = new FullName("edfi", "StudentContactAssociationContactResponsibility");
+    
+        public static bool SynchronizeTo(this IStudentContactAssociationContactResponsibility source, IStudentContactAssociationContactResponsibility target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentContactAssociationContactResponsibilityMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentContactAssociationContactResponsibility);
+
+
+            // Copy non-PK properties
+
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentContactAssociationContactResponsibility source, IStudentContactAssociationContactResponsibility target, Action<IStudentContactAssociationContactResponsibility, IStudentContactAssociationContactResponsibility> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentContactAssociationContactResponsibilityMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentContactAssociationContactResponsibility);
+    
+            // Copy contextual primary key values
+            target.ContactResponsibilityDescriptor = source.ContactResponsibilityDescriptor;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
 
 
             // ----------------------------------
@@ -104183,6 +104272,148 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentIEPGoalAggregate
                 {
                 target.IDEAEventResourceId = source.IDEAEventResourceId;
                 target.IDEAEventDiscriminator = source.IDEAEventDiscriminator;
+                }
+            }
+
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: StudentIEPResponsibleContactAssociation
+
+namespace EdFi.Ods.Entities.Common.EdFi //.StudentIEPResponsibleContactAssociationAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class StudentIEPResponsibleContactAssociationMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentIEPResponsibleContactAssociation = new FullName("edfi", "StudentIEPResponsibleContactAssociation");
+    
+        public static bool SynchronizeTo(this IStudentIEPResponsibleContactAssociation source, IStudentIEPResponsibleContactAssociation target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentIEPResponsibleContactAssociationMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentIEPResponsibleContactAssociation);
+
+            var keyStringComparer = GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer;
+
+            // Detect primary key changes
+            if (
+                 (target.ContactResponsibilityBeginDate != source.ContactResponsibilityBeginDate)
+                || !string.Equals(target.ContactResponsibilityDescriptor, source.ContactResponsibilityDescriptor, StringComparison.OrdinalIgnoreCase)
+                || (target.ContactUniqueId != source.ContactUniqueId)
+                || (target.EducationOrganizationId != source.EducationOrganizationId)
+                || (target.IEPFinalizedDate != source.IEPFinalizedDate)
+                || (!keyStringComparer.Equals(target.StudentIEPIdentifier, source.StudentIEPIdentifier))
+                || (target.StudentUniqueId != source.StudentUniqueId))
+            {
+                // Disallow PK column updates on StudentIEPResponsibleContactAssociation
+                throw new KeyChangeNotSupportedException("StudentIEPResponsibleContactAssociation");
+            }
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsContactResponsibilityEndDateSupported != false)
+                && target.ContactResponsibilityEndDate != source.ContactResponsibilityEndDate)
+            {
+                target.ContactResponsibilityEndDate = source.ContactResponsibilityEndDate;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+            // Check for enabled features, and then deal with resolving aggregate reference data where it is missing
+            if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.ContactResourceId == null)
+                {
+                    target.ContactResourceId = null;
+                }
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.StudentIEPResourceId == null)
+                {
+                    target.StudentIEPResourceId = null;
+                }
+            }
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentIEPResponsibleContactAssociation source, IStudentIEPResponsibleContactAssociation target, Action<IStudentIEPResponsibleContactAssociation, IStudentIEPResponsibleContactAssociation> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentIEPResponsibleContactAssociationMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentIEPResponsibleContactAssociation);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.ContactResponsibilityBeginDate = source.ContactResponsibilityBeginDate;
+            target.ContactResponsibilityDescriptor = source.ContactResponsibilityDescriptor;
+            target.ContactUniqueId = source.ContactUniqueId;
+            target.EducationOrganizationId = source.EducationOrganizationId;
+            target.IEPFinalizedDate = source.IEPFinalizedDate;
+            target.StudentIEPIdentifier = source.StudentIEPIdentifier;
+            target.StudentUniqueId = source.StudentUniqueId;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsContactResponsibilityEndDateSupported != false)
+                target.ContactResponsibilityEndDate = source.ContactResponsibilityEndDate;
+
+            // Copy Aggregate Reference Data
+            if (GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                if (GeneratedArtifactStaticDependencies.AuthorizationContextProvider == null
+                    || GeneratedArtifactStaticDependencies.AuthorizationContextProvider.GetAction() == RequestActions.ReadActionUri)
+                {
+                target.ContactResourceId = source.ContactResourceId;
+                target.ContactDiscriminator = source.ContactDiscriminator;
+                target.StudentIEPResourceId = source.StudentIEPResourceId;
+                target.StudentIEPDiscriminator = source.StudentIEPDiscriminator;
                 }
             }
 
@@ -114628,6 +114859,13 @@ namespace EdFi.Ods.Entities.Common.EdFi //.SurveyQuestionResponseAggregate
 
             // Copy non-PK properties
 
+            if ((mappingContract?.IsDecimalResponseSupported != false)
+                && target.DecimalResponse != source.DecimalResponse)
+            {
+                target.DecimalResponse = source.DecimalResponse;
+                isModified = true;
+            }
+
             if ((mappingContract?.IsNumericResponseSupported != false)
                 && target.NumericResponse != source.NumericResponse)
             {
@@ -114662,6 +114900,9 @@ namespace EdFi.Ods.Entities.Common.EdFi //.SurveyQuestionResponseAggregate
             target.SurveyQuestionResponseValueIdentifier = source.SurveyQuestionResponseValueIdentifier;
 
             // Copy non-PK properties
+
+            if (mappingContract?.IsDecimalResponseSupported != false)
+                target.DecimalResponse = source.DecimalResponse;
 
             if (mappingContract?.IsNumericResponseSupported != false)
                 target.NumericResponse = source.NumericResponse;
