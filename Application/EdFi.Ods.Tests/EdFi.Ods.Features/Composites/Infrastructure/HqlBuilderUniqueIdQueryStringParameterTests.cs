@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Ods.Common.Caching;
@@ -37,6 +38,7 @@ public class HqlBuilderUniqueIdQueryStringParameterTests
     private const string UniqueIdPropertyName = "StudentUniqueId";
     private const string UniqueId = "ABC123";
     private const int Usi = 42;
+    private static readonly TimeSpan BlockingGuardTimeout = TimeSpan.FromSeconds(10);
 
     private IPersonUsiResolver _personUsiResolver;
     private HqlBuilder _hqlBuilder;
@@ -94,7 +96,17 @@ public class HqlBuilderUniqueIdQueryStringParameterTests
 
         var builderContext = CreateRootBuilderContext();
 
-        var applyTask = _hqlBuilder.ApplyRootResourceAsync(_processorContext, builderContext);
+        Task applyTask;
+
+        // If the builder blocks on the lookup again, fail the lookup after a delay so the test fails instead of hanging
+        using (var blockingGuard = new CancellationTokenSource(BlockingGuardTimeout))
+        using (blockingGuard.Token.Register(
+                   () => usiResolution.TrySetException(
+                       new TimeoutException(
+                           $"{nameof(HqlBuilder.ApplyRootResourceAsync)} blocked the calling thread while the USI lookup was pending."))))
+        {
+            applyTask = _hqlBuilder.ApplyRootResourceAsync(_processorContext, builderContext);
+        }
 
         // Before the fix, the builder blocked the calling thread with Task.WaitAll until the USIs were resolved
         applyTask.IsCompleted.ShouldBeFalse();

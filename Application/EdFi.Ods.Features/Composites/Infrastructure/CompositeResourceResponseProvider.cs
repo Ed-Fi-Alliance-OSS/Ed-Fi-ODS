@@ -189,7 +189,9 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
         }
 
         /// <summary>
-        /// Builds and executes the composite's queries, returning <c>null</c> when the root query returned no records.
+        /// Builds and executes the composite's queries, returning <c>null</c> when the root query returned no records, or when
+        /// the base resource was excluded from the query (an abstract base resource whose definition does not use the
+        /// <c>includeResourceSubtype</c> attribute). A base resource that cannot be authorized throws instead.
         /// </summary>
         private Task<CompositeQuery> BuildCompositeQueryAsync(
             XElement compositeDefinition,
