@@ -59,7 +59,8 @@ namespace EdFi.Ods.Features.OpenApiMetadata.Strategies.ResourceStrategies
                 if (!processingTask.IsCompleted)
                 {
                     throw new InvalidOperationException(
-                        "Building the composite resource model was expected to complete synchronously.");
+                        "Building the composite resource model was expected to complete synchronously. "
+                        + "Make the composite resource model builder synchronous again, or make this strategy asynchronous.");
                 }
 
                 var compositeResource = processingTask.GetAwaiter().GetResult();
