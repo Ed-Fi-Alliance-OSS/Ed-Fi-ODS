@@ -16,36 +16,6 @@
       "description": "Gets the change versions for the earliest (oldest) and most recent (newest) changes available."
     }
   ],
-  "parameters": {
-    "offset": {
-      "description": "Indicates how many items should be skipped before returning results.",
-      "in": "query",
-      "name": "offset",
-      "required": false,
-      "default": 0,
-      "format": "int32",
-      "type": "integer"
-    },
-    "limit": {
-      "description": "Indicates the maximum number of items that should be returned in the results.",
-      "in": "query",
-      "name": "limit",
-      "required": false,
-      "default": 25,
-      "format": "int32",
-      "maximum": 500,
-      "minimum": 0,
-      "type": "integer"
-    },
-    "totalCount": {
-      "description": "Indicates if the total number of items available should be returned in the 'Total-Count' header of the response.  If set to false, 'Total-Count' header will not be provided.",
-      "in": "query",
-      "name": "totalCount",
-      "required": false,
-      "default": false,
-      "type": "boolean"
-    }
-  },
   "paths": {
     "/availableChangeVersions": {
       "get": {
