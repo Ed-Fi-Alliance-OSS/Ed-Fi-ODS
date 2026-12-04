@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using EdFi.Common;
 using EdFi.Common.Extensions;
@@ -80,7 +79,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
         /// </summary>
         /// <param name="processorContext"></param>
         /// <param name="builderContext">The builder context.</param>
-        public void ApplyRootResource(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
+        public async Task ApplyRootResourceAsync(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
         {
             var resource = (Resource)processorContext.CurrentResourceClass;
 
@@ -230,7 +229,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     ProcessQueryExpressions(builderContext, processorContext, queryExpressionObject.ToString());
                 }
 
-                ProcessQueryStringParameters(builderContext, processorContext);
+                await ProcessQueryStringParametersAsync(builderContext, processorContext);
 
                 // Perform root level processing related to GetById and GetByKey request patterns
                 builderContext.IsSingleItemResult =
@@ -854,7 +853,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             return thisQuery;
         }
 
-        private void ProcessQueryStringParameters(HqlBuilderContext builderContext, CompositeDefinitionProcessorContext processorContext)
+        private async Task ProcessQueryStringParametersAsync(HqlBuilderContext builderContext, CompositeDefinitionProcessorContext processorContext)
         {
             // Get all non "special" query string parameter for property value equality processing
             var queryStringParameters = GetCriteriaQueryStringParameters(builderContext);
@@ -871,7 +870,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 });
 
             // Resolve any UniqueIds to USIs
-            var usisToResolveByPersonType = ResolveUsisForUniqueIdQueryStringParameters();
+            var usisToResolveByPersonType = await ResolveUsisForUniqueIdQueryStringParametersAsync();
 
             foreach (var tuple in parameterAndPropertyTuples)
             {
@@ -946,7 +945,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     parameterValue;
             }
 
-            Dictionary<string, Dictionary<string, int>> ResolveUsisForUniqueIdQueryStringParameters()
+            async Task<Dictionary<string, Dictionary<string, int>>> ResolveUsisForUniqueIdQueryStringParametersAsync()
             {
                 var usisToResolveByPersonType = parameterAndPropertyTuples
                     .Where(t => UniqueIdConventions.IsUniqueId(t.targetProperty.PropertyName))
@@ -970,7 +969,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
 
                 if (usiResolutionTasks.Any())
                 {
-                    Task.WaitAll(usiResolutionTasks.ToArray(), CancellationToken.None);
+                    await Task.WhenAll(usiResolutionTasks);
                 }
 
                 return usisToResolveByPersonType;

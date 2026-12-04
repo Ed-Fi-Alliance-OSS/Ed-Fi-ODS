@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Ods.Common.Conventions;
 using EdFi.Ods.Common.Exceptions;
@@ -33,7 +34,7 @@ namespace EdFi.Ods.Features.Composites
             _compositeBuilder = compositeBuilder;
         }
 
-        public TBuildResult Process(
+        public async Task<TBuildResult> ProcessAsync(
             XElement compositeDefinition,
             IResourceModel resourceModel,
             TBuilderContext builderContext)
@@ -72,7 +73,7 @@ namespace EdFi.Ods.Features.Composites
                     0,
                     null);
 
-                return ProcessDefinition(default(TBuildResult), builderContext, processorContext);
+                return await ProcessDefinitionAsync(default(TBuildResult), builderContext, processorContext);
             }
             catch (ProfileMethodUsageException ex)
             {
@@ -87,7 +88,7 @@ namespace EdFi.Ods.Features.Composites
             _performValidation = true;
         }
 
-        private TBuildResult ProcessDefinition(
+        private async Task<TBuildResult> ProcessDefinitionAsync(
             TBuildResult parentResult,
             TBuilderContext builderContext,
             CompositeDefinitionProcessorContext processorContext)
@@ -106,7 +107,7 @@ namespace EdFi.Ods.Features.Composites
 
             if (isMainQuery)
             {
-                _compositeBuilder.ApplyRootResource(processorContext, builderContext);
+                await _compositeBuilder.ApplyRootResourceAsync(processorContext, builderContext);
             }
             else
             {
@@ -149,7 +150,7 @@ namespace EdFi.Ods.Features.Composites
 
             var childBuilderContext = _compositeBuilder.CreateParentingContext(builderContext);
 
-            ProcessChildren(thisBuildResult, processorContext, childBuilderContext);
+            await ProcessChildrenAsync(thisBuildResult, processorContext, childBuilderContext);
 
             if (_performValidation && _validationErrors.Any())
             {
@@ -242,7 +243,7 @@ namespace EdFi.Ods.Features.Composites
                 .ToList();
         }
 
-        private void ProcessChildren(TBuildResult parentResult,
+        private async Task ProcessChildrenAsync(TBuildResult parentResult,
             CompositeDefinitionProcessorContext processorContext,
             TBuilderContext parentingBuilderContext)
         {
@@ -260,7 +261,7 @@ namespace EdFi.Ods.Features.Composites
 
             foreach (var childElt in otherChildren)
             {
-                var childProcessorContext = CreateChildProcessorContext(
+                var childProcessorContext = await CreateChildProcessorContextAsync(
                     parentResult, processorContext, parentingBuilderContext, childElt, currentResourceClass, resourceModel,
                     childIndex);
 
@@ -273,11 +274,11 @@ namespace EdFi.Ods.Features.Composites
 
                 childIndex++;
 
-                ProcessDefinition(parentResult, childBuilderContext, childProcessorContext);
+                await ProcessDefinitionAsync(parentResult, childBuilderContext, childProcessorContext);
             }
         }
 
-        private CompositeDefinitionProcessorContext CreateChildProcessorContext(TBuildResult parentResult,
+        private async Task<CompositeDefinitionProcessorContext> CreateChildProcessorContextAsync(TBuildResult parentResult,
             CompositeDefinitionProcessorContext processorContext,
             TBuilderContext parentingBuilderContext,
             XElement childElement,
@@ -381,7 +382,7 @@ namespace EdFi.Ods.Features.Composites
                             childIndex,
                             resourceMember);
 
-                        ProcessChildren(parentResult, childProcessorContextForObject, childBuilderContextForObject);
+                        await ProcessChildrenAsync(parentResult, childProcessorContextForObject, childBuilderContextForObject);
 
                         return null;
                     }
@@ -457,7 +458,7 @@ namespace EdFi.Ods.Features.Composites
                             }
                         }
 
-                        ProcessChildren(parentResult, childProcessorContextForReference, childBuilderContextForReference);
+                        await ProcessChildrenAsync(parentResult, childProcessorContextForReference, childBuilderContextForReference);
 
                         return null;
                     }

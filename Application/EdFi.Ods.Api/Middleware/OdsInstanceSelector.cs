@@ -57,13 +57,26 @@ public class OdsInstanceSelector : IOdsInstanceSelector
             return await _odsInstanceConfigurationProvider.GetByIdAsync(apiClientContext.OdsInstanceIds[0]);
         }
 
-        var firstMatchingOdsInstanceConfiguration = apiClientContext.OdsInstanceIds
-            .Select(id =>  _odsInstanceConfigurationProvider.GetByIdAsync(id).ConfigureAwait(false).GetAwaiter().GetResult())
-            .Where(config => config != null && config.ContextValueByKey.Count != 0)
-            .FirstOrDefault(config => 
-                config.ContextValueByKey.All(contextValue => 
+        OdsInstanceConfiguration firstMatchingOdsInstanceConfiguration = null;
+
+        // Evaluate the ODS instances in order, stopping at the first one that matches the route's context values
+        foreach (int odsInstanceId in apiClientContext.OdsInstanceIds)
+        {
+            var config = await _odsInstanceConfigurationProvider.GetByIdAsync(odsInstanceId);
+
+            if (config == null || config.ContextValueByKey.Count == 0)
+            {
+                continue;
+            }
+
+            if (config.ContextValueByKey.All(contextValue =>
                     routeValues.TryGetValue(contextValue.Key, out var routeValue)
-                        && contextValue.Value.EqualsIgnoreCase(routeValue.ToString())));
+                    && contextValue.Value.EqualsIgnoreCase(routeValue.ToString())))
+            {
+                firstMatchingOdsInstanceConfiguration = config;
+                break;
+            }
+        }
 
         if (firstMatchingOdsInstanceConfiguration == null)
         {

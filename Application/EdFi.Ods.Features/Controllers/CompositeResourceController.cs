@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Common.Inflection;
 using EdFi.Ods.Api.Attributes;
@@ -83,7 +84,7 @@ namespace EdFi.Ods.Features.Controllers
         }
 
         [HttpGet]
-        public virtual IActionResult Get()
+        public virtual async Task<IActionResult> Get()
         {
             if (!_isEnabled)
             {
@@ -162,7 +163,7 @@ namespace EdFi.Ods.Features.Controllers
 
                 AddInherentSupportForIdParameter();
 
-                json = _compositeResourceResponseProvider.Get(
+                json = await _compositeResourceResponseProvider.GetAsync(
                     compositeDefinition,
                     specificationParameters,
                     queryStringParameters,

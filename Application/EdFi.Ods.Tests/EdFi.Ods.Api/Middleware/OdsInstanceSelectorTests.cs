@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using EdFi.Ods.Api.Configuration;
 using EdFi.Ods.Common.Configuration;
@@ -177,6 +178,67 @@ namespace EdFi.Ods.Api.Middleware.Tests
 
             // Assert
             result.ShouldBe(odsInstanceConfiguration_2);
+        }
+
+        [Test]
+        public async Task GetOdsInstanceAsync_AwaitsPendingLookupsWithoutBlocking_AndStopsAtTheFirstMatchingOdsInstance()
+        {
+            // Arrange
+            var odsInstanceIds = new[] { 1, 2, 3 };
+
+            var apiClientContext = CreateApiClientContext(odsInstanceIds);
+
+            var odsInstanceConfiguration_2 = new OdsInstanceConfiguration(
+                2,
+                2UL,
+                "TheConnectionString",
+                new Dictionary<string, string> { { "schoolYear", "2022" } },
+                new Dictionary<DerivativeType, string>());
+
+            // Also matches the route, but must not be requested because ODS instance 2 matches first
+            var odsInstanceConfiguration_3 = new OdsInstanceConfiguration(
+                3,
+                3UL,
+                "TheConnectionString",
+                new Dictionary<string, string> { { "schoolYear", "2022" } },
+                new Dictionary<DerivativeType, string>());
+
+            var pendingLookup = new TaskCompletionSource<OdsInstanceConfiguration>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            A.CallTo(() => _apiClientContextProvider.GetApiClientContext()).Returns(apiClientContext);
+            A.CallTo(() => _odsInstanceConfigurationProvider.GetByIdAsync(1)).Returns(pendingLookup.Task);
+            A.CallTo(() => _odsInstanceConfigurationProvider.GetByIdAsync(2)).Returns(odsInstanceConfiguration_2);
+            A.CallTo(() => _odsInstanceConfigurationProvider.GetByIdAsync(3)).Returns(odsInstanceConfiguration_3);
+
+            _apiSettings.OdsContextRouteTemplate = "{schoolYear:range(2000,2099)}";
+            _odsInstanceSelector = new OdsInstanceSelector(_apiClientContextProvider, _odsInstanceConfigurationProvider, _apiSettings);
+
+            _routeValueDictionary.Add("schoolYear", "2022");
+
+            // Act
+            Task<OdsInstanceConfiguration> selectionTask;
+
+            // If the selector blocks on the lookup again, fail the lookup after a delay so the test fails instead of hanging
+            using (var blockingGuard = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+            using (blockingGuard.Token.Register(
+                       () => pendingLookup.TrySetException(
+                           new TimeoutException(
+                               $"{nameof(OdsInstanceSelector.GetOdsInstanceAsync)} blocked the calling thread while an ODS instance lookup was pending."))))
+            {
+                selectionTask = _odsInstanceSelector.GetOdsInstanceAsync(_routeValueDictionary);
+            }
+
+            // Assert
+            selectionTask.IsCompleted.ShouldBeFalse();
+            A.CallTo(() => _odsInstanceConfigurationProvider.GetByIdAsync(2)).MustNotHaveHappened();
+
+            // A missing ODS instance configuration is skipped
+            pendingLookup.SetResult(null);
+
+            var result = await selectionTask.WaitAsync(TimeSpan.FromSeconds(10));
+
+            result.ShouldBe(odsInstanceConfiguration_2);
+            A.CallTo(() => _odsInstanceConfigurationProvider.GetByIdAsync(3)).MustNotHaveHappened();
         }
 
         [TestCase("2022", "NoMatch")]

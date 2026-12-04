@@ -171,7 +171,7 @@ public class PartitionsController : ControllerBase
             // Identify the interface for the entity/resource model mapping
             var mappingInterfaceType = resourceModelType.GetInterfaces().Single(t => t.Name == $"I{resource.Name}");
 
-            ResolveUniqueIdsInRequestSpecification();
+            await ResolveUniqueIdsInRequestSpecification();
 
             // Map the request model directly to the entity model
             var aggregateRootInstance = (IMappable) DynamicMapper.MapToTarget(
@@ -181,7 +181,7 @@ public class PartitionsController : ControllerBase
 
             return (AggregateRootWithCompositeKey) aggregateRootInstance;
 
-            void ResolveUniqueIdsInRequestSpecification()
+            async Task ResolveUniqueIdsInRequestSpecification()
             {
                 // Get the uniqueId properties for this interface
                 var uniqueIdProperties = _uniqueIdPropertiesByModelInterfaceType.GetOrAdd(
@@ -205,7 +205,7 @@ public class PartitionsController : ControllerBase
 
                 if (usiLookupsByUniqueIdContext != null)
                 {
-                    _personUsisResolver.ResolveAllUsis();
+                    await _personUsisResolver.ResolveAllUsis();
                 }
             }
         }

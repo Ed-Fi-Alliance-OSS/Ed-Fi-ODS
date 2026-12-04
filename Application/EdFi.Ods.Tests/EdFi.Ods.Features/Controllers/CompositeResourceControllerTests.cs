@@ -5,6 +5,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Ods.Common.Configuration;
 using EdFi.Ods.Common.Constants;
@@ -29,20 +30,20 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.Controllers
         private const string SchoolYearTemplate = "{schoolYearFromRoute:range(2000,2099)}";
 
         [Test]
-        public void Should_accept_the_tenant_route_value_when_multitenancy_is_enabled()
+        public async Task Should_accept_the_tenant_route_value_when_multitenancy_is_enabled()
         {
-            Get(CreateController(multiTenancy: true), ("tenantIdentifier", "tenant1")).ShouldBeOfType<OkObjectResult>();
+            (await Get(CreateController(multiTenancy: true), ("tenantIdentifier", "tenant1"))).ShouldBeOfType<OkObjectResult>();
         }
 
         [Test]
-        public void Should_accept_the_ods_context_route_values_from_the_route_template()
+        public async Task Should_accept_the_ods_context_route_values_from_the_route_template()
         {
-            Get(CreateController(odsContextRouteTemplate: SchoolYearTemplate), ("schoolYearFromRoute", "2025"))
+            (await Get(CreateController(odsContextRouteTemplate: SchoolYearTemplate), ("schoolYearFromRoute", "2025")))
                 .ShouldBeOfType<OkObjectResult>();
         }
 
         [Test]
-        public void Should_not_carry_the_route_keys_of_one_controller_over_to_another()
+        public async Task Should_not_carry_the_route_keys_of_one_controller_over_to_another()
         {
             // Before the fix, these constructors added their keys to a set shared by every instance
             CreateController(multiTenancy: true);
@@ -50,12 +51,12 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.Controllers
 
             var controller = CreateController();
 
-            Get(controller, ("tenantIdentifier", "tenant1")).ShouldBeOfType<NotFoundResult>();
-            Get(controller, ("schoolYearFromRoute", "2025")).ShouldBeOfType<NotFoundResult>();
+            (await Get(controller, ("tenantIdentifier", "tenant1"))).ShouldBeOfType<NotFoundResult>();
+            (await Get(controller, ("schoolYearFromRoute", "2025"))).ShouldBeOfType<NotFoundResult>();
         }
 
         [Test]
-        public void Should_keep_the_route_keys_of_each_controller_when_they_are_created_concurrently()
+        public async Task Should_keep_the_route_keys_of_each_controller_when_they_are_created_concurrently()
         {
             var controllers = Enumerable.Range(0, 64)
                 .AsParallel()
@@ -64,7 +65,7 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.Controllers
 
             foreach (var (multiTenancy, controller) in controllers)
             {
-                var result = Get(controller, ("tenantIdentifier", "tenant1"));
+                var result = await Get(controller, ("tenantIdentifier", "tenant1"));
 
                 if (multiTenancy)
                 {
@@ -95,7 +96,7 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.Controllers
             var responseProvider = A.Fake<ICompositeResourceResponseProvider>();
 
             A.CallTo(
-                    () => responseProvider.Get(
+                    () => responseProvider.GetAsync(
                         A<XElement>._,
                         A<IDictionary<string, CompositeSpecificationParameter>>._,
                         A<IDictionary<string, object>>._,
@@ -111,7 +112,7 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.Controllers
                 new ApiSettings { OdsContextRouteTemplate = odsContextRouteTemplate });
         }
 
-        private static IActionResult Get(CompositeResourceController controller, (string key, string value) extraRouteValue)
+        private static Task<IActionResult> Get(CompositeResourceController controller, (string key, string value) extraRouteValue)
         {
             var httpContext = new DefaultHttpContext();
 

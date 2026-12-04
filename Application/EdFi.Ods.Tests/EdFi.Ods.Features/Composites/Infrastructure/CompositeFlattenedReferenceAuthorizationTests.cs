@@ -10,6 +10,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Ods.Api.Security.Authorization.Filtering;
 using EdFi.Ods.Common.Caching;
@@ -80,7 +81,7 @@ public class CompositeFlattenedReferenceAuthorizationTests
     private static readonly Guid ClassPeriodId = Guid.NewGuid();
 
     [OneTimeSetUp]
-    public void ProcessCompositeDefinitionAndResults()
+    public async Task ProcessCompositeDefinitionAndResults()
     {
         var resourceModel = CreateResourceModel();
 
@@ -143,7 +144,7 @@ public class CompositeFlattenedReferenceAuthorizationTests
 
         var processor = new CompositeDefinitionProcessor<HqlBuilderContext, CompositeQuery>(decorator);
 
-        _compositeQuery = processor.Process(XElement.Parse(CompositeDefinition), resourceModel, CreateBuilderContext());
+        _compositeQuery = await processor.ProcessAsync(XElement.Parse(CompositeDefinition), resourceModel, CreateBuilderContext());
 
         var responseProvider = new CompositeResourceResponseProvider(
             sessionFactory,

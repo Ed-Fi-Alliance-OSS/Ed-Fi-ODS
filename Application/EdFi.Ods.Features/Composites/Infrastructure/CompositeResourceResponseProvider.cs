@@ -10,6 +10,7 @@ using System.Collections.Specialized;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Common.Extensions;
 using EdFi.Ods.Api.Extensions;
@@ -65,7 +66,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             _uniqueIdResolver = uniqueIdResolver;
         }
 
-        public object Get(
+        public async Task<object> GetAsync(
             XElement compositeDefinition,
             IDictionary<string, CompositeSpecificationParameter> parameters,
             IDictionary<string, object> queryStringParameters,
@@ -89,12 +90,13 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
 
                 var fieldSelections = GetFieldSelections(queryStringParameters);
 
-                if (TryBuildCompositeQuery(
+                query = await BuildCompositeQueryAsync(
                     compositeDefinition,
                     resourceModel,
                     parameters,
-                    queryStringParameters,
-                    out query))
+                    queryStringParameters);
+
+                if (query != null)
                 {
                     // Initialize the local context variable
                     var uniqueIdLookupsByUsiContext = new UniqueIdLookupsByUsiContext();
@@ -103,10 +105,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     CaptureUsiValuesForUniqueIdResolution(query, uniqueIdLookupsByUsiContext);
 
                     // Resolve all the UniqueIds
-                    uniqueIdLookupsByUsiContext.ResolveAllUniqueIds(_uniqueIdResolver)
-                        .ConfigureAwait(false)
-                        .GetAwaiter()
-                        .GetResult();
+                    await uniqueIdLookupsByUsiContext.ResolveAllUniqueIds(_uniqueIdResolver);
 
                     // Process the results
                     result = ProcessResults(query, fieldSelections, nullValueHandling, uniqueIdLookupsByUsiContext);
@@ -189,15 +188,17 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             return _resourceModelProvider.GetResourceModel();
         }
 
-        private bool TryBuildCompositeQuery(
+        /// <summary>
+        /// Builds and executes the composite's queries, returning <c>null</c> when the root query returned no records, or when
+        /// the base resource was excluded from the query (an abstract base resource whose definition does not use the
+        /// <c>includeResourceSubtype</c> attribute). A base resource that cannot be authorized throws instead.
+        /// </summary>
+        private Task<CompositeQuery> BuildCompositeQueryAsync(
             XElement compositeDefinition,
             IResourceModel resourceModel,
             IDictionary<string, CompositeSpecificationParameter> filterCriteria,
-            IDictionary<string, object> queryStringParameters,
-            out CompositeQuery compositeQuery)
+            IDictionary<string, object> queryStringParameters)
         {
-            compositeQuery = null;
-
             var aliasGenerator = new AliasGenerator(CompositeDefinitionHelper.AliasPrefix);
 
             var builderContext = new HqlBuilderContext(
@@ -213,9 +214,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase),
                 aliasGenerator);
 
-            compositeQuery = _compositeDefinitionProcessor.Process(compositeDefinition, resourceModel, builderContext);
-
-            return compositeQuery != null;
+            return _compositeDefinitionProcessor.ProcessAsync(compositeDefinition, resourceModel, builderContext);
         }
 
         private IReadOnlyList<SelectedResourceMember> GetFieldSelections(IDictionary<string, object> queryStringParameters)
