@@ -37,11 +37,11 @@ jobs:
         echo "::error::Missing Azure Token"
         exit 1 
     - name: Checkout Ed-Fi-ODS
-      uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: Ed-Fi-Alliance-OSS/Ed-Fi-ODS
     - name: Cache Nuget packages       
-      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.nuget/packages
         key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj*', '**/configuration.packages.json') }}
@@ -83,7 +83,7 @@ jobs:
       shell: pwsh      
     - name: Upload EdFi.Suite3.Security.DataAccess Artifacts
       if: success()
-      uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: NugetPackages.Artifacts
         path: ${{ github.workspace }}/NugetPackages/*.nupkg 
