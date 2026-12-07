@@ -77,10 +77,10 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.OpenApiMetadata.Factories
             public void Should_set_limit_maximum_to_the_page_size_limit() => ((int)_swaggerParameters["limit"].maximum).ShouldBe(10000);
 
             [Assert]
-            public void Should_set_limit_default_to_the_default_page_size() => _swaggerParameters["limit"].@default.ShouldBe(50);
+            public void Should_keep_limit_default_at_25_for_the_swagger_ui_prefill() => _swaggerParameters["limit"].@default.ShouldBe(25);
 
             [Assert]
-            public void Should_set_page_size_default_to_the_default_page_size() => _swaggerParameters["pageSize"].@default.ShouldBe(50);
+            public void Should_keep_page_size_default_at_25_for_the_swagger_ui_prefill() => _swaggerParameters["pageSize"].@default.ShouldBe(25);
 
             [Assert]
             public void Should_set_page_size_maximum_to_the_page_size_limit() => ((int)_swaggerParameters["pageSize"].maximum).ShouldBe(10000);
@@ -99,7 +99,7 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.OpenApiMetadata.Factories
             }
 
             [Assert]
-            public void Should_set_limit_default_to_the_composite_default_page_size() => _swaggerParameters["limit"].@default.ShouldBe(25);
+            public void Should_keep_limit_default_at_25() => _swaggerParameters["limit"].@default.ShouldBe(25);
 
             [Assert]
             public void Should_set_limit_maximum_to_the_composite_maximum_page_size() => ((int)_swaggerParameters["limit"].maximum).ShouldBe(100);

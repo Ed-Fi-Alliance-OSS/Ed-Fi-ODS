@@ -12,8 +12,7 @@ namespace EdFi.Ods.Features.OpenApiMetadata.Factories
 {
     public class OpenApiMetadataParametersFactory
     {
-        // Composites have their own paging rules (see HqlBuilder and CompositeResourceController).
-        private const int CompositeDefaultPageSize = 25;
+        // Composites have their own maximum page size (see CompositeResourceController).
         private const int CompositeMaximumPageSize = 100;
 
         private readonly IDefaultPageSizeLimitProvider _defaultPageSizeLimitProvider;
@@ -52,9 +51,7 @@ namespace EdFi.Ods.Features.OpenApiMetadata.Factories
                             ? CompositeMaximumPageSize
                             : _defaultPageSizeLimitProvider.GetDefaultPageSizeLimit(),
                         required = false,
-                        @default = isCompositeContext
-                            ? CompositeDefaultPageSize
-                            : _defaultPageSizeLimitProvider.GetDefaultPageSize()
+                        @default = 25
                     }
                 },
                 {
@@ -153,7 +150,7 @@ namespace EdFi.Ods.Features.OpenApiMetadata.Factories
                         minimum = 0,
                         maximum = _defaultPageSizeLimitProvider.GetDefaultPageSizeLimit(),
                         required = false,
-                        @default = _defaultPageSizeLimitProvider.GetDefaultPageSize()
+                        @default = 25
                     }
                 );
 
