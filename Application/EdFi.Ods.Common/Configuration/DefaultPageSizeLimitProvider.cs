@@ -11,14 +11,14 @@ namespace EdFi.Ods.Common.Configuration
         private readonly int _defaultPageSize;
 
         public DefaultPageSizeLimitProvider(int defaultPageSizeLimit)
-            : this(defaultPageSizeLimit, null)
+            : this(defaultPageSizeLimit, 0)
         {
         }
 
-        public DefaultPageSizeLimitProvider(int defaultPageSizeLimit, int? defaultPageSize)
+        public DefaultPageSizeLimitProvider(int defaultPageSizeLimit, int defaultPageSize)
         {
             _defaultPageSizeLimit = defaultPageSizeLimit;
-            _defaultPageSize = defaultPageSize ?? defaultPageSizeLimit;
+            _defaultPageSize = defaultPageSize > 0 ? defaultPageSize : defaultPageSizeLimit;
         }
 
         public int GetDefaultPageSizeLimit() => _defaultPageSizeLimit;

@@ -16,9 +16,9 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Api.Container.Modules;
 public class ApplicationModuleDefaultPageSizeTests
 {
     [TestCase(50, 50)]
-    [TestCase(null, 10000)]
+    [TestCase(0, 10000)]
     public void ApiSettingsRegistered_ResolveDefaultPageSizeLimitProvider_ShouldUseConfiguredPageSizes(
-        int? configuredDefaultPageSize,
+        int configuredDefaultPageSize,
         int expectedDefaultPageSize)
     {
         var builder = new ContainerBuilder();

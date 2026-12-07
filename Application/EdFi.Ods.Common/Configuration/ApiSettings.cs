@@ -32,7 +32,7 @@ namespace EdFi.Ods.Common.Configuration
 
         public int DefaultPageSizeLimit { get; set; } = 500;
 
-        public int? DefaultPageSize { get; set; }
+        public int DefaultPageSize { get; set; }
 
         public int DefaultPartitionCount { get; set; } = 10;
 

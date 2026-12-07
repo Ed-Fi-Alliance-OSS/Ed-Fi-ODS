@@ -33,6 +33,14 @@ public class DefaultPageSizeLimitProviderTests
     }
 
     [Test]
+    public void DefaultPageSizeZero_GetDefaultPageSize_ShouldReturnDefaultPageSizeLimit()
+    {
+        var provider = new DefaultPageSizeLimitProvider(10000, 0);
+
+        provider.GetDefaultPageSize().ShouldBe(10000);
+    }
+
+    [Test]
     public void ImplementationWithoutDefaultPageSize_GetDefaultPageSize_ShouldReturnDefaultPageSizeLimit()
     {
         IDefaultPageSizeLimitProvider provider = new LimitOnlyProvider();

@@ -218,11 +218,11 @@ public class ApiSettingsValidatorTests
         new ApiSettingsValidator().Validate(apiSettings).IsValid.ShouldBeTrue();
     }
 
-    [TestCase(null)]
+    [TestCase(0)]
     [TestCase(1)]
     [TestCase(50)]
     [TestCase(10000)]
-    public void DefaultPageSizeNotSetOrWithinLimit_Validate_ShouldIndicateSuccess(int? defaultPageSize)
+    public void DefaultPageSizeZeroOrWithinLimit_Validate_ShouldIndicateSuccess(int defaultPageSize)
     {
         var apiSettings = new ApiSettings
         {
@@ -233,7 +233,6 @@ public class ApiSettingsValidatorTests
         new ApiSettingsValidator().Validate(apiSettings).IsValid.ShouldBeTrue();
     }
 
-    [TestCase(0)]
     [TestCase(-1)]
     [TestCase(10001)]
     public void DefaultPageSizeOutsideLimit_Validate_ShouldFail(int defaultPageSize)
@@ -248,6 +247,6 @@ public class ApiSettingsValidatorTests
 
         validationResult.IsValid.ShouldBeFalse();
         validationResult.Errors.ShouldHaveSingleItem().ErrorMessage
-            .ShouldBe("ApiSettings:DefaultPageSize must be between 1 and ApiSettings:DefaultPageSizeLimit (10000).");
+            .ShouldBe("ApiSettings:DefaultPageSize must be 0 (use ApiSettings:DefaultPageSizeLimit) or between 1 and ApiSettings:DefaultPageSizeLimit (10000).");
     }
 }
