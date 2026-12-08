@@ -850,6 +850,12 @@ BEGIN TRANSACTION
 COMMIT
 
 BEGIN TRANSACTION
+    IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentGraduationPlan') AND name = N'UX_StudentGraduationPlan_ChangeVersion')
+    CREATE INDEX [UX_StudentGraduationPlan_ChangeVersion] ON [edfi].[StudentGraduationPlan] ([ChangeVersion] ASC)
+    GO
+COMMIT
+
+BEGIN TRANSACTION
     IF NOT EXISTS (SELECT * FROM sys.indexes WHERE object_id = OBJECT_ID(N'edfi.StudentHealth') AND name = N'UX_StudentHealth_ChangeVersion')
     CREATE INDEX [UX_StudentHealth_ChangeVersion] ON [edfi].[StudentHealth] ([ChangeVersion] ASC)
     GO

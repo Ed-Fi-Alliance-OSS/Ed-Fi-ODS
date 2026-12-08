@@ -285,6 +285,8 @@ CREATE INDEX IF NOT EXISTS UX_42aa64_ChangeVersion ON edfi.StudentEducationOrgan
 
 CREATE INDEX IF NOT EXISTS UX_c2efaa_ChangeVersion ON edfi.StudentGradebookEntry(ChangeVersion);
 
+CREATE INDEX IF NOT EXISTS UX_198f1e_ChangeVersion ON edfi.StudentGraduationPlan(ChangeVersion);
+
 CREATE INDEX IF NOT EXISTS UX_12f7e6_ChangeVersion ON edfi.StudentHealth(ChangeVersion);
 
 CREATE INDEX IF NOT EXISTS UX_d153ae_ChangeVersion ON edfi.StudentIEP(ChangeVersion);

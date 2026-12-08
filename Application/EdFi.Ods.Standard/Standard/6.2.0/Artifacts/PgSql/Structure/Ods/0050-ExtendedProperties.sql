@@ -1084,6 +1084,10 @@ COMMENT ON COLUMN edfi.ChartOfAccountReportingTag.FiscalYear IS 'The fiscal year
 COMMENT ON COLUMN edfi.ChartOfAccountReportingTag.ReportingTagDescriptorId IS 'A descriptor used at the dimension and/or chart of account levels to demote specific state needs for reporting.';
 COMMENT ON COLUMN edfi.ChartOfAccountReportingTag.TagValue IS 'The value associated with the reporting tag.';
 
+-- Extended Properties [edfi].[ChoiceStatusDescriptor] --
+COMMENT ON TABLE edfi.ChoiceStatusDescriptor IS 'The status of a plan choice, such as selected, recommended, or completed.';
+COMMENT ON COLUMN edfi.ChoiceStatusDescriptor.ChoiceStatusDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
 -- Extended Properties [edfi].[CitizenshipStatusDescriptor] --
 COMMENT ON TABLE edfi.CitizenshipStatusDescriptor IS 'An indicator of whether or not the person is a U.S. citizen.';
 COMMENT ON COLUMN edfi.CitizenshipStatusDescriptor.CitizenshipStatusDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
@@ -3228,6 +3232,10 @@ COMMENT ON COLUMN edfi.MagnetSpecialProgramEmphasisSchoolDescriptor.MagnetSpecia
 COMMENT ON TABLE edfi.MediumOfInstructionDescriptor IS 'The media through which teachers provide instruction to students and students and teachers communicate about instructional matters.';
 COMMENT ON COLUMN edfi.MediumOfInstructionDescriptor.MediumOfInstructionDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
 
+-- Extended Properties [edfi].[MeetingTypeDescriptor] --
+COMMENT ON TABLE edfi.MeetingTypeDescriptor IS 'The purpose of a meeting held about a student graduation plan.';
+COMMENT ON COLUMN edfi.MeetingTypeDescriptor.MeetingTypeDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
 -- Extended Properties [edfi].[MethodCreditEarnedDescriptor] --
 COMMENT ON TABLE edfi.MethodCreditEarnedDescriptor IS 'The method the credits were earned, for example:  Classroom, Examination, Transfer.';
 COMMENT ON COLUMN edfi.MethodCreditEarnedDescriptor.MethodCreditEarnedDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
@@ -3411,9 +3419,17 @@ COMMENT ON COLUMN edfi.OrganizationDepartment.ParentEducationOrganizationId IS '
 COMMENT ON TABLE edfi.OtherNameTypeDescriptor IS 'The types of alternate names for a person.';
 COMMENT ON COLUMN edfi.OtherNameTypeDescriptor.OtherNameTypeDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
 
+-- Extended Properties [edfi].[ParticipantTypeDescriptor] --
+COMMENT ON TABLE edfi.ParticipantTypeDescriptor IS 'The role of a person who took part in a graduation plan meeting.';
+COMMENT ON COLUMN edfi.ParticipantTypeDescriptor.ParticipantTypeDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
 -- Extended Properties [edfi].[ParticipationDescriptor] --
 COMMENT ON TABLE edfi.ParticipationDescriptor IS 'This descriptor defines participation in a yearly English language assessment.';
 COMMENT ON COLUMN edfi.ParticipationDescriptor.ParticipationDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
+-- Extended Properties [edfi].[ParticipationMethodDescriptor] --
+COMMENT ON TABLE edfi.ParticipationMethodDescriptor IS 'How a participant took part in a graduation plan meeting.';
+COMMENT ON COLUMN edfi.ParticipationMethodDescriptor.ParticipationMethodDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
 
 -- Extended Properties [edfi].[ParticipationStatusDescriptor] --
 COMMENT ON TABLE edfi.ParticipationStatusDescriptor IS 'The student''s program participation status.';
@@ -3581,6 +3597,18 @@ COMMENT ON COLUMN edfi.Person.SourceSystemDescriptorId IS 'This descriptor defin
 -- Extended Properties [edfi].[PersonalInformationVerificationDescriptor] --
 COMMENT ON TABLE edfi.PersonalInformationVerificationDescriptor IS 'The evidence presented to verify one''s personal identity; for example: driver''s license, passport, birth certificate, etc.';
 COMMENT ON COLUMN edfi.PersonalInformationVerificationDescriptor.PersonalInformationVerificationDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
+-- Extended Properties [edfi].[PlanChoiceTypeDescriptor] --
+COMMENT ON TABLE edfi.PlanChoiceTypeDescriptor IS 'The kind of selection recorded in a graduation plan, such as a career cluster, major, or post-secondary plan.';
+COMMENT ON COLUMN edfi.PlanChoiceTypeDescriptor.PlanChoiceTypeDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
+-- Extended Properties [edfi].[PlanDesignationDescriptor] --
+COMMENT ON TABLE edfi.PlanDesignationDescriptor IS 'Whether a student graduation plan is the student''s primary plan or an alternative plan.';
+COMMENT ON COLUMN edfi.PlanDesignationDescriptor.PlanDesignationDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
+
+-- Extended Properties [edfi].[PlanGoalTypeDescriptor] --
+COMMENT ON TABLE edfi.PlanGoalTypeDescriptor IS 'The category of a goal in a graduation plan.';
+COMMENT ON COLUMN edfi.PlanGoalTypeDescriptor.PlanGoalTypeDescriptorId IS 'A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.';
 
 -- Extended Properties [edfi].[PlatformTypeDescriptor] --
 COMMENT ON TABLE edfi.PlatformTypeDescriptor IS 'The platforms with which an assessment may be delivered.';
@@ -5591,6 +5619,82 @@ COMMENT ON COLUMN edfi.StudentGradebookEntry.NumericGradeEarned IS 'A final or i
 COMMENT ON COLUMN edfi.StudentGradebookEntry.PointsEarned IS 'The points earned for the submission. With extra credit, the points earned may exceed the max points.';
 COMMENT ON COLUMN edfi.StudentGradebookEntry.SubmissionStatusDescriptorId IS 'The status of the student''s submission.';
 COMMENT ON COLUMN edfi.StudentGradebookEntry.TimeFulfilled IS 'The time an assignment was turned in on the date fulfilled.';
+
+-- Extended Properties [edfi].[StudentGraduationPlan] --
+COMMENT ON TABLE edfi.StudentGraduationPlan IS 'This entity links a student to a GraduationPlan and records the student’s plan for a school year, including its designation, effective dates, finalization, narrative, meetings, choices, and goals.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.EndDate IS 'Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its EndDate to the day before the new record''s BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.FinalizedDate IS 'Date the plan was finalized. A plan without a FinalizedDate is not yet final.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanDesignationDescriptorId IS 'Whether this is the student''s Primary or an Alternative plan.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanName IS 'Human-readable name of the plan.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanNarrative IS 'Free-text narrative for the plan.';
+
+-- Extended Properties [edfi].[StudentGraduationPlanChoice] --
+COMMENT ON TABLE edfi.StudentGraduationPlanChoice IS 'Structured selections in the plan; at least one is required.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.PlanChoiceName IS 'The selected or recommended value (e.g., Health Science, Sports Medicine, Four-Year College).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.PlanChoiceTypeDescriptorId IS 'Kind of choice (Career Cluster, Major, Post-secondary Plan, Academy, …).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.ChoiceStatusDescriptorId IS 'The status of the choice (e.g., selected, recommended, completed).';
+
+-- Extended Properties [edfi].[StudentGraduationPlanGoal] --
+COMMENT ON TABLE edfi.StudentGraduationPlanGoal IS 'Student goal statements.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GoalDetails IS 'The goal statement (e.g., Veterinarian).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.PlanGoalTypeDescriptorId IS 'Career, academic, or post-secondary goal.';
+
+-- Extended Properties [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] --
+COMMENT ON TABLE edfi.StudentGraduationPlanGoalAchievementPeriodPeriod IS 'The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EndDate IS 'The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+
+-- Extended Properties [edfi].[StudentGraduationPlanMeeting] --
+COMMENT ON TABLE edfi.StudentGraduationPlanMeeting IS 'Meetings about the plan.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.MeetingDate IS 'Date the meeting occurred.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.MeetingTypeDescriptorId IS 'Type of meeting (initial planning, review, amendment, finalization).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.MeetingNarrative IS 'Narrative notes about the meeting.';
+
+-- Extended Properties [edfi].[StudentGraduationPlanMeetingParticipant] --
+COMMENT ON TABLE edfi.StudentGraduationPlanMeetingParticipant IS 'Who took part in the meeting.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.MeetingDate IS 'Date the meeting occurred.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.MeetingTypeDescriptorId IS 'Type of meeting (initial planning, review, amendment, finalization).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.ParticipantTypeDescriptorId IS 'Role of the participant (e.g., Parent/Step-Parent/Guardian, Other Representative, Counselor, Student).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.ContactUSI IS 'A unique alphanumeric code assigned to a contact.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.ParticipationMethodDescriptorId IS 'How the participant took part in the meeting (e.g., In Person, Phone, Video Conference).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.StaffUSI IS 'A unique alphanumeric code assigned to a staff.';
 
 -- Extended Properties [edfi].[StudentHealth] --
 COMMENT ON TABLE edfi.StudentHealth IS 'This entity stores the student health records.';

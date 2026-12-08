@@ -709,6 +709,11 @@ ALTER TABLE edfi.StudentGradebookEntry ADD COLUMN AggregateId int NOT NULL DEFAU
 CREATE INDEX ix_StudentGradebookEntry_aggid ON edfi.StudentGradebookEntry (AggregateId);
 
 
+CREATE SEQUENCE edfi.StudentGraduationPlan_aggseq START WITH -2147483648 INCREMENT BY 1 MINVALUE -2147483648;
+ALTER TABLE edfi.StudentGraduationPlan ADD COLUMN AggregateId int NOT NULL DEFAULT nextval('edfi.StudentGraduationPlan_aggseq'), ADD COLUMN AggregateData bytea;
+CREATE INDEX ix_StudentGraduationPlan_aggid ON edfi.StudentGraduationPlan (AggregateId);
+
+
 CREATE SEQUENCE edfi.StudentHealth_aggseq START WITH -2147483648 INCREMENT BY 1 MINVALUE -2147483648;
 ALTER TABLE edfi.StudentHealth ADD COLUMN AggregateId int NOT NULL DEFAULT nextval('edfi.StudentHealth_aggseq'), ADD COLUMN AggregateData bytea;
 CREATE INDEX ix_StudentHealth_aggid ON edfi.StudentHealth (AggregateId);
