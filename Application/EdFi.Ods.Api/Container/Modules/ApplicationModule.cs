@@ -184,6 +184,10 @@ namespace EdFi.Ods.Api.Container.Modules
                     new ResolvedParameter(
                         (p, c) => p.ParameterType == typeof(int) && p.Name == "defaultPageSizeLimit",
                         (p, c) => c.Resolve<ApiSettings>().DefaultPageSizeLimit))
+                .WithParameter(
+                    new ResolvedParameter(
+                        (p, c) => p.ParameterType == typeof(int) && p.Name == "defaultPageSize",
+                        (p, c) => c.Resolve<ApiSettings>().DefaultPageSize))
                 .As<IDefaultPageSizeLimitProvider>()
                 .SingleInstance();
 

@@ -60,5 +60,52 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Features.OpenApiMetadata.Factories
             [Assert]
             public void Should_contain_queryExpression() => _swaggerParameters.Keys.ShouldContain("queryExpression");
         }
+
+        public class When_creating_parameters_with_a_default_page_size_lower_than_the_limit : TestFixtureBase
+        {
+            private IDictionary<string, Parameter> _swaggerParameters;
+
+            protected override void Act()
+            {
+                var defaultPageSizeLimitProvider = new DefaultPageSizeLimitProvider(10000, 50);
+
+                _swaggerParameters =
+                    new OpenApiMetadataParametersFactory(defaultPageSizeLimitProvider).Create(false);
+            }
+
+            [Assert]
+            public void Should_set_limit_maximum_to_the_page_size_limit() => ((int)_swaggerParameters["limit"].maximum).ShouldBe(10000);
+
+            [Assert]
+            public void Should_keep_limit_default_at_25_for_the_swagger_ui_prefill() => _swaggerParameters["limit"].@default.ShouldBe(25);
+
+            [Assert]
+            public void Should_keep_page_size_default_at_25_for_the_swagger_ui_prefill() => _swaggerParameters["pageSize"].@default.ShouldBe(25);
+
+            [Assert]
+            public void Should_set_page_size_maximum_to_the_page_size_limit() => ((int)_swaggerParameters["pageSize"].maximum).ShouldBe(10000);
+        }
+
+        public class When_creating_parameters_for_composites : TestFixtureBase
+        {
+            private IDictionary<string, Parameter> _swaggerParameters;
+
+            protected override void Act()
+            {
+                var defaultPageSizeLimitProvider = new DefaultPageSizeLimitProvider(10000, 50);
+
+                _swaggerParameters =
+                    new OpenApiMetadataParametersFactory(defaultPageSizeLimitProvider).Create(true);
+            }
+
+            [Assert]
+            public void Should_keep_limit_default_at_25() => _swaggerParameters["limit"].@default.ShouldBe(25);
+
+            [Assert]
+            public void Should_set_limit_maximum_to_the_composite_maximum_page_size() => ((int)_swaggerParameters["limit"].maximum).ShouldBe(100);
+
+            [Assert]
+            public void Should_not_contain_page_size() => _swaggerParameters.Keys.ShouldNotContain("pageSize");
+        }
     }
 }
