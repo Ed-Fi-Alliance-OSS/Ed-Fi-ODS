@@ -252,8 +252,24 @@ namespace EdFi.Ods.Api.Container.Modules
                 .As<IPipelineFactory>()
                 .SingleInstance();
 
+            // With hashed secrets, a key that doesn't exist also costs a hash, so response times don't reveal which keys
+            // exist. Only the authenticator gets the decorator; other users of the provider don't need the extra hash.
             builder.RegisterType<ApiClientAuthenticator>()
                 .As<IApiClientAuthenticator>()
+                .WithParameter(
+                    new ResolvedParameter(
+                        (p, c) => p.ParameterType == typeof(IApiClientDetailsProvider),
+                        (p, c) =>
+                        {
+                            var apiClientDetailsProvider = c.Resolve<IApiClientDetailsProvider>();
+
+                            return c.Resolve<ApiSettings>().PlainTextSecrets
+                                ? apiClientDetailsProvider
+                                : new ApiClientNotFoundHashingDecorator(
+                                    apiClientDetailsProvider,
+                                    c.Resolve<ISecurePackedHashProvider>(),
+                                    c.Resolve<IHashConfigurationProvider>());
+                        }))
                 .SingleInstance();
 
             builder.RegisterType<EdFiAdminApiClientSecretWriter>()
