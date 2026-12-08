@@ -6946,6 +6946,48 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.ChartOfAccountAggregate.EdFi
         // -------------------------------------------------------------
     }
 }
+// Aggregate: ChoiceStatusDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.ChoiceStatusDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.ChoiceStatusDescriptor table of the ChoiceStatusDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int ChoiceStatusDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ> StudentGraduationPlanChoices  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
 // Aggregate: CitizenshipStatusDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.QueryModels.CitizenshipStatusDescriptorAggregate.EdFi
@@ -7717,6 +7759,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.ContactAggregate.EdFi
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationQ> StudentContactAssociations  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ> StudentGraduationPlanMeetingParticipants  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentIEPResponsibleContactAssociationAggregate.EdFi.StudentIEPResponsibleContactAssociationQ> StudentIEPResponsibleContactAssociations  { get; set; }
@@ -16997,6 +17042,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.GraduationPlanAggregate.EdFi
         protected virtual ICollection<NHibernate.QueryModels.PathAggregate.EdFi.PathQ> Paths  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ> StudentGraduationPlans  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentSchoolAssociationAggregate.EdFi.StudentSchoolAssociationAlternativeGraduationPlanQ> StudentSchoolAssociationAlternativeGraduationPlans  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
@@ -21451,6 +21499,48 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.MediumOfInstructionDescriptor
         // -------------------------------------------------------------
     }
 }
+// Aggregate: MeetingTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.MeetingTypeDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.MeetingTypeDescriptor table of the MeetingTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int MeetingTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingQ> StudentGraduationPlanMeetings  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
 // Aggregate: MethodCreditEarnedDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.QueryModels.MethodCreditEarnedDescriptorAggregate.EdFi
@@ -22812,6 +22902,48 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.OtherNameTypeDescriptorAggreg
         // -------------------------------------------------------------
     }
 }
+// Aggregate: ParticipantTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.ParticipantTypeDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.ParticipantTypeDescriptor table of the ParticipantTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int ParticipantTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ> StudentGraduationPlanMeetingParticipants  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
 // Aggregate: ParticipationDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationDescriptorAggregate.EdFi
@@ -22850,6 +22982,48 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationDescriptorAggreg
         // External references for NHibernate mappings and HQL query usage
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentLanguageInstructionProgramAssociationAggregate.EdFi.StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessmentQ> StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessments  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: ParticipationMethodDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationMethodDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.ParticipationMethodDescriptor table of the ParticipationMethodDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int ParticipationMethodDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ> StudentGraduationPlanMeetingParticipants  { get; set; }
     #pragma warning restore 114
         // -------------------------------------------------------------
     }
@@ -23963,6 +24137,132 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.PersonalInformationVerificati
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentAggregate.EdFi.StudentPersonalIdentificationDocumentQ> StudentPersonalIdentificationDocuments  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: PlanChoiceTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.PlanChoiceTypeDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.PlanChoiceTypeDescriptor table of the PlanChoiceTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int PlanChoiceTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ> StudentGraduationPlanChoices  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: PlanDesignationDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.PlanDesignationDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.PlanDesignationDescriptor table of the PlanDesignationDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int PlanDesignationDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ> StudentGraduationPlans  { get; set; }
+    #pragma warning restore 114
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: PlanGoalTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.PlanGoalTypeDescriptorAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.PlanGoalTypeDescriptor table of the PlanGoalTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorQ : QueryModels.DescriptorAggregate.EdFi.DescriptorQ
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual int PlanGoalTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalQ> StudentGraduationPlanGoals  { get; set; }
     #pragma warning restore 114
         // -------------------------------------------------------------
     }
@@ -28664,6 +28964,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.SchoolYearTypeAggregate.EdFi
         protected virtual ICollection<NHibernate.QueryModels.StudentEducationOrganizationAssociationAggregate.EdFi.StudentEducationOrganizationAssociationCohortYearQ> StudentEducationOrganizationAssociationCohortYears  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ> StudentGraduationPlans  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentLanguageInstructionProgramAssociationAggregate.EdFi.StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessmentQ> StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessments  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
@@ -30121,6 +30424,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StaffAggregate.EdFi
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StaffSectionAssociationAggregate.EdFi.StaffSectionAssociationQ> StaffSectionAssociations  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ> StudentGraduationPlanMeetingParticipants  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentIEPServiceDeliveryAggregate.EdFi.StudentIEPServiceDeliveryProviderQ> StudentIEPServiceDeliveryProviders  { get; set; }
@@ -32619,6 +32925,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentAggregate.EdFi
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentGradebookEntryAggregate.EdFi.StudentGradebookEntryQ> StudentGradebookEntries  { get; set; }
+    #pragma warning restore 114
+    #pragma warning disable 114
+        protected virtual ICollection<NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ> StudentGraduationPlans  { get; set; }
     #pragma warning restore 114
     #pragma warning disable 114
         protected virtual ICollection<NHibernate.QueryModels.StudentHealthAggregate.EdFi.StudentHealthQ> StudentHealths  { get; set; }
@@ -36157,6 +36466,306 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGradebookEntryAggregat
         protected virtual NHibernate.QueryModels.GradebookEntryAggregate.EdFi.GradebookEntryQ GradebookEntry { get; set; }
         protected virtual NHibernate.QueryModels.StudentAggregate.EdFi.StudentQ Student { get; set; }
         protected virtual NHibernate.QueryModels.SubmissionStatusDescriptorAggregate.EdFi.SubmissionStatusDescriptorQ SubmissionStatusDescriptor { get; set; }
+        // -------------------------------------------------------------
+    }
+}
+// Aggregate: StudentGraduationPlan
+
+namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi
+{
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlan table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanQ : AggregateRootWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        public virtual DateTime BeginDate { get; set; }
+        [DomainSignature]
+        public virtual long EducationOrganizationId { get; set; }
+        [DomainSignature]
+        public virtual int GraduationPlanTypeDescriptorId { get; set; }
+        [DomainSignature]
+        public virtual short GraduationSchoolYear { get; set; }
+        [DomainSignature]
+        public virtual short SchoolYear { get; set; }
+        [DomainSignature]
+        public virtual int StudentUSI { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual DateTime? EndDate  { get; set; }
+        public virtual DateTime? FinalizedDate  { get; set; }
+        public virtual int PlanDesignationDescriptorId  { get; set; }
+        public virtual string PlanName  { get; set; }
+        public virtual string PlanNarrative  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        public virtual ICollection<StudentGraduationPlanChoiceQ> StudentGraduationPlanChoices { get; set; }
+        public virtual ICollection<StudentGraduationPlanGoalQ> StudentGraduationPlanGoals { get; set; }
+        public virtual ICollection<StudentGraduationPlanMeetingQ> StudentGraduationPlanMeetings { get; set; }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.GraduationPlanAggregate.EdFi.GraduationPlanQ GraduationPlan { get; set; }
+        protected virtual NHibernate.QueryModels.PlanDesignationDescriptorAggregate.EdFi.PlanDesignationDescriptorQ PlanDesignationDescriptor { get; set; }
+        protected virtual NHibernate.QueryModels.SchoolYearTypeAggregate.EdFi.SchoolYearTypeQ SchoolYearType { get; set; }
+        protected virtual NHibernate.QueryModels.StudentAggregate.EdFi.StudentQ Student { get; set; }
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanChoice table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanChoiceQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ StudentGraduationPlan { get; set; }
+        [DomainSignature]
+        public virtual string PlanChoiceName { get; set; }
+        [DomainSignature]
+        public virtual int PlanChoiceTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual int? ChoiceStatusDescriptorId  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.ChoiceStatusDescriptorAggregate.EdFi.ChoiceStatusDescriptorQ ChoiceStatusDescriptor { get; set; }
+        protected virtual NHibernate.QueryModels.PlanChoiceTypeDescriptorAggregate.EdFi.PlanChoiceTypeDescriptorQ PlanChoiceTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoal table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoalQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ StudentGraduationPlan { get; set; }
+        [DomainSignature]
+        public virtual string GoalIdentifier { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual string GoalDetails  { get; set; }
+        public virtual int PlanGoalTypeDescriptorId  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        public virtual StudentGraduationPlanGoalAchievementPeriodPeriodQ StudentGraduationPlanGoalAchievementPeriodPeriod { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.PlanGoalTypeDescriptorAggregate.EdFi.PlanGoalTypeDescriptorQ PlanGoalTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriodPeriod table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoalAchievementPeriodPeriodQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalQ StudentGraduationPlanGoal { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual DateTime? EndDate  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeeting table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeetingQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ StudentGraduationPlan { get; set; }
+        [DomainSignature]
+        public virtual DateTime MeetingDate { get; set; }
+        [DomainSignature]
+        public virtual int MeetingTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual string MeetingNarrative  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        public virtual ICollection<StudentGraduationPlanMeetingParticipantQ> StudentGraduationPlanMeetingParticipants { get; set; }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.MeetingTypeDescriptorAggregate.EdFi.MeetingTypeDescriptorQ MeetingTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+    }
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeetingParticipant table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Serializable]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeetingParticipantQ : EntityWithCompositeKey
+    {
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, JsonIgnore, IgnoreDataMember]
+        public virtual NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingQ StudentGraduationPlanMeeting { get; set; }
+        [DomainSignature]
+        public virtual int ParticipantTypeDescriptorId { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Discriminator
+        // -------------------------------------------------------------
+
+        public virtual string Discriminator { get; set; }
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        public virtual int? ContactUSI  { get; set; }
+        public virtual int? ParticipationMethodDescriptorId  { get; set; }
+        public virtual int? StaffUSI  { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              External references for HQL Queries
+        // -------------------------------------------------------------
+
+        // External references for NHibernate mappings and HQL query usage
+        protected virtual NHibernate.QueryModels.ContactAggregate.EdFi.ContactQ Contact { get; set; }
+        protected virtual NHibernate.QueryModels.ParticipantTypeDescriptorAggregate.EdFi.ParticipantTypeDescriptorQ ParticipantTypeDescriptor { get; set; }
+        protected virtual NHibernate.QueryModels.ParticipationMethodDescriptorAggregate.EdFi.ParticipationMethodDescriptorQ ParticipationMethodDescriptor { get; set; }
+        protected virtual NHibernate.QueryModels.StaffAggregate.EdFi.StaffQ Staff { get; set; }
         // -------------------------------------------------------------
     }
 }

@@ -54326,6 +54326,280 @@ namespace EdFi.Ods.Api.Common.Models.Resources.ChartOfAccount.EdFi
     // -----------------------------------------------------------------
 
 }
+// Aggregate: ChoiceStatusDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.ChoiceStatusDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.ChoiceStatusDescriptor table of the ChoiceStatusDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptor : Entities.Common.EdFi.IChoiceStatusDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "ChoiceStatusDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static ChoiceStatusDescriptorPutPostRequestValidator _validator = new ChoiceStatusDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the ChoiceStatusDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int ChoiceStatusDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return ChoiceStatusDescriptorId; }
+            set { ChoiceStatusDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IChoiceStatusDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IChoiceStatusDescriptor).ChoiceStatusDescriptorId.Equals(compareTo.ChoiceStatusDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IChoiceStatusDescriptor).ChoiceStatusDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.ChoiceStatusDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IChoiceStatusDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.ChoiceStatusDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IChoiceStatusDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<ChoiceStatusDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<ChoiceStatusDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
 // Aggregate: CitizenshipStatusDescriptor
 
 namespace EdFi.Ods.Api.Common.Models.Resources.CitizenshipStatusDescriptor.EdFi
@@ -166264,6 +166538,280 @@ namespace EdFi.Ods.Api.Common.Models.Resources.MediumOfInstructionDescriptor.EdF
     // -----------------------------------------------------------------
 
 }
+// Aggregate: MeetingTypeDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.MeetingTypeDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.MeetingTypeDescriptor table of the MeetingTypeDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptor : Entities.Common.EdFi.IMeetingTypeDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "MeetingTypeDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static MeetingTypeDescriptorPutPostRequestValidator _validator = new MeetingTypeDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the MeetingTypeDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int MeetingTypeDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return MeetingTypeDescriptorId; }
+            set { MeetingTypeDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IMeetingTypeDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IMeetingTypeDescriptor).MeetingTypeDescriptorId.Equals(compareTo.MeetingTypeDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IMeetingTypeDescriptor).MeetingTypeDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.MeetingTypeDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IMeetingTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.MeetingTypeDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IMeetingTypeDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<MeetingTypeDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<MeetingTypeDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
 // Aggregate: MethodCreditEarnedDescriptor
 
 namespace EdFi.Ods.Api.Common.Models.Resources.MethodCreditEarnedDescriptor.EdFi
@@ -176981,6 +177529,280 @@ namespace EdFi.Ods.Api.Common.Models.Resources.OtherNameTypeDescriptor.EdFi
     // -----------------------------------------------------------------
 
 }
+// Aggregate: ParticipantTypeDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.ParticipantTypeDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.ParticipantTypeDescriptor table of the ParticipantTypeDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptor : Entities.Common.EdFi.IParticipantTypeDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "ParticipantTypeDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static ParticipantTypeDescriptorPutPostRequestValidator _validator = new ParticipantTypeDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the ParticipantTypeDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int ParticipantTypeDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return ParticipantTypeDescriptorId; }
+            set { ParticipantTypeDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IParticipantTypeDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IParticipantTypeDescriptor).ParticipantTypeDescriptorId.Equals(compareTo.ParticipantTypeDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IParticipantTypeDescriptor).ParticipantTypeDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.ParticipantTypeDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IParticipantTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.ParticipantTypeDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IParticipantTypeDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<ParticipantTypeDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<ParticipantTypeDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
 // Aggregate: ParticipationDescriptor
 
 namespace EdFi.Ods.Api.Common.Models.Resources.ParticipationDescriptor.EdFi
@@ -177227,6 +178049,280 @@ namespace EdFi.Ods.Api.Common.Models.Resources.ParticipationDescriptor.EdFi
     public class ParticipationDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<ParticipationDescriptor>
     {
         protected override bool PreValidate(FluentValidation.ValidationContext<ParticipationDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: ParticipationMethodDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.ParticipationMethodDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.ParticipationMethodDescriptor table of the ParticipationMethodDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptor : Entities.Common.EdFi.IParticipationMethodDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "ParticipationMethodDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static ParticipationMethodDescriptorPutPostRequestValidator _validator = new ParticipationMethodDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the ParticipationMethodDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int ParticipationMethodDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return ParticipationMethodDescriptorId; }
+            set { ParticipationMethodDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IParticipationMethodDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IParticipationMethodDescriptor).ParticipationMethodDescriptorId.Equals(compareTo.ParticipationMethodDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IParticipationMethodDescriptor).ParticipationMethodDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.ParticipationMethodDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IParticipationMethodDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.ParticipationMethodDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IParticipationMethodDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<ParticipationMethodDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<ParticipationMethodDescriptor> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {
@@ -185394,6 +186490,828 @@ namespace EdFi.Ods.Api.Common.Models.Resources.PersonalInformationVerificationDe
     public class PersonalInformationVerificationDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<PersonalInformationVerificationDescriptor>
     {
         protected override bool PreValidate(FluentValidation.ValidationContext<PersonalInformationVerificationDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: PlanChoiceTypeDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.PlanChoiceTypeDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.PlanChoiceTypeDescriptor table of the PlanChoiceTypeDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptor : Entities.Common.EdFi.IPlanChoiceTypeDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "PlanChoiceTypeDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static PlanChoiceTypeDescriptorPutPostRequestValidator _validator = new PlanChoiceTypeDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the PlanChoiceTypeDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int PlanChoiceTypeDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return PlanChoiceTypeDescriptorId; }
+            set { PlanChoiceTypeDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IPlanChoiceTypeDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IPlanChoiceTypeDescriptor).PlanChoiceTypeDescriptorId.Equals(compareTo.PlanChoiceTypeDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IPlanChoiceTypeDescriptor).PlanChoiceTypeDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.PlanChoiceTypeDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IPlanChoiceTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.PlanChoiceTypeDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IPlanChoiceTypeDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<PlanChoiceTypeDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<PlanChoiceTypeDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: PlanDesignationDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.PlanDesignationDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.PlanDesignationDescriptor table of the PlanDesignationDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptor : Entities.Common.EdFi.IPlanDesignationDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "PlanDesignationDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static PlanDesignationDescriptorPutPostRequestValidator _validator = new PlanDesignationDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the PlanDesignationDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int PlanDesignationDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return PlanDesignationDescriptorId; }
+            set { PlanDesignationDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IPlanDesignationDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IPlanDesignationDescriptor).PlanDesignationDescriptorId.Equals(compareTo.PlanDesignationDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IPlanDesignationDescriptor).PlanDesignationDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.PlanDesignationDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IPlanDesignationDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.PlanDesignationDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IPlanDesignationDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<PlanDesignationDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<PlanDesignationDescriptor> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: PlanGoalTypeDescriptor
+
+namespace EdFi.Ods.Api.Common.Models.Resources.PlanGoalTypeDescriptor.EdFi
+{
+    /// <summary>
+    /// A class which represents the edfi.PlanGoalTypeDescriptor table of the PlanGoalTypeDescriptor aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptor : Entities.Common.EdFi.IPlanGoalTypeDescriptor, Entities.Common.EdFi.IDescriptor, IHasETag, IDateVersionedEntity
+    {
+        private static FullName _fullName = new FullName("edfi", "PlanGoalTypeDescriptor");
+
+        // Fluent validator instance (threadsafe)
+        private static PlanGoalTypeDescriptorPutPostRequestValidator _validator = new PlanGoalTypeDescriptorPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the PlanGoalTypeDescriptor resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [JsonIgnore]
+        public int PlanGoalTypeDescriptorId { get; set; }
+
+        int IDescriptor.DescriptorId
+        {
+            get { return PlanGoalTypeDescriptorId; }
+            set { PlanGoalTypeDescriptorId = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IPlanGoalTypeDescriptor;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Derived Property
+            if (!(this as Entities.Common.EdFi.IPlanGoalTypeDescriptor).PlanGoalTypeDescriptorId.Equals(compareTo.PlanGoalTypeDescriptorId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            //Derived Property
+            hash.Add((this as Entities.Common.EdFi.IPlanGoalTypeDescriptor).PlanGoalTypeDescriptorId);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A code or abbreviation that is used to refer to the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(50, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="codeValue")]
+        public string CodeValue { get; set; }
+
+        /// <summary>
+        /// The description of the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(1024, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="description")]
+        public string Description { get; set; }
+
+        /// <summary>
+        /// The beginning date of the period when the descriptor is in effect. If omitted, the default is immediate effectiveness.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveBeginDate { get; set; }
+
+        /// <summary>
+        /// The end date of the period when the descriptor is in effect.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="effectiveEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EffectiveEndDate { get; set; }
+
+        /// <summary>
+        /// A globally unique namespace that identifies this descriptor set. Author is strongly encouraged to use the Universal Resource Identifier (http, ftp, file, etc.) for the source of the descriptor definition. Best practice is for this source to be the descriptor file itself, so that it can be machine-readable and be fetched in real-time, if necessary.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(255, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="namespace")]
+        public string Namespace { get; set; }
+
+        /// <summary>
+        /// A shortened description for the descriptor.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(75, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="shortDescription")]
+        public string ShortDescription { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        // NOT a lookup column, Not supported by this model, so there's "null object pattern" style implementation
+        public System.Collections.IDictionary Extensions {
+            get { return null; }
+            set { }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.PlanGoalTypeDescriptorMapper.SynchronizeTo(this, (Entities.Common.EdFi.IPlanGoalTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.PlanGoalTypeDescriptorMapper.MapTo(this, (Entities.Common.EdFi.IPlanGoalTypeDescriptor)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorPutPostRequestValidator : FluentValidation.AbstractValidator<PlanGoalTypeDescriptor>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<PlanGoalTypeDescriptor> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {
@@ -286210,6 +288128,2693 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGradebookEntry.EdFi
     public class StudentGradebookEntryPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGradebookEntry>
     {
         protected override bool PreValidate(FluentValidation.ValidationContext<StudentGradebookEntry> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+}
+// Aggregate: StudentGraduationPlan
+
+namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
+{
+    /// <summary>
+    /// Represents a reference to the StudentGraduationPlan resource.
+    /// </summary>
+    [DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanReference : IResourceReference
+    {
+        [DataMember(Name="beginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime BeginDate { get; set; }
+
+        [DataMember(Name="educationOrganizationId")]
+        public long EducationOrganizationId { get; set; }
+
+        [DataMember(Name="graduationPlanTypeDescriptor")][DescriptorExists("GraduationPlanTypeDescriptor")]
+        public string GraduationPlanTypeDescriptor { get; set; }
+
+        [DataMember(Name="graduationSchoolYear")]
+        public short GraduationSchoolYear { get; set; }
+
+        [DataMember(Name="schoolYear")]
+        public short SchoolYear { get; set; }
+
+        [DataMember(Name="studentUniqueId")]
+        public string StudentUniqueId 
+        {
+            get => _studentUniqueId;
+            set
+            {
+                _studentUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Student", value);
+            }
+        }
+        private string _studentUniqueId;
+
+        /// <summary>
+        /// Gets or sets the resource identifier of the referenced resource.
+        /// </summary>
+        public Guid ResourceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the discriminator value which identifies the concrete sub-type of the referenced resource
+        /// when the referenced resource has been derived; otherwise <b>null</b>.
+        /// </summary>
+        public string Discriminator { get; set; }
+
+
+        private Link _link;
+
+        [DataMember(Name="link")]
+        public Link Link
+        {
+            get
+            {
+                if (_link == null)
+                {
+                    // Only generate links when all values are present
+                    if (GeneratedArtifactStaticDependencies.ResourceLinksEnabled && IsReferenceFullyDefined())
+                        _link = CreateLink();
+                }
+
+                return _link;
+            }
+        }
+
+        /// <summary>
+        /// Indicates whether the reference has been fully defined (all key values are currently assigned non-default values).
+        /// </summary>
+        /// <returns><b>true</b> if the reference's properties are all set to non-default values; otherwise <b>false</b>.</returns>
+        public bool IsReferenceFullyDefined()
+        {
+            return BeginDate != default(DateTime) && EducationOrganizationId != default(long) && GraduationPlanTypeDescriptor != default(string) && GraduationSchoolYear != default(short) && SchoolYear != default(short) && StudentUniqueId != default(string);
+        }
+
+        IEnumerable<string> IResourceReference.GetUndefinedProperties()
+        {
+            if (BeginDate == default)
+            {
+                yield return "BeginDate";
+            }
+
+            if (EducationOrganizationId == default)
+            {
+                yield return "EducationOrganizationId";
+            }
+
+            if (GraduationPlanTypeDescriptor == default)
+            {
+                yield return "GraduationPlanTypeDescriptor";
+            }
+
+            if (GraduationSchoolYear == default)
+            {
+                yield return "GraduationSchoolYear";
+            }
+
+            if (SchoolYear == default)
+            {
+                yield return "SchoolYear";
+            }
+
+            if (StudentUniqueId == default)
+            {
+                yield return "StudentUniqueId";
+            }
+
+        }
+
+        private Link CreateLink()
+        {
+            var link = new Link
+            {
+                Rel = "StudentGraduationPlan",
+                Href = $"/ed-fi/studentGraduationPlans/{ResourceId:n}"
+            };
+
+            if (string.IsNullOrEmpty(Discriminator))
+                return link;
+
+            string[] linkParts = Discriminator.Split('.');
+
+            if (linkParts.Length < 2)
+                return link;
+
+            var resource = GeneratedArtifactStaticDependencies.ResourceModelProvider.GetResourceModel()
+                .GetResourceByFullName(new FullName(linkParts[0], linkParts[1]));
+
+            // return the default link if the relationship is already correct, and/or if the resource is not found.
+            if (resource == null || link.Rel == resource.Name)
+                return link;
+
+            return new Link
+            {
+                Rel = resource.Name,
+                Href = $"/{resource.SchemaUriSegment()}/{resource.PluralName.ToCamelCase()}/{ResourceId:n}"
+            };
+        }
+    } // Aggregate reference
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlan table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlan : Entities.Common.EdFi.IStudentGraduationPlan, IHasETag, IDateVersionedEntity, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlan");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanPutPostRequestValidator _validator = new StudentGraduationPlanPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        public StudentGraduationPlan()
+        {
+            StudentGraduationPlanChoices = new List<StudentGraduationPlanChoice>();
+            StudentGraduationPlanGoals = new List<StudentGraduationPlanGoal>();
+            StudentGraduationPlanMeetings = new List<StudentGraduationPlanMeeting>();
+        }
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+
+        /// <summary>
+        /// The unique identifier for the StudentGraduationPlan resource.
+        /// </summary>
+        [DataMember(Name="id")]
+        [JsonConverter(typeof(GuidConverter))]
+        public Guid Id { get; set; }
+
+        public IdentifierSource IdSource { get; set; }
+
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+
+        private bool _graduationPlanReferenceExplicitlyAssigned;
+        private GraduationPlan.EdFi.GraduationPlanReference _graduationPlanReference;
+        private GraduationPlan.EdFi.GraduationPlanReference ImplicitGraduationPlanReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_graduationPlanReference == null && !_graduationPlanReferenceExplicitlyAssigned)
+                    _graduationPlanReference = new GraduationPlan.EdFi.GraduationPlanReference();
+
+                return _graduationPlanReference;
+            }
+        }
+
+        [DataMember(Name="graduationPlanReference")]
+        [FullyDefinedReference][RequiredReference(isIdentifying: true)]
+        public GraduationPlan.EdFi.GraduationPlanReference GraduationPlanReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitGraduationPlanReference != null
+                    && (_graduationPlanReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitGraduationPlanReference.IsReferenceFullyDefined()))
+                    return ImplicitGraduationPlanReference;
+
+                return null;
+            }
+            set
+            {
+                _graduationPlanReferenceExplicitlyAssigned = true;
+                _graduationPlanReference = value;
+            }
+        }
+        private bool _schoolYearTypeReferenceExplicitlyAssigned;
+        private SchoolYearType.EdFi.SchoolYearTypeReference _schoolYearTypeReference;
+        private SchoolYearType.EdFi.SchoolYearTypeReference ImplicitSchoolYearTypeReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_schoolYearTypeReference == null && !_schoolYearTypeReferenceExplicitlyAssigned)
+                    _schoolYearTypeReference = new SchoolYearType.EdFi.SchoolYearTypeReference();
+
+                return _schoolYearTypeReference;
+            }
+        }
+
+        [DataMember(Name="schoolYearTypeReference")]
+        [FullyDefinedReference][RequiredReference(isIdentifying: true)]
+        public SchoolYearType.EdFi.SchoolYearTypeReference SchoolYearTypeReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitSchoolYearTypeReference != null
+                    && (_schoolYearTypeReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitSchoolYearTypeReference.IsReferenceFullyDefined()))
+                    return ImplicitSchoolYearTypeReference;
+
+                return null;
+            }
+            set
+            {
+                _schoolYearTypeReferenceExplicitlyAssigned = true;
+                _schoolYearTypeReference = value;
+            }
+        }
+        private bool _studentReferenceExplicitlyAssigned;
+        private Student.EdFi.StudentReference _studentReference;
+        private Student.EdFi.StudentReference ImplicitStudentReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_studentReference == null && !_studentReferenceExplicitlyAssigned)
+                    _studentReference = new Student.EdFi.StudentReference();
+
+                return _studentReference;
+            }
+        }
+
+        [DataMember(Name="studentReference")]
+        [FullyDefinedReference][RequiredReference(isIdentifying: true)]
+        public Student.EdFi.StudentReference StudentReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitStudentReference != null
+                    && (_studentReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitStudentReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentReference;
+
+                return null;
+            }
+            set
+            {
+                _studentReferenceExplicitlyAssigned = true;
+                _studentReference = value;
+            }
+        }
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [DataMember(Name="beginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime BeginDate { get; set; }
+
+        /// <summary>
+        /// The identifier assigned to an education organization.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        long Entities.Common.EdFi.IStudentGraduationPlan.EducationOrganizationId
+        {
+            get
+            {
+                if (ImplicitGraduationPlanReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitGraduationPlanReference.IsReferenceFullyDefined()))
+                    return ImplicitGraduationPlanReference.EducationOrganizationId;
+
+                return default(long);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // GraduationPlan
+                _graduationPlanReferenceExplicitlyAssigned = false;
+                ImplicitGraduationPlanReference.EducationOrganizationId = value;
+            }
+        }
+
+        /// <summary>
+        /// The type of academic plan the student is following for graduation.
+        /// </summary>
+
+        // IS in a reference (StudentGraduationPlan.GraduationPlanTypeDescriptorId), IS a lookup column 
+        string Entities.Common.EdFi.IStudentGraduationPlan.GraduationPlanTypeDescriptor
+        {
+            get
+            {
+                if (ImplicitGraduationPlanReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitGraduationPlanReference.IsReferenceFullyDefined()))
+                    return ImplicitGraduationPlanReference.GraduationPlanTypeDescriptor;
+
+                return null;
+            }
+            set
+            {
+                ImplicitGraduationPlanReference.GraduationPlanTypeDescriptor = value;
+            }
+        }
+
+        /// <summary>
+        /// The school year the student is expected to graduate.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        short Entities.Common.EdFi.IStudentGraduationPlan.GraduationSchoolYear
+        {
+            get
+            {
+                if (ImplicitGraduationPlanReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitGraduationPlanReference.IsReferenceFullyDefined()))
+                    return ImplicitGraduationPlanReference.GraduationSchoolYear;
+
+                return default(short);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // GraduationPlan
+                _graduationPlanReferenceExplicitlyAssigned = false;
+                ImplicitGraduationPlanReference.GraduationSchoolYear = value;
+            }
+        }
+
+        /// <summary>
+        /// The school year in which the plan is active.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        short Entities.Common.EdFi.IStudentGraduationPlan.SchoolYear
+        {
+            get
+            {
+                if (ImplicitSchoolYearTypeReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitSchoolYearTypeReference.IsReferenceFullyDefined()))
+                    return ImplicitSchoolYearTypeReference.SchoolYear;
+
+                return default(short);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // SchoolYearType
+                _schoolYearTypeReferenceExplicitlyAssigned = false;
+                ImplicitSchoolYearTypeReference.SchoolYear = value;
+            }
+        }
+
+        /// <summary>
+        /// A unique alphanumeric code assigned to a student.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentGraduationPlan.StudentUniqueId
+        {
+            get
+            {
+                if (ImplicitStudentReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStudentReference.IsReferenceFullyDefined()))
+                    return ImplicitStudentReference.StudentUniqueId;
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // Student
+                _studentReferenceExplicitlyAssigned = false;
+                ImplicitStudentReference.StudentUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Student", value);                
+            }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlan;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+
+            // Standard Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).BeginDate.Equals(compareTo.BeginDate))
+                return false;
+
+
+            // Referenced Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).EducationOrganizationId.Equals(compareTo.EducationOrganizationId))
+                return false;
+
+
+            // Unified Type Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationPlanTypeDescriptor, compareTo.GraduationPlanTypeDescriptor))
+                return false;
+
+
+            // Referenced Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationSchoolYear.Equals(compareTo.GraduationSchoolYear))
+                return false;
+
+
+            // Referenced Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).SchoolYear.Equals(compareTo.SchoolYear))
+                return false;
+
+
+            // Referenced Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentGraduationPlan).StudentUniqueId, compareTo.StudentUniqueId))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).BeginDate);
+
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).EducationOrganizationId);
+
+            //Unified Type Property
+            hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationPlanTypeDescriptor);
+
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationSchoolYear);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).SchoolYear);
+
+            //Referenced Property
+            hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).StudentUniqueId);
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its EndDate to the day before the new record's BeginDate.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="endDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EndDate { get; set; }
+
+        /// <summary>
+        /// Date the plan was finalized. A plan without a FinalizedDate is not yet final.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="finalizedDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? FinalizedDate { get; set; }
+
+        /// <summary>
+        /// Whether this is the student's Primary or an Alternative plan.
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="planDesignationDescriptor")][DescriptorExists("PlanDesignationDescriptor")]
+        public string PlanDesignationDescriptor { get; set; }
+
+        /// <summary>
+        /// Human-readable name of the plan.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(120, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="planName")]
+        public string PlanName { get; set; }
+
+        /// <summary>
+        /// Free-text narrative for the plan.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(2048, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="planNarrative")]
+        public string PlanNarrative { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlan")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        private ICollection<StudentGraduationPlanChoice> _studentGraduationPlanChoices;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanChoice> _studentGraduationPlanChoicesCovariant;
+
+        [NoDuplicateMembers][RequiredCollection]
+        [DataMember(Name="choices")]
+        public ICollection<StudentGraduationPlanChoice> StudentGraduationPlanChoices
+        {
+            get { return _studentGraduationPlanChoices; }
+            set
+            {
+                if (value == null) return;
+                // Initialize primary list with notifying adapter immediately wired up so existing items are associated with the parent
+                var list = new CollectionAdapterWithAddNotifications<StudentGraduationPlanChoice>(value,
+                    (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanChoice)e.Item).StudentGraduationPlan = this);
+                _studentGraduationPlanChoices = list;
+
+                // Initialize covariant list with notifying adapter with deferred wire up so only new items are processed (optimization)
+                var covariantList = new CovariantCollectionAdapterWithAddNotifications<Entities.Common.EdFi.IStudentGraduationPlanChoice, StudentGraduationPlanChoice>(value);
+                covariantList.ItemAdded += (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanChoice)e.Item).StudentGraduationPlan = this;
+                _studentGraduationPlanChoicesCovariant = covariantList;
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanChoice> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanChoices
+        {
+            get { return _studentGraduationPlanChoicesCovariant; }
+            set { StudentGraduationPlanChoices = new List<StudentGraduationPlanChoice>(value.Cast<StudentGraduationPlanChoice>()); }
+        }
+
+        private ICollection<StudentGraduationPlanGoal> _studentGraduationPlanGoals;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanGoal> _studentGraduationPlanGoalsCovariant;
+
+        [NoDuplicateMembers]
+        [DataMember(Name="goals")]
+        public ICollection<StudentGraduationPlanGoal> StudentGraduationPlanGoals
+        {
+            get { return _studentGraduationPlanGoals; }
+            set
+            {
+                if (value == null) return;
+                // Initialize primary list with notifying adapter immediately wired up so existing items are associated with the parent
+                var list = new CollectionAdapterWithAddNotifications<StudentGraduationPlanGoal>(value,
+                    (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanGoal)e.Item).StudentGraduationPlan = this);
+                _studentGraduationPlanGoals = list;
+
+                // Initialize covariant list with notifying adapter with deferred wire up so only new items are processed (optimization)
+                var covariantList = new CovariantCollectionAdapterWithAddNotifications<Entities.Common.EdFi.IStudentGraduationPlanGoal, StudentGraduationPlanGoal>(value);
+                covariantList.ItemAdded += (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanGoal)e.Item).StudentGraduationPlan = this;
+                _studentGraduationPlanGoalsCovariant = covariantList;
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanGoal> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanGoals
+        {
+            get { return _studentGraduationPlanGoalsCovariant; }
+            set { StudentGraduationPlanGoals = new List<StudentGraduationPlanGoal>(value.Cast<StudentGraduationPlanGoal>()); }
+        }
+
+        private ICollection<StudentGraduationPlanMeeting> _studentGraduationPlanMeetings;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeeting> _studentGraduationPlanMeetingsCovariant;
+
+        [NoDuplicateMembers]
+        [DataMember(Name="meetings")]
+        public ICollection<StudentGraduationPlanMeeting> StudentGraduationPlanMeetings
+        {
+            get { return _studentGraduationPlanMeetings; }
+            set
+            {
+                if (value == null) return;
+                // Initialize primary list with notifying adapter immediately wired up so existing items are associated with the parent
+                var list = new CollectionAdapterWithAddNotifications<StudentGraduationPlanMeeting>(value,
+                    (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanMeeting)e.Item).StudentGraduationPlan = this);
+                _studentGraduationPlanMeetings = list;
+
+                // Initialize covariant list with notifying adapter with deferred wire up so only new items are processed (optimization)
+                var covariantList = new CovariantCollectionAdapterWithAddNotifications<Entities.Common.EdFi.IStudentGraduationPlanMeeting, StudentGraduationPlanMeeting>(value);
+                covariantList.ItemAdded += (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanMeeting)e.Item).StudentGraduationPlan = this;
+                _studentGraduationPlanMeetingsCovariant = covariantList;
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeeting> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanMeetings
+        {
+            get { return _studentGraduationPlanMeetingsCovariant; }
+            set { StudentGraduationPlanMeetings = new List<StudentGraduationPlanMeeting>(value.Cast<StudentGraduationPlanMeeting>()); }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+
+        [DataMember(Name="_etag")]
+        public virtual string ETag { get; set; }
+            
+        [DataMember(Name="_lastModifiedDate")]
+        public virtual DateTime LastModifiedDate { get; set; }
+
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+
+        [OnDeserialized]
+        internal void OnDeserialized(StreamingContext context)
+        {
+            // Reconnect collection item parent references on deserialization
+            if (_studentGraduationPlanChoices != null) foreach (var item in _studentGraduationPlanChoices)
+            {
+                item.StudentGraduationPlan = this;
+            }
+
+            if (_studentGraduationPlanGoals != null) foreach (var item in _studentGraduationPlanGoals)
+            {
+                item.StudentGraduationPlan = this;
+            }
+
+            if (_studentGraduationPlanMeetings != null) foreach (var item in _studentGraduationPlanMeetings)
+            {
+                item.StudentGraduationPlan = this;
+            }
+
+        }
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlan)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlan)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.GraduationPlanResourceId
+        {
+            get { return null; }
+            set { ImplicitGraduationPlanReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentGraduationPlan.GraduationPlanDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitGraduationPlanReference.Discriminator = value; }
+        }
+
+
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.SchoolYearTypeResourceId
+        {
+            get { return null; }
+            set { ImplicitSchoolYearTypeReference.ResourceId = value ?? default(Guid); }
+        }
+
+
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.StudentResourceId
+        {
+            get { return null; }
+            set { ImplicitStudentReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentGraduationPlan.StudentDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitStudentReference.Discriminator = value; }
+        }
+
+
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+                if (StudentGraduationPlanChoices.Any() && mappingContract?.IsMemberSupported("StudentGraduationPlanChoices") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentGraduationPlanChoices");
+    
+                    foreach (var result in ValidationHelpers.ValidateCollection(new ValidationContext(StudentGraduationPlanChoices, validationContext, validationContext.Items.ForCollection("StudentGraduationPlanChoices"))))
+                    {
+                        yield return result;
+                    }
+                }
+
+                if (StudentGraduationPlanGoals.Any() && mappingContract?.IsMemberSupported("StudentGraduationPlanGoals") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentGraduationPlanGoals");
+    
+                    foreach (var result in ValidationHelpers.ValidateCollection(new ValidationContext(StudentGraduationPlanGoals, validationContext, validationContext.Items.ForCollection("StudentGraduationPlanGoals"))))
+                    {
+                        yield return result;
+                    }
+                }
+
+                if (StudentGraduationPlanMeetings.Any() && mappingContract?.IsMemberSupported("StudentGraduationPlanMeetings") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentGraduationPlanMeetings");
+    
+                    foreach (var result in ValidationHelpers.ValidateCollection(new ValidationContext(StudentGraduationPlanMeetings, validationContext, validationContext.Items.ForCollection("StudentGraduationPlanMeetings"))))
+                    {
+                        yield return result;
+                    }
+                }
+
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlan>
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlan = new FullName("edfi", "StudentGraduationPlan");
+
+        // Declare collection item validators
+        private StudentGraduationPlanChoicePutPostRequestValidator _studentGraduationPlanChoicesValidator = new ();
+        private StudentGraduationPlanGoalPutPostRequestValidator _studentGraduationPlanGoalsValidator = new ();
+        private StudentGraduationPlanMeetingPutPostRequestValidator _studentGraduationPlanMeetingsValidator = new ();
+
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlan> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            // Profile-based collection item filter validation
+            string profileName = null;
+
+            // Get the current mapping contract
+            var mappingContract = (StudentGraduationPlanMappingContract) GeneratedArtifactStaticDependencies.MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlan);
+
+            if (mappingContract != null)
+            {
+                if (mappingContract.IsStudentGraduationPlanChoiceIncluded != null)
+                {
+                    var hasInvalidStudentGraduationPlanChoicesItems = instance.StudentGraduationPlanChoices.Any(x => !mappingContract.IsStudentGraduationPlanChoiceIncluded(x));
+        
+                    if (hasInvalidStudentGraduationPlanChoicesItems)
+                    {
+                        profileName ??= GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                        failures.Add(new ValidationFailure("StudentGraduationPlanChoices", $"A supplied 'StudentGraduationPlanChoice' has a descriptor value that does not conform with the filter values defined by profile '{profileName}'."));
+                    }
+                }
+
+                if (mappingContract.IsStudentGraduationPlanGoalIncluded != null)
+                {
+                    var hasInvalidStudentGraduationPlanGoalsItems = instance.StudentGraduationPlanGoals.Any(x => !mappingContract.IsStudentGraduationPlanGoalIncluded(x));
+        
+                    if (hasInvalidStudentGraduationPlanGoalsItems)
+                    {
+                        profileName ??= GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                        failures.Add(new ValidationFailure("StudentGraduationPlanGoals", $"A supplied 'StudentGraduationPlanGoal' has a descriptor value that does not conform with the filter values defined by profile '{profileName}'."));
+                    }
+                }
+
+                if (mappingContract.IsStudentGraduationPlanMeetingIncluded != null)
+                {
+                    var hasInvalidStudentGraduationPlanMeetingsItems = instance.StudentGraduationPlanMeetings.Any(x => !mappingContract.IsStudentGraduationPlanMeetingIncluded(x));
+        
+                    if (hasInvalidStudentGraduationPlanMeetingsItems)
+                    {
+                        profileName ??= GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                        failures.Add(new ValidationFailure("StudentGraduationPlanMeetings", $"A supplied 'StudentGraduationPlanMeeting' has a descriptor value that does not conform with the filter values defined by profile '{profileName}'."));
+                    }
+                }
+
+            }
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanChoice table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanChoice : Entities.Common.EdFi.IStudentGraduationPlanChoice, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanChoice");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanChoicePutPostRequestValidator _validator = new StudentGraduationPlanChoicePutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentGraduationPlan _studentGraduationPlan;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanChoice.StudentGraduationPlan
+        {
+            get { return _studentGraduationPlan; }
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentGraduationPlan StudentGraduationPlan
+        {
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        private void SetStudentGraduationPlan(Entities.Common.EdFi.IStudentGraduationPlan value)
+        {
+            _studentGraduationPlan = value;
+        }
+
+        /// <summary>
+        /// The selected or recommended value (e.g., Health Science, Sports Medicine, Four-Year College).
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(120, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="planChoiceName")]
+        public string PlanChoiceName { get; set; }
+
+        /// <summary>
+        /// Kind of choice (Career Cluster, Major, Post-secondary Plan, Academy,  ).
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="planChoiceTypeDescriptor")][DescriptorExists("PlanChoiceTypeDescriptor")]
+        public string PlanChoiceTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanChoice;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentGraduationPlan == null || !_studentGraduationPlan.Equals(compareTo.StudentGraduationPlan))
+                return false;
+
+
+            // Standard Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentGraduationPlanChoice).PlanChoiceName, compareTo.PlanChoiceName))
+                return false;
+
+
+            // Standard Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentGraduationPlanChoice).PlanChoiceTypeDescriptor, compareTo.PlanChoiceTypeDescriptor))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentGraduationPlan != null)
+                hash.Add(_studentGraduationPlan);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanChoice).PlanChoiceName);
+
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanChoice).PlanChoiceTypeDescriptor);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// The status of the choice (e.g., selected, recommended, completed).
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="choiceStatusDescriptor")][DescriptorExists("ChoiceStatusDescriptor")]
+        public string ChoiceStatusDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanChoice")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanChoiceMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanChoice)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanChoiceMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanChoice)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanChoicePutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanChoice>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanChoice> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoal table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoal : Entities.Common.EdFi.IStudentGraduationPlanGoal, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanGoal");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanGoalPutPostRequestValidator _validator = new StudentGraduationPlanGoalPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentGraduationPlan _studentGraduationPlan;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanGoal.StudentGraduationPlan
+        {
+            get { return _studentGraduationPlan; }
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentGraduationPlan StudentGraduationPlan
+        {
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        private void SetStudentGraduationPlan(Entities.Common.EdFi.IStudentGraduationPlan value)
+        {
+            _studentGraduationPlan = value;
+        }
+
+        /// <summary>
+        /// Identifier for the goal within the plan. Allows more than one goal of the same type.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(120, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="goalIdentifier")]
+        public string GoalIdentifier { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanGoal;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentGraduationPlan == null || !_studentGraduationPlan.Equals(compareTo.StudentGraduationPlan))
+                return false;
+
+
+            // Standard Property
+            if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((this as Entities.Common.EdFi.IStudentGraduationPlanGoal).GoalIdentifier, compareTo.GoalIdentifier))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentGraduationPlan != null)
+                hash.Add(_studentGraduationPlan);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanGoal).GoalIdentifier);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// The goal statement (e.g., Veterinarian).
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(2048, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="goalDetails")]
+        public string GoalDetails { get; set; }
+
+        /// <summary>
+        /// Career, academic, or post-secondary goal.
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="planGoalTypeDescriptor")][DescriptorExists("PlanGoalTypeDescriptor")]
+        public string PlanGoalTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        /// <summary>
+        /// achievementPeriodPeriod
+        /// </summary>
+        
+        [DataMember(Name = "achievementPeriodPeriod")]
+        public StudentGraduationPlanGoalAchievementPeriodPeriod StudentGraduationPlanGoalAchievementPeriodPeriod { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriodPeriod
+        {
+            get { return StudentGraduationPlanGoalAchievementPeriodPeriod; }
+            set { StudentGraduationPlanGoalAchievementPeriodPeriod = (StudentGraduationPlanGoalAchievementPeriodPeriod) value; }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanGoal")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanGoalMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoal)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanGoalMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoal)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+                if (StudentGraduationPlanGoalAchievementPeriodPeriod != null && mappingContract?.IsMemberSupported("StudentGraduationPlanGoalAchievementPeriodPeriod") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentGraduationPlanGoalAchievementPeriodPeriod");
+
+                    foreach (var result in ValidationHelpers.ValidateEmbeddedObject(new ValidationContext(StudentGraduationPlanGoalAchievementPeriodPeriod, validationContext, validationContext.Items.ForEmbeddedObject("StudentGraduationPlanGoalAchievementPeriodPeriod"))))
+                    {
+                        yield return result;
+                    }
+                }
+
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoalPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanGoal>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanGoal> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriodPeriod table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoalAchievementPeriodPeriod : Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriodPeriod");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator _validator = new StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentGraduationPlanGoal _studentGraduationPlanGoal;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriodPeriod.StudentGraduationPlanGoal
+        {
+            get { return _studentGraduationPlanGoal; }
+            set { SetStudentGraduationPlanGoal(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentGraduationPlanGoal StudentGraduationPlanGoal
+        {
+            set { SetStudentGraduationPlanGoal(value); }
+        }
+
+        private void SetStudentGraduationPlanGoal(Entities.Common.EdFi.IStudentGraduationPlanGoal value)
+        {
+            _studentGraduationPlanGoal = value;
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentGraduationPlanGoal == null || !_studentGraduationPlanGoal.Equals(compareTo.StudentGraduationPlanGoal))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentGraduationPlanGoal != null)
+                hash.Add(_studentGraduationPlanGoal);
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="endDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? EndDate { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanGoalAchievementPeriodPeriod>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanGoalAchievementPeriodPeriod> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeeting table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeeting : Entities.Common.EdFi.IStudentGraduationPlanMeeting, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanMeeting");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanMeetingPutPostRequestValidator _validator = new StudentGraduationPlanMeetingPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        public StudentGraduationPlanMeeting()
+        {
+            StudentGraduationPlanMeetingParticipants = new List<StudentGraduationPlanMeetingParticipant>();
+        }
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentGraduationPlan _studentGraduationPlan;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanMeeting.StudentGraduationPlan
+        {
+            get { return _studentGraduationPlan; }
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentGraduationPlan StudentGraduationPlan
+        {
+            set { SetStudentGraduationPlan(value); }
+        }
+
+        private void SetStudentGraduationPlan(Entities.Common.EdFi.IStudentGraduationPlan value)
+        {
+            _studentGraduationPlan = value;
+        }
+
+        /// <summary>
+        /// Date the meeting occurred.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [DataMember(Name="meetingDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime MeetingDate { get; set; }
+
+        /// <summary>
+        /// Type of meeting (initial planning, review, amendment, finalization).
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="meetingTypeDescriptor")][DescriptorExists("MeetingTypeDescriptor")]
+        public string MeetingTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanMeeting;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentGraduationPlan == null || !_studentGraduationPlan.Equals(compareTo.StudentGraduationPlan))
+                return false;
+
+
+            // Standard Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlanMeeting).MeetingDate.Equals(compareTo.MeetingDate))
+                return false;
+
+
+            // Standard Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentGraduationPlanMeeting).MeetingTypeDescriptor, compareTo.MeetingTypeDescriptor))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentGraduationPlan != null)
+                hash.Add(_studentGraduationPlan);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanMeeting).MeetingDate);
+
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanMeeting).MeetingTypeDescriptor);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Narrative notes about the meeting.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [NonDefaultStringLength(2048, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="meetingNarrative")]
+        public string MeetingNarrative { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanMeeting")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        private ICollection<StudentGraduationPlanMeetingParticipant> _studentGraduationPlanMeetingParticipants;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant> _studentGraduationPlanMeetingParticipantsCovariant;
+
+        [NoDuplicateMembers]
+        [DataMember(Name="participants")]
+        public ICollection<StudentGraduationPlanMeetingParticipant> StudentGraduationPlanMeetingParticipants
+        {
+            get { return _studentGraduationPlanMeetingParticipants; }
+            set
+            {
+                if (value == null) return;
+                // Initialize primary list with notifying adapter immediately wired up so existing items are associated with the parent
+                var list = new CollectionAdapterWithAddNotifications<StudentGraduationPlanMeetingParticipant>(value,
+                    (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant)e.Item).StudentGraduationPlanMeeting = this);
+                _studentGraduationPlanMeetingParticipants = list;
+
+                // Initialize covariant list with notifying adapter with deferred wire up so only new items are processed (optimization)
+                var covariantList = new CovariantCollectionAdapterWithAddNotifications<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant, StudentGraduationPlanMeetingParticipant>(value);
+                covariantList.ItemAdded += (s, e) => ((Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant)e.Item).StudentGraduationPlanMeeting = this;
+                _studentGraduationPlanMeetingParticipantsCovariant = covariantList;
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant> Entities.Common.EdFi.IStudentGraduationPlanMeeting.StudentGraduationPlanMeetingParticipants
+        {
+            get { return _studentGraduationPlanMeetingParticipantsCovariant; }
+            set { StudentGraduationPlanMeetingParticipants = new List<StudentGraduationPlanMeetingParticipant>(value.Cast<StudentGraduationPlanMeetingParticipant>()); }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+
+        [OnDeserialized]
+        internal void OnDeserialized(StreamingContext context)
+        {
+            // Reconnect collection item parent references on deserialization
+            if (_studentGraduationPlanMeetingParticipants != null) foreach (var item in _studentGraduationPlanMeetingParticipants)
+            {
+                item.StudentGraduationPlanMeeting = this;
+            }
+
+        }
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanMeetingMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanMeeting)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanMeetingMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanMeeting)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+                if (StudentGraduationPlanMeetingParticipants.Any() && mappingContract?.IsMemberSupported("StudentGraduationPlanMeetingParticipants") != false)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append("StudentGraduationPlanMeetingParticipants");
+    
+                    foreach (var result in ValidationHelpers.ValidateCollection(new ValidationContext(StudentGraduationPlanMeetingParticipants, validationContext, validationContext.Items.ForCollection("StudentGraduationPlanMeetingParticipants"))))
+                    {
+                        yield return result;
+                    }
+                }
+
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeetingPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanMeeting>
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanMeeting = new FullName("edfi", "StudentGraduationPlanMeeting");
+
+        // Declare collection item validators
+        private StudentGraduationPlanMeetingParticipantPutPostRequestValidator _studentGraduationPlanMeetingParticipantsValidator = new ();
+
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanMeeting> context, FluentValidation.Results.ValidationResult result)
+        {
+            if (context.InstanceToValidate == null)
+            {
+                result.Errors.Add(new ValidationFailure("", "Please ensure a model was supplied."));
+
+                return false;
+            }
+
+            var instance = context.InstanceToValidate;
+
+            var failures = new List<ValidationFailure>();
+
+            // Profile-based collection item filter validation
+            string profileName = null;
+
+            // Get the current mapping contract
+            var mappingContract = (StudentGraduationPlanMeetingMappingContract) GeneratedArtifactStaticDependencies.MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanMeeting);
+
+            if (mappingContract != null)
+            {
+                if (mappingContract.IsStudentGraduationPlanMeetingParticipantIncluded != null)
+                {
+                    var hasInvalidStudentGraduationPlanMeetingParticipantsItems = instance.StudentGraduationPlanMeetingParticipants.Any(x => !mappingContract.IsStudentGraduationPlanMeetingParticipantIncluded(x));
+        
+                    if (hasInvalidStudentGraduationPlanMeetingParticipantsItems)
+                    {
+                        profileName ??= GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                        failures.Add(new ValidationFailure("StudentGraduationPlanMeetingParticipants", $"A supplied 'StudentGraduationPlanMeetingParticipant' has a descriptor value that does not conform with the filter values defined by profile '{profileName}'."));
+                    }
+                }
+
+            }
+
+            if (failures.Any())
+            {
+                foreach (var failure in failures)
+                {
+                    result.Errors.Add(failure);
+                }
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // -----------------------------------------------------------------
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeetingParticipant table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// </summary>
+    [Serializable, DataContract]
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeetingParticipant : Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant, IValidatableObject
+    {
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanMeetingParticipant");
+
+        // Fluent validator instance (threadsafe)
+        private static StudentGraduationPlanMeetingParticipantPutPostRequestValidator _validator = new StudentGraduationPlanMeetingParticipantPutPostRequestValidator();
+        
+#pragma warning disable 414
+        private bool _SuspendReferenceAssignmentCheck = false;
+        public void SuspendReferenceAssignmentCheck() { _SuspendReferenceAssignmentCheck = true; }
+#pragma warning restore 414
+
+        // =============================================================
+        //                         Constructor
+        // -------------------------------------------------------------
+
+        
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                Unique Identifier
+        // ------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // =============================================================
+        //                         References
+        // -------------------------------------------------------------
+
+        private bool _contactReferenceExplicitlyAssigned;
+        private Contact.EdFi.ContactReference _contactReference;
+        private Contact.EdFi.ContactReference ImplicitContactReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_contactReference == null && !_contactReferenceExplicitlyAssigned)
+                    _contactReference = new Contact.EdFi.ContactReference();
+
+                return _contactReference;
+            }
+        }
+
+        [DataMember(Name="contactReference")]
+        [FullyDefinedReference]
+        public Contact.EdFi.ContactReference ContactReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitContactReference != null
+                    && (_contactReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitContactReference.IsReferenceFullyDefined()))
+                    return ImplicitContactReference;
+
+                return null;
+            }
+            set
+            {
+                _contactReferenceExplicitlyAssigned = true;
+                _contactReference = value;
+            }
+        }
+        private bool _staffReferenceExplicitlyAssigned;
+        private Staff.EdFi.StaffReference _staffReference;
+        private Staff.EdFi.StaffReference ImplicitStaffReference
+        {
+            get
+            {
+                // if the Reference is null, it is instantiated unless it has been explicitly assigned to null
+                if (_staffReference == null && !_staffReferenceExplicitlyAssigned)
+                    _staffReference = new Staff.EdFi.StaffReference();
+
+                return _staffReference;
+            }
+        }
+
+        [DataMember(Name="staffReference")]
+        [FullyDefinedReference]
+        public Staff.EdFi.StaffReference StaffReference
+        {
+            get
+            {
+                // Only return the reference if it's non-null, and all its properties have non-default values assigned
+                if (ImplicitStaffReference != null
+                    && (_staffReferenceExplicitlyAssigned || _SuspendReferenceAssignmentCheck || ImplicitStaffReference.IsReferenceFullyDefined()))
+                    return ImplicitStaffReference;
+
+                return null;
+            }
+            set
+            {
+                _staffReferenceExplicitlyAssigned = true;
+                _staffReference = value;
+            }
+        }
+        // -------------------------------------------------------------
+
+        //==============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Entities.Common.EdFi.IStudentGraduationPlanMeeting _studentGraduationPlanMeeting;
+
+        [IgnoreDataMember]
+        Entities.Common.EdFi.IStudentGraduationPlanMeeting IStudentGraduationPlanMeetingParticipant.StudentGraduationPlanMeeting
+        {
+            get { return _studentGraduationPlanMeeting; }
+            set { SetStudentGraduationPlanMeeting(value); }
+        }
+
+        public Entities.Common.EdFi.IStudentGraduationPlanMeeting StudentGraduationPlanMeeting
+        {
+            set { SetStudentGraduationPlanMeeting(value); }
+        }
+
+        private void SetStudentGraduationPlanMeeting(Entities.Common.EdFi.IStudentGraduationPlanMeeting value)
+        {
+            _studentGraduationPlanMeeting = value;
+        }
+
+        /// <summary>
+        /// Role of the participant (e.g., Parent/Step-Parent/Guardian, Other Representative, Counselor, Student).
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [RequiredWithNonDefault]
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText, NoWhitespace]
+        [DataMember(Name="participantTypeDescriptor")][DescriptorExists("ParticipantTypeDescriptor")]
+        public string ParticipantTypeDescriptor { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Equality
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// Determines equality based on the natural key properties of the resource.
+        /// </summary>
+        /// <returns>
+        /// A boolean value indicating equality result of the compared resources.
+        /// </returns>
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            // Parent Property
+            if (_studentGraduationPlanMeeting == null || !_studentGraduationPlanMeeting.Equals(compareTo.StudentGraduationPlanMeeting))
+                return false;
+
+
+            // Standard Property
+            if (!StringComparer.OrdinalIgnoreCase.Equals((this as Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant).ParticipantTypeDescriptor, compareTo.ParticipantTypeDescriptor))
+                return false;
+
+
+            return true;
+        }
+
+        /// <summary>
+        /// Builds the hash code based on the unique identifying values.
+        /// </summary>
+        /// <returns>
+        /// A hash code for the resource.
+        /// </returns>
+        public override int GetHashCode()
+        {
+            var hash = new HashCode();
+            //Parent Property
+            if (_studentGraduationPlanMeeting != null)
+                hash.Add(_studentGraduationPlanMeeting);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant).ParticipantTypeDescriptor);
+
+            return hash.ToHashCode();
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+
+        /// <summary>
+        /// A unique alphanumeric code assigned to a contact.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.ContactUniqueId
+        {
+            get
+            {
+                if (ImplicitContactReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitContactReference.IsReferenceFullyDefined()))
+                    {
+                        return ImplicitContactReference.ContactUniqueId;
+                    }
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // Contact
+                _contactReferenceExplicitlyAssigned = false;
+                ImplicitContactReference.ContactUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Contact", value);
+            }
+        }
+
+        /// <summary>
+        /// How the participant took part in the meeting (e.g., In Person, Phone, Video Conference).
+        /// </summary>
+        // NOT in a reference, IS a lookup column 
+        [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
+        [DataMember(Name="participationMethodDescriptor")][DescriptorExists("ParticipationMethodDescriptor")]
+        public string ParticipationMethodDescriptor { get; set; }
+
+        /// <summary>
+        /// A unique alphanumeric code assigned to a staff.
+        /// </summary>
+        // IS in a reference, NOT a lookup column 
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.StaffUniqueId
+        {
+            get
+            {
+                if (ImplicitStaffReference != null
+                    && (_SuspendReferenceAssignmentCheck || ImplicitStaffReference.IsReferenceFullyDefined()))
+                    {
+                        return ImplicitStaffReference.StaffUniqueId;
+                    }
+
+                return default(string);
+            }
+            set
+            {
+                // When a property is assigned, Reference should not be null even if it has been explicitly assigned to null.
+                // All ExplicitlyAssigned are reset to false in advanced
+
+                // Staff
+                _staffReferenceExplicitlyAssigned = false;
+                ImplicitStaffReference.StaffUniqueId = value;
+                GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().AddLookup("Staff", value);
+            }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //              Inherited One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Inherited Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     Extensions
+        // -------------------------------------------------------------
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanMeetingParticipant")]
+        public System.Collections.IDictionary Extensions { get; set; }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Versioning
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // -------------------------------------------------------------
+        //                        OnDeserialize
+        // -------------------------------------------------------------
+        // ------------------------------------------------------------
+
+        // ============================================================
+        //                      Data Synchronization
+        // ------------------------------------------------------------
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return Entities.Common.EdFi.StudentGraduationPlanMeetingParticipantMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            Entities.Common.EdFi.StudentGraduationPlanMeetingParticipantMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant)target, null);
+        }
+        // -------------------------------------------------------------
+
+        // =================================================================
+        //                    Resource Reference Data
+        // -----------------------------------------------------------------
+        Guid? Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.ContactResourceId
+        {
+            get { return null; }
+            set { ImplicitContactReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.ContactDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitContactReference.Discriminator = value; }
+        }
+
+
+        Guid? Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.StaffResourceId
+        {
+            get { return null; }
+            set { ImplicitStaffReference.ResourceId = value ?? default(Guid); }
+        }
+
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.StaffDiscriminator
+        {
+            // Not supported for Resources
+            get { return null; }
+            set { ImplicitStaffReference.Discriminator = value; }
+        }
+
+
+        // -----------------------------------------------------------------
+
+        // ==================================
+        //            Validation
+        // ----------------------------------
+        IEnumerable<System.ComponentModel.DataAnnotations.ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
+        {
+            var mappingContractProvider = GeneratedArtifactStaticDependencies.MappingContractProvider;
+            var mappingContract = mappingContractProvider.GetMappingContract(_fullName);
+            
+            var pathBuilder = ValidationHelpers.GetPathBuilder(validationContext);
+            
+            int originalLength = pathBuilder.Length;
+
+            try
+            {
+                // Prepare builders for validating members
+                pathBuilder.Append(ValidationHelpers.JsonPathSeparator);
+                int dotLength = pathBuilder.Length;
+
+                // ----------------------
+                //  Validate collections
+                // ----------------------
+
+                // ---------------------------
+                //  Validate embedded objects
+                // ---------------------------
+
+                // ---------------------
+                //  Validate Extensions
+                // ---------------------
+                if (Extensions != null)
+                {
+                    // Reset path builder
+                    pathBuilder.Length = dotLength;
+                    pathBuilder.Append(nameof(Extensions));
+    
+                    foreach (var result in ValidationHelpers.ValidateExtensions(validationContext, mappingContract))
+                    {
+                        yield return result;
+                    }
+                }
+            
+                // Execute the resource's fluent validator
+                var fluentValidationResult = _validator.Validate(this);
+
+                if (!fluentValidationResult.IsValid)
+                {
+                    foreach (var error in fluentValidationResult.Errors)
+                    {
+                        yield return new System.ComponentModel.DataAnnotations.ValidationResult(error.ErrorMessage, new[] { error.PropertyName });
+                    }
+                }
+            }
+            finally
+            {
+                // Restore original length
+                pathBuilder.Length = originalLength;
+            }
+            // ----------------------------------
+        }
+    }
+
+    // =================================================================
+    //                         Validators
+    // -----------------------------------------------------------------
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanMeetingParticipantPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanMeetingParticipant>
+    {
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanMeetingParticipant> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {

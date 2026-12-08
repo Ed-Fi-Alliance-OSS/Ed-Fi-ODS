@@ -19492,6 +19492,163 @@ namespace EdFi.Ods.Entities.Common.EdFi //.ChartOfAccountAggregate
     }
 
 }
+// Aggregate: ChoiceStatusDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.ChoiceStatusDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class ChoiceStatusDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_ChoiceStatusDescriptor = new FullName("edfi", "ChoiceStatusDescriptor");
+    
+        public static bool SynchronizeTo(this IChoiceStatusDescriptor source, IChoiceStatusDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (ChoiceStatusDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ChoiceStatusDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on ChoiceStatusDescriptor
+                throw new KeyChangeNotSupportedException("ChoiceStatusDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IChoiceStatusDescriptor source, IChoiceStatusDescriptor target, Action<IChoiceStatusDescriptor, IChoiceStatusDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (ChoiceStatusDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ChoiceStatusDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.ChoiceStatusDescriptorId = source.ChoiceStatusDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
 // Aggregate: CitizenshipStatusDescriptor
 
 namespace EdFi.Ods.Entities.Common.EdFi //.CitizenshipStatusDescriptorAggregate
@@ -60823,6 +60980,163 @@ namespace EdFi.Ods.Entities.Common.EdFi //.MediumOfInstructionDescriptorAggregat
     }
 
 }
+// Aggregate: MeetingTypeDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.MeetingTypeDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class MeetingTypeDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_MeetingTypeDescriptor = new FullName("edfi", "MeetingTypeDescriptor");
+    
+        public static bool SynchronizeTo(this IMeetingTypeDescriptor source, IMeetingTypeDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (MeetingTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_MeetingTypeDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on MeetingTypeDescriptor
+                throw new KeyChangeNotSupportedException("MeetingTypeDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IMeetingTypeDescriptor source, IMeetingTypeDescriptor target, Action<IMeetingTypeDescriptor, IMeetingTypeDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (MeetingTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_MeetingTypeDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.MeetingTypeDescriptorId = source.MeetingTypeDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
 // Aggregate: MethodCreditEarnedDescriptor
 
 namespace EdFi.Ods.Entities.Common.EdFi //.MethodCreditEarnedDescriptorAggregate
@@ -65015,6 +65329,163 @@ namespace EdFi.Ods.Entities.Common.EdFi //.OtherNameTypeDescriptorAggregate
     }
 
 }
+// Aggregate: ParticipantTypeDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.ParticipantTypeDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class ParticipantTypeDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_ParticipantTypeDescriptor = new FullName("edfi", "ParticipantTypeDescriptor");
+    
+        public static bool SynchronizeTo(this IParticipantTypeDescriptor source, IParticipantTypeDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (ParticipantTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ParticipantTypeDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on ParticipantTypeDescriptor
+                throw new KeyChangeNotSupportedException("ParticipantTypeDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IParticipantTypeDescriptor source, IParticipantTypeDescriptor target, Action<IParticipantTypeDescriptor, IParticipantTypeDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (ParticipantTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ParticipantTypeDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.ParticipantTypeDescriptorId = source.ParticipantTypeDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
 // Aggregate: ParticipationDescriptor
 
 namespace EdFi.Ods.Entities.Common.EdFi //.ParticipationDescriptorAggregate
@@ -65115,6 +65586,163 @@ namespace EdFi.Ods.Entities.Common.EdFi //.ParticipationDescriptorAggregate
 
             // Copy contextual primary key values
             target.ParticipationDescriptorId = source.ParticipationDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: ParticipationMethodDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.ParticipationMethodDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class ParticipationMethodDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_ParticipationMethodDescriptor = new FullName("edfi", "ParticipationMethodDescriptor");
+    
+        public static bool SynchronizeTo(this IParticipationMethodDescriptor source, IParticipationMethodDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (ParticipationMethodDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ParticipationMethodDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on ParticipationMethodDescriptor
+                throw new KeyChangeNotSupportedException("ParticipationMethodDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IParticipationMethodDescriptor source, IParticipationMethodDescriptor target, Action<IParticipationMethodDescriptor, IParticipationMethodDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (ParticipationMethodDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_ParticipationMethodDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.ParticipationMethodDescriptorId = source.ParticipationMethodDescriptorId;
 
             // Copy inherited non-PK properties
 
@@ -68080,6 +68708,477 @@ namespace EdFi.Ods.Entities.Common.EdFi //.PersonalInformationVerificationDescri
 
             // Copy contextual primary key values
             target.PersonalInformationVerificationDescriptorId = source.PersonalInformationVerificationDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: PlanChoiceTypeDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.PlanChoiceTypeDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class PlanChoiceTypeDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_PlanChoiceTypeDescriptor = new FullName("edfi", "PlanChoiceTypeDescriptor");
+    
+        public static bool SynchronizeTo(this IPlanChoiceTypeDescriptor source, IPlanChoiceTypeDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (PlanChoiceTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanChoiceTypeDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on PlanChoiceTypeDescriptor
+                throw new KeyChangeNotSupportedException("PlanChoiceTypeDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IPlanChoiceTypeDescriptor source, IPlanChoiceTypeDescriptor target, Action<IPlanChoiceTypeDescriptor, IPlanChoiceTypeDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (PlanChoiceTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanChoiceTypeDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.PlanChoiceTypeDescriptorId = source.PlanChoiceTypeDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: PlanDesignationDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.PlanDesignationDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class PlanDesignationDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_PlanDesignationDescriptor = new FullName("edfi", "PlanDesignationDescriptor");
+    
+        public static bool SynchronizeTo(this IPlanDesignationDescriptor source, IPlanDesignationDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (PlanDesignationDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanDesignationDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on PlanDesignationDescriptor
+                throw new KeyChangeNotSupportedException("PlanDesignationDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IPlanDesignationDescriptor source, IPlanDesignationDescriptor target, Action<IPlanDesignationDescriptor, IPlanDesignationDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (PlanDesignationDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanDesignationDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.PlanDesignationDescriptorId = source.PlanDesignationDescriptorId;
+
+            // Copy inherited non-PK properties
+
+            if (mappingContract?.IsCodeValueSupported != false)
+                target.CodeValue = source.CodeValue;
+
+            if (mappingContract?.IsDescriptionSupported != false)
+                target.Description = source.Description;
+
+            if (mappingContract?.IsEffectiveBeginDateSupported != false)
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+
+            if (mappingContract?.IsEffectiveEndDateSupported != false)
+                target.EffectiveEndDate = source.EffectiveEndDate;
+
+            if (mappingContract?.IsNamespaceSupported != false)
+                target.Namespace = source.Namespace;
+
+            if (mappingContract?.IsShortDescriptionSupported != false)
+                target.ShortDescription = source.ShortDescription;
+
+            // Copy non-PK properties
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map inherited lists
+
+            // Map lists
+
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: PlanGoalTypeDescriptor
+
+namespace EdFi.Ods.Entities.Common.EdFi //.PlanGoalTypeDescriptorAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class PlanGoalTypeDescriptorMapper
+    {
+        private static readonly FullName _fullName_edfi_PlanGoalTypeDescriptor = new FullName("edfi", "PlanGoalTypeDescriptor");
+    
+        public static bool SynchronizeTo(this IPlanGoalTypeDescriptor source, IPlanGoalTypeDescriptor target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (PlanGoalTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanGoalTypeDescriptor);
+
+            // Detect primary key changes
+            if (
+                !string.Equals(target.Namespace, source.Namespace, StringComparison.OrdinalIgnoreCase) 
+                || !string.Equals(target.CodeValue, source.CodeValue, StringComparison.OrdinalIgnoreCase))
+            {
+                // Disallow PK column updates on PlanGoalTypeDescriptor
+                throw new KeyChangeNotSupportedException("PlanGoalTypeDescriptor");
+            }
+
+
+            // Copy inherited non-PK properties
+
+
+            if ((mappingContract?.IsCodeValueSupported != false)
+                && target.CodeValue != source.CodeValue)
+            {
+                target.CodeValue = source.CodeValue;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsDescriptionSupported != false)
+                && target.Description != source.Description)
+            {
+                target.Description = source.Description;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveBeginDateSupported != false)
+                && target.EffectiveBeginDate != source.EffectiveBeginDate)
+            {
+                target.EffectiveBeginDate = source.EffectiveBeginDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsEffectiveEndDateSupported != false)
+                && target.EffectiveEndDate != source.EffectiveEndDate)
+            {
+                target.EffectiveEndDate = source.EffectiveEndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsNamespaceSupported != false)
+                && target.Namespace != source.Namespace)
+            {
+                target.Namespace = source.Namespace;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsShortDescriptionSupported != false)
+                && target.ShortDescription != source.ShortDescription)
+            {
+                target.ShortDescription = source.ShortDescription;
+                isModified = true;
+            }
+
+            // Copy non-PK properties
+
+
+            // Synch inherited lists
+
+            // Sync lists
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IPlanGoalTypeDescriptor source, IPlanGoalTypeDescriptor target, Action<IPlanGoalTypeDescriptor, IPlanGoalTypeDescriptor> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (PlanGoalTypeDescriptorMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_PlanGoalTypeDescriptor);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.PlanGoalTypeDescriptorId = source.PlanGoalTypeDescriptorId;
 
             // Copy inherited non-PK properties
 
@@ -102061,6 +103160,797 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGradebookEntryAggregate
                 target.GradebookEntryDiscriminator = source.GradebookEntryDiscriminator;
                 target.StudentResourceId = source.StudentResourceId;
                 target.StudentDiscriminator = source.StudentDiscriminator;
+                }
+            }
+
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+}
+// Aggregate: StudentGraduationPlan
+
+namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
+{
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlan = new FullName("edfi", "StudentGraduationPlan");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlan source, IStudentGraduationPlan target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlan);
+
+            // Detect primary key changes
+            if (
+                 (target.BeginDate != source.BeginDate)
+                || (target.EducationOrganizationId != source.EducationOrganizationId)
+                || !string.Equals(target.GraduationPlanTypeDescriptor, source.GraduationPlanTypeDescriptor, StringComparison.OrdinalIgnoreCase)
+                || (target.GraduationSchoolYear != source.GraduationSchoolYear)
+                || (target.SchoolYear != source.SchoolYear)
+                || (target.StudentUniqueId != source.StudentUniqueId))
+            {
+                // Disallow PK column updates on StudentGraduationPlan
+                throw new KeyChangeNotSupportedException("StudentGraduationPlan");
+            }
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsEndDateSupported != false)
+                && target.EndDate != source.EndDate)
+            {
+                target.EndDate = source.EndDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsFinalizedDateSupported != false)
+                && target.FinalizedDate != source.FinalizedDate)
+            {
+                target.FinalizedDate = source.FinalizedDate;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsPlanDesignationDescriptorSupported != false)
+                && target.PlanDesignationDescriptor != source.PlanDesignationDescriptor)
+            {
+                target.PlanDesignationDescriptor = source.PlanDesignationDescriptor;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsPlanNameSupported != false)
+                && target.PlanName != source.PlanName)
+            {
+                target.PlanName = source.PlanName;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsPlanNarrativeSupported != false)
+                && target.PlanNarrative != source.PlanNarrative)
+            {
+                target.PlanNarrative = source.PlanNarrative;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            if (mappingContract?.IsStudentGraduationPlanChoicesSupported ?? true)
+            {
+                isModified |=
+                    source.StudentGraduationPlanChoices.SynchronizeCollectionTo(
+                        target.StudentGraduationPlanChoices,
+                        onChildAdded: child =>
+                            {
+                                child.StudentGraduationPlan = target;
+                            },
+                        itemCreatable: mappingContract?.IsStudentGraduationPlanChoicesItemCreatable ?? true,
+                        includeItem: item => mappingContract?.IsStudentGraduationPlanChoiceIncluded?.Invoke(item) ?? true);
+            }
+
+            if (mappingContract?.IsStudentGraduationPlanGoalsSupported ?? true)
+            {
+                isModified |=
+                    source.StudentGraduationPlanGoals.SynchronizeCollectionTo(
+                        target.StudentGraduationPlanGoals,
+                        onChildAdded: child =>
+                            {
+                                child.StudentGraduationPlan = target;
+                            },
+                        itemCreatable: mappingContract?.IsStudentGraduationPlanGoalsItemCreatable ?? true,
+                        includeItem: item => mappingContract?.IsStudentGraduationPlanGoalIncluded?.Invoke(item) ?? true);
+            }
+
+            if (mappingContract?.IsStudentGraduationPlanMeetingsSupported ?? true)
+            {
+                isModified |=
+                    source.StudentGraduationPlanMeetings.SynchronizeCollectionTo(
+                        target.StudentGraduationPlanMeetings,
+                        onChildAdded: child =>
+                            {
+                                child.StudentGraduationPlan = target;
+                            },
+                        itemCreatable: mappingContract?.IsStudentGraduationPlanMeetingsItemCreatable ?? true,
+                        includeItem: item => mappingContract?.IsStudentGraduationPlanMeetingIncluded?.Invoke(item) ?? true);
+            }
+
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+            // Check for enabled features, and then deal with resolving aggregate reference data where it is missing
+            if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.GraduationPlanResourceId == null)
+                {
+                    target.GraduationPlanResourceId = null;
+                }
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.SchoolYearTypeResourceId == null)
+                {
+                    target.SchoolYearTypeResourceId = null;
+                }
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.StudentResourceId == null)
+                {
+                    target.StudentResourceId = null;
+                }
+            }
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlan source, IStudentGraduationPlan target, Action<IStudentGraduationPlan, IStudentGraduationPlan> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlan);
+    
+            // Copy resource Id
+            target.Id = source.Id;
+
+            //Copy identifier Source
+            if (target is IHasIdentifierSource identifierSource)
+                identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
+
+            // Copy contextual primary key values
+            target.BeginDate = source.BeginDate;
+            target.EducationOrganizationId = source.EducationOrganizationId;
+            target.GraduationPlanTypeDescriptor = source.GraduationPlanTypeDescriptor;
+            target.GraduationSchoolYear = source.GraduationSchoolYear;
+            target.SchoolYear = source.SchoolYear;
+            target.StudentUniqueId = source.StudentUniqueId;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsEndDateSupported != false)
+                target.EndDate = source.EndDate;
+
+            if (mappingContract?.IsFinalizedDateSupported != false)
+                target.FinalizedDate = source.FinalizedDate;
+
+            if (mappingContract?.IsPlanDesignationDescriptorSupported != false)
+                target.PlanDesignationDescriptor = source.PlanDesignationDescriptor;
+
+            if (mappingContract?.IsPlanNameSupported != false)
+                target.PlanName = source.PlanName;
+
+            if (mappingContract?.IsPlanNarrativeSupported != false)
+                target.PlanNarrative = source.PlanNarrative;
+
+            // Copy Aggregate Reference Data
+            if (GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                if (GeneratedArtifactStaticDependencies.AuthorizationContextProvider == null
+                    || GeneratedArtifactStaticDependencies.AuthorizationContextProvider.GetAction() == RequestActions.ReadActionUri)
+                {
+                target.GraduationPlanResourceId = source.GraduationPlanResourceId;
+                target.GraduationPlanDiscriminator = source.GraduationPlanDiscriminator;
+                target.SchoolYearTypeResourceId = source.SchoolYearTypeResourceId;
+                target.StudentResourceId = source.StudentResourceId;
+                target.StudentDiscriminator = source.StudentDiscriminator;
+                }
+            }
+
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            if (mappingContract?.IsStudentGraduationPlanChoicesSupported != false)
+            {
+                source.StudentGraduationPlanChoices.MapCollectionTo(target.StudentGraduationPlanChoices, mappingContract?.IsStudentGraduationPlanChoicesItemCreatable ?? true, target, mappingContract?.IsStudentGraduationPlanChoiceIncluded);
+            }
+
+            if (mappingContract?.IsStudentGraduationPlanGoalsSupported != false)
+            {
+                source.StudentGraduationPlanGoals.MapCollectionTo(target.StudentGraduationPlanGoals, mappingContract?.IsStudentGraduationPlanGoalsItemCreatable ?? true, target, mappingContract?.IsStudentGraduationPlanGoalIncluded);
+            }
+
+            if (mappingContract?.IsStudentGraduationPlanMeetingsSupported != false)
+            {
+                source.StudentGraduationPlanMeetings.MapCollectionTo(target.StudentGraduationPlanMeetings, mappingContract?.IsStudentGraduationPlanMeetingsItemCreatable ?? true, target, mappingContract?.IsStudentGraduationPlanMeetingIncluded);
+            }
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanChoiceMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanChoice = new FullName("edfi", "StudentGraduationPlanChoice");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlanChoice source, IStudentGraduationPlanChoice target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanChoiceMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanChoice);
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsChoiceStatusDescriptorSupported != false)
+                && target.ChoiceStatusDescriptor != source.ChoiceStatusDescriptor)
+            {
+                target.ChoiceStatusDescriptor = source.ChoiceStatusDescriptor;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlanChoice source, IStudentGraduationPlanChoice target, Action<IStudentGraduationPlanChoice, IStudentGraduationPlanChoice> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanChoiceMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanChoice);
+    
+            // Copy contextual primary key values
+            target.PlanChoiceName = source.PlanChoiceName;
+            target.PlanChoiceTypeDescriptor = source.PlanChoiceTypeDescriptor;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsChoiceStatusDescriptorSupported != false)
+                target.ChoiceStatusDescriptor = source.ChoiceStatusDescriptor;
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanGoalMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanGoal = new FullName("edfi", "StudentGraduationPlanGoal");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlanGoal source, IStudentGraduationPlanGoal target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanGoalMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoal);
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsGoalDetailsSupported != false)
+                && target.GoalDetails != source.GoalDetails)
+            {
+                target.GoalDetails = source.GoalDetails;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsPlanGoalTypeDescriptorSupported != false)
+                && target.PlanGoalTypeDescriptor != source.PlanGoalTypeDescriptor)
+            {
+                target.PlanGoalTypeDescriptor = source.PlanGoalTypeDescriptor;
+                isModified = true;
+            }
+
+            // ----------------------------------
+            //   Synch One-to-one relationships
+            // ----------------------------------
+            // StudentGraduationPlanGoalAchievementPeriodPeriod (StudentGraduationPlanGoalAchievementPeriodPeriod)
+            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported != false)
+            {
+                if (source.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                {
+                    if (target.StudentGraduationPlanGoalAchievementPeriodPeriod != null)
+                    {
+                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = null;
+                        isModified = true;
+                    }
+                }
+                else
+                {
+                    if (target.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                    {
+                        var itemType = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriodPeriod").PropertyType;
+            
+                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable ?? true))
+                        {
+                            string profileName = GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+
+                            throw new DataPolicyException(profileName, itemType.Name);
+                        }
+
+                        var newItem = Activator.CreateInstance(itemType);
+                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = (IStudentGraduationPlanGoalAchievementPeriodPeriod) newItem;
+                    }
+
+                    isModified |= source.StudentGraduationPlanGoalAchievementPeriodPeriod.Synchronize(target.StudentGraduationPlanGoalAchievementPeriodPeriod);
+                }
+            }
+
+            // -------------------------------------------------------------
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlanGoal source, IStudentGraduationPlanGoal target, Action<IStudentGraduationPlanGoal, IStudentGraduationPlanGoal> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanGoalMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoal);
+    
+            // Copy contextual primary key values
+            target.GoalIdentifier = source.GoalIdentifier;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsGoalDetailsSupported != false)
+                target.GoalDetails = source.GoalDetails;
+
+            if (mappingContract?.IsPlanGoalTypeDescriptorSupported != false)
+                target.PlanGoalTypeDescriptor = source.PlanGoalTypeDescriptor;
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+            // StudentGraduationPlanGoalAchievementPeriodPeriod (StudentGraduationPlanGoalAchievementPeriodPeriod) (Source)
+            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported != false)
+            {
+                var itemProperty = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriodPeriod");
+
+                if (itemProperty != null)
+                {
+                    if (source.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                    {
+                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = null;
+                    }
+                    else
+                    {
+                        var itemType = itemProperty.PropertyType;
+
+                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable ?? true))
+                        {
+                            // If no potential data policy violation has been detected yet
+                            if (GeneratedArtifactStaticDependencies.DataPolicyExceptionContextProvider.Get() == null)
+                            {
+                                // Make note of this potential data policy violation using context
+                                string profileName = GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
+                                GeneratedArtifactStaticDependencies.DataPolicyExceptionContextProvider.Set(new DataPolicyException(profileName, itemType.Name));
+                            }
+                        }
+
+                        object targetStudentGraduationPlanGoalAchievementPeriodPeriod = Activator.CreateInstance(itemType);
+                        (targetStudentGraduationPlanGoalAchievementPeriodPeriod as IChildEntity)?.SetParent(target);
+                        source.StudentGraduationPlanGoalAchievementPeriodPeriod.Map(targetStudentGraduationPlanGoalAchievementPeriodPeriod);
+
+                        // Update the target reference appropriately
+                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = (IStudentGraduationPlanGoalAchievementPeriodPeriod) targetStudentGraduationPlanGoalAchievementPeriodPeriod;
+                    }
+                }
+            }
+            // -------------------------------------------------------------
+
+            // Map lists
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanGoalAchievementPeriodPeriodMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriodPeriod");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlanGoalAchievementPeriodPeriod source, IStudentGraduationPlanGoalAchievementPeriodPeriod target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod);
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsEndDateSupported != false)
+                && target.EndDate != source.EndDate)
+            {
+                target.EndDate = source.EndDate;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlanGoalAchievementPeriodPeriod source, IStudentGraduationPlanGoalAchievementPeriodPeriod target, Action<IStudentGraduationPlanGoalAchievementPeriodPeriod, IStudentGraduationPlanGoalAchievementPeriodPeriod> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod);
+    
+            // Copy contextual primary key values
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsEndDateSupported != false)
+                target.EndDate = source.EndDate;
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanMeetingMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanMeeting = new FullName("edfi", "StudentGraduationPlanMeeting");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlanMeeting source, IStudentGraduationPlanMeeting target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanMeetingMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanMeeting);
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsMeetingNarrativeSupported != false)
+                && target.MeetingNarrative != source.MeetingNarrative)
+            {
+                target.MeetingNarrative = source.MeetingNarrative;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            if (mappingContract?.IsStudentGraduationPlanMeetingParticipantsSupported ?? true)
+            {
+                isModified |=
+                    source.StudentGraduationPlanMeetingParticipants.SynchronizeCollectionTo(
+                        target.StudentGraduationPlanMeetingParticipants,
+                        onChildAdded: child =>
+                            {
+                                child.StudentGraduationPlanMeeting = target;
+                            },
+                        itemCreatable: mappingContract?.IsStudentGraduationPlanMeetingParticipantsItemCreatable ?? true,
+                        includeItem: item => mappingContract?.IsStudentGraduationPlanMeetingParticipantIncluded?.Invoke(item) ?? true);
+            }
+
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlanMeeting source, IStudentGraduationPlanMeeting target, Action<IStudentGraduationPlanMeeting, IStudentGraduationPlanMeeting> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanMeetingMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanMeeting);
+    
+            // Copy contextual primary key values
+            target.MeetingDate = source.MeetingDate;
+            target.MeetingTypeDescriptor = source.MeetingTypeDescriptor;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsMeetingNarrativeSupported != false)
+                target.MeetingNarrative = source.MeetingNarrative;
+
+            // Copy Aggregate Reference Data
+
+
+            // ----------------------------------
+            //   Map One-to-one relationships
+            // ----------------------------------
+
+            // Map lists
+
+            if (mappingContract?.IsStudentGraduationPlanMeetingParticipantsSupported != false)
+            {
+                source.StudentGraduationPlanMeetingParticipants.MapCollectionTo(target.StudentGraduationPlanMeetingParticipants, mappingContract?.IsStudentGraduationPlanMeetingParticipantsItemCreatable ?? true, target, mappingContract?.IsStudentGraduationPlanMeetingParticipantIncluded);
+            }
+
+            // Map extensions
+            source.MapExtensionsTo(target, mappingContract);
+
+            // Convert source to an ETag, if appropriate
+            if (target is IHasETag entityWithETag)
+                entityWithETag.ETag = GeneratedArtifactStaticDependencies.ETagProvider.GetETag(source);
+
+            // Copy/assign LastModifiedDate, if appropriate
+            if (target is IDateVersionedEntity targetDateVersionedEntity)
+            {
+                if (source is IHasETag etagSource)
+                {
+                    // Convert resource's supplied eTag value to entity's LastModifiedDate
+                    targetDateVersionedEntity.LastModifiedDate = GeneratedArtifactStaticDependencies.ETagProvider.GetDateTime(etagSource.ETag);
+                }
+                else if (source is IDateVersionedEntity sourceDateVersionedEntity)
+                {
+                    // Copy LastModifiedDate, when mapping from entities to resources/entities
+                    targetDateVersionedEntity.LastModifiedDate = sourceDateVersionedEntity.LastModifiedDate;
+                }
+            }
+        }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public static class StudentGraduationPlanMeetingParticipantMapper
+    {
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanMeetingParticipant = new FullName("edfi", "StudentGraduationPlanMeetingParticipant");
+    
+        public static bool SynchronizeTo(this IStudentGraduationPlanMeetingParticipant source, IStudentGraduationPlanMeetingParticipant target)
+        {
+            bool isModified = false;
+
+            // Get the mapping contract for knowing what values to synchronize through to target entity
+            var mappingContract = (StudentGraduationPlanMeetingParticipantMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanMeetingParticipant);
+
+
+            // Copy non-PK properties
+
+            if ((mappingContract?.IsContactUniqueIdSupported != false)
+                && target.ContactUniqueId != source.ContactUniqueId)
+            {
+                target.ContactUniqueId = source.ContactUniqueId;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsParticipationMethodDescriptorSupported != false)
+                && target.ParticipationMethodDescriptor != source.ParticipationMethodDescriptor)
+            {
+                target.ParticipationMethodDescriptor = source.ParticipationMethodDescriptor;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsStaffUniqueIdSupported != false)
+                && target.StaffUniqueId != source.StaffUniqueId)
+            {
+                target.StaffUniqueId = source.StaffUniqueId;
+                isModified = true;
+            }
+
+
+            // Sync lists
+            // Sync extensions
+            isModified |= source.SynchronizeExtensionsTo(target, mappingContract);
+
+            // Check for enabled features, and then deal with resolving aggregate reference data where it is missing
+            if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.ContactResourceId == null)
+                {
+                    target.ContactResourceId = null;
+                }
+                // Detect an uninitialized Id and invoke the setter so that it is added to the reference data resolution context
+                if (target.StaffResourceId == null)
+                {
+                    target.StaffResourceId = null;
+                }
+            }
+
+
+            return isModified;
+        }
+
+        public static void MapTo(this IStudentGraduationPlanMeetingParticipant source, IStudentGraduationPlanMeetingParticipant target, Action<IStudentGraduationPlanMeetingParticipant, IStudentGraduationPlanMeetingParticipant> onMapped)
+        {
+            // Get the mapping contract for determining what values to map through to target
+            var mappingContract = (StudentGraduationPlanMeetingParticipantMappingContract) GeneratedArtifactStaticDependencies
+                .MappingContractProvider
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanMeetingParticipant);
+    
+            // Copy contextual primary key values
+            target.ParticipantTypeDescriptor = source.ParticipantTypeDescriptor;
+
+            // Copy non-PK properties
+
+            if (mappingContract?.IsContactUniqueIdSupported != false)
+                target.ContactUniqueId = source.ContactUniqueId;
+
+            if (mappingContract?.IsParticipationMethodDescriptorSupported != false)
+                target.ParticipationMethodDescriptor = source.ParticipationMethodDescriptor;
+
+            if (mappingContract?.IsStaffUniqueIdSupported != false)
+                target.StaffUniqueId = source.StaffUniqueId;
+
+            // Copy Aggregate Reference Data
+            if (GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+            {
+                if (GeneratedArtifactStaticDependencies.AuthorizationContextProvider == null
+                    || GeneratedArtifactStaticDependencies.AuthorizationContextProvider.GetAction() == RequestActions.ReadActionUri)
+                {
+                target.ContactResourceId = source.ContactResourceId;
+                target.ContactDiscriminator = source.ContactDiscriminator;
+                target.StaffResourceId = source.StaffResourceId;
+                target.StaffDiscriminator = source.StaffDiscriminator;
                 }
             }
 

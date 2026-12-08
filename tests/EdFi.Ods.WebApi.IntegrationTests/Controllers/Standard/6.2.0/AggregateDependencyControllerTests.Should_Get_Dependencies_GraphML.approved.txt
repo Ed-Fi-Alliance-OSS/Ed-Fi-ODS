@@ -69,6 +69,7 @@
 <node id="/ed-fi/charterApprovalAgencyTypeDescriptors"/>
 <node id="/ed-fi/charterStatusDescriptors"/>
 <node id="/ed-fi/chartOfAccounts"/>
+<node id="/ed-fi/choiceStatusDescriptors"/>
 <node id="/ed-fi/citizenshipStatusDescriptors"/>
 <node id="/ed-fi/classPeriods"/>
 <node id="/ed-fi/classroomPositionDescriptors"/>
@@ -247,6 +248,7 @@
 <node id="/ed-fi/locations"/>
 <node id="/ed-fi/magnetSpecialProgramEmphasisSchoolDescriptors"/>
 <node id="/ed-fi/mediumOfInstructionDescriptors"/>
+<node id="/ed-fi/meetingTypeDescriptors"/>
 <node id="/ed-fi/methodCreditEarnedDescriptors"/>
 <node id="/ed-fi/migrantEducationProgramServiceDescriptors"/>
 <node id="/ed-fi/modelEntityDescriptors"/>
@@ -267,7 +269,9 @@
 <node id="/ed-fi/operationalUnitDimensions"/>
 <node id="/ed-fi/organizationDepartments"/>
 <node id="/ed-fi/otherNameTypeDescriptors"/>
+<node id="/ed-fi/participantTypeDescriptors"/>
 <node id="/ed-fi/participationDescriptors"/>
+<node id="/ed-fi/participationMethodDescriptors"/>
 <node id="/ed-fi/participationStatusDescriptors"/>
 <node id="/ed-fi/pathMilestones"/>
 <node id="/ed-fi/pathMilestoneStatusDescriptors"/>
@@ -283,6 +287,9 @@
 <node id="/ed-fi/performanceEvaluationTypeDescriptors"/>
 <node id="/ed-fi/performanceLevelDescriptors"/>
 <node id="/ed-fi/personalInformationVerificationDescriptors"/>
+<node id="/ed-fi/planChoiceTypeDescriptors"/>
+<node id="/ed-fi/planDesignationDescriptors"/>
+<node id="/ed-fi/planGoalTypeDescriptors"/>
 <node id="/ed-fi/platformTypeDescriptors"/>
 <node id="/ed-fi/populationServedDescriptors"/>
 <node id="/ed-fi/postingResultDescriptors"/>
@@ -409,6 +416,7 @@
 <node id="/ed-fi/studentEducationOrganizationAssociations"/>
 <node id="/ed-fi/studentEducationOrganizationResponsibilityAssociations"/>
 <node id="/ed-fi/studentGradebookEntries"/>
+<node id="/ed-fi/studentGraduationPlans"/>
 <node id="/ed-fi/studentHealths"/>
 <node id="/ed-fi/studentHomelessProgramAssociations"/>
 <node id="/ed-fi/studentIdentificationCodes"/>
@@ -620,6 +628,7 @@
 <edge source="/ed-fi/charterStatusDescriptors" target="/ed-fi/localEducationAgencies"/>
 <edge source="/ed-fi/charterStatusDescriptors" target="/ed-fi/schools"/>
 <edge source="/ed-fi/chartOfAccounts" target="/ed-fi/localAccounts"/>
+<edge source="/ed-fi/choiceStatusDescriptors" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/citizenshipStatusDescriptors" target="/ed-fi/applicantProfiles"/>
 <edge source="/ed-fi/citizenshipStatusDescriptors" target="/ed-fi/candidates"/>
 <edge source="/ed-fi/citizenshipStatusDescriptors" target="/ed-fi/staffDemographics"/>
@@ -781,6 +790,7 @@
 <edge source="/ed-fi/contactResponsibilityDescriptors" target="/ed-fi/studentSpecialEducationProgramAssociations"/>
 <edge source="/ed-fi/contacts" target="/ed-fi/studentContactAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/contactIdentificationCodes"/>
+<edge source="/ed-fi/contacts#Retry" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/studentIEPResponsibleContactAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/studentSpecialEducationProgramAssociations"/>
 <edge source="/ed-fi/contacts#Retry" target="/ed-fi/surveyResponses"/>
@@ -1150,6 +1160,7 @@
 <edge source="/ed-fi/gradingPeriods" target="/ed-fi/sessions"/>
 <edge source="/ed-fi/gradingPeriods" target="/ed-fi/studentCompetencyObjectives"/>
 <edge source="/ed-fi/graduationPlans" target="/ed-fi/paths"/>
+<edge source="/ed-fi/graduationPlans" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/graduationPlans" target="/ed-fi/studentSchoolAssociations"/>
 <edge source="/ed-fi/graduationPlanTypeDescriptors" target="/ed-fi/graduationPlans"/>
 <edge source="/ed-fi/gunFreeSchoolsActReportingStatusDescriptors" target="/ed-fi/localEducationAgencies"/>
@@ -1353,6 +1364,7 @@
 <edge source="/ed-fi/magnetSpecialProgramEmphasisSchoolDescriptors" target="/ed-fi/schools"/>
 <edge source="/ed-fi/mediumOfInstructionDescriptors" target="/ed-fi/postSecondaryInstitutions"/>
 <edge source="/ed-fi/mediumOfInstructionDescriptors" target="/ed-fi/sections"/>
+<edge source="/ed-fi/meetingTypeDescriptors" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/methodCreditEarnedDescriptors" target="/ed-fi/courseTranscripts"/>
 <edge source="/ed-fi/migrantEducationProgramServiceDescriptors" target="/ed-fi/studentMigrantEducationProgramAssociations"/>
 <edge source="/ed-fi/modelEntityDescriptors" target="/ed-fi/descriptorMappings"/>
@@ -1452,7 +1464,9 @@
 <edge source="/ed-fi/otherNameTypeDescriptors" target="/ed-fi/contacts"/>
 <edge source="/ed-fi/otherNameTypeDescriptors" target="/ed-fi/staffs"/>
 <edge source="/ed-fi/otherNameTypeDescriptors" target="/ed-fi/students"/>
+<edge source="/ed-fi/participantTypeDescriptors" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/participationDescriptors" target="/ed-fi/studentLanguageInstructionProgramAssociations"/>
+<edge source="/ed-fi/participationMethodDescriptors" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/participationStatusDescriptors" target="/ed-fi/studentCTEProgramAssociations"/>
 <edge source="/ed-fi/participationStatusDescriptors" target="/ed-fi/studentHomelessProgramAssociations"/>
 <edge source="/ed-fi/participationStatusDescriptors" target="/ed-fi/studentLanguageInstructionProgramAssociations"/>
@@ -1503,6 +1517,9 @@
 <edge source="/ed-fi/personalInformationVerificationDescriptors" target="/ed-fi/staffs"/>
 <edge source="/ed-fi/personalInformationVerificationDescriptors" target="/ed-fi/studentDemographics"/>
 <edge source="/ed-fi/personalInformationVerificationDescriptors" target="/ed-fi/students"/>
+<edge source="/ed-fi/planChoiceTypeDescriptors" target="/ed-fi/studentGraduationPlans"/>
+<edge source="/ed-fi/planDesignationDescriptors" target="/ed-fi/studentGraduationPlans"/>
+<edge source="/ed-fi/planGoalTypeDescriptors" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/platformTypeDescriptors" target="/ed-fi/assessments"/>
 <edge source="/ed-fi/platformTypeDescriptors" target="/ed-fi/studentAssessmentRegistrations"/>
 <edge source="/ed-fi/platformTypeDescriptors" target="/ed-fi/studentAssessments"/>
@@ -1855,6 +1872,7 @@
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/staffProgramAssociations"/>
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/staffSchoolAssociations"/>
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/staffSectionAssociations"/>
+<edge source="/ed-fi/staffs#Retry" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/studentIEPServiceDeliveries"/>
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/studentIEPServicePrescriptions"/>
 <edge source="/ed-fi/staffs#Retry" target="/ed-fi/studentProgramEvaluations"/>
@@ -1998,6 +2016,7 @@
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentEducationOrganizationAssociations"/>
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentEducationOrganizationResponsibilityAssociations"/>
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentGradebookEntries"/>
+<edge source="/ed-fi/students#Retry" target="/ed-fi/studentGraduationPlans"/>
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentHealths"/>
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentHomelessProgramAssociations"/>
 <edge source="/ed-fi/students#Retry" target="/ed-fi/studentIdentificationCodes"/>

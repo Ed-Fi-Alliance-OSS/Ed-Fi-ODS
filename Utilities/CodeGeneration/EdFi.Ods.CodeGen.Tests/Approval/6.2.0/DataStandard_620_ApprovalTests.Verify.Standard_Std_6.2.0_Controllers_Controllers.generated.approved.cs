@@ -2591,6 +2591,43 @@ namespace EdFi.Ods.Api.Services.Controllers.ChartOfAccounts.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Services.Controllers.ChoiceStatusDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/choiceStatusDescriptors")]
+    public partial class ChoiceStatusDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.ChoiceStatusDescriptor.EdFi.ChoiceStatusDescriptor,
+        Entities.Common.EdFi.IChoiceStatusDescriptor,
+        Entities.NHibernate.ChoiceStatusDescriptorAggregate.EdFi.ChoiceStatusDescriptor,
+        Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi.ChoiceStatusDescriptorPut,
+        Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi.ChoiceStatusDescriptorPost,
+        Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi.ChoiceStatusDescriptorDelete,
+        Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi.ChoiceStatusDescriptorGetByExample>
+    {
+        public ChoiceStatusDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi.ChoiceStatusDescriptorGetByExample request, Entities.Common.EdFi.IChoiceStatusDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.ChoiceStatusDescriptorId = request.ChoiceStatusDescriptorId;
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
 namespace EdFi.Ods.Api.Services.Controllers.CitizenshipStatusDescriptors.EdFi
 {
     [ApiExplorerSettings(IgnoreApi = true)]
@@ -9265,6 +9302,43 @@ namespace EdFi.Ods.Api.Services.Controllers.MediumOfInstructionDescriptors.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Services.Controllers.MeetingTypeDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/meetingTypeDescriptors")]
+    public partial class MeetingTypeDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.MeetingTypeDescriptor.EdFi.MeetingTypeDescriptor,
+        Entities.Common.EdFi.IMeetingTypeDescriptor,
+        Entities.NHibernate.MeetingTypeDescriptorAggregate.EdFi.MeetingTypeDescriptor,
+        Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi.MeetingTypeDescriptorPut,
+        Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi.MeetingTypeDescriptorPost,
+        Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi.MeetingTypeDescriptorDelete,
+        Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi.MeetingTypeDescriptorGetByExample>
+    {
+        public MeetingTypeDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi.MeetingTypeDescriptorGetByExample request, Entities.Common.EdFi.IMeetingTypeDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.MeetingTypeDescriptorId = request.MeetingTypeDescriptorId;
+            specification.Namespace = request.Namespace;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
 namespace EdFi.Ods.Api.Services.Controllers.MethodCreditEarnedDescriptors.EdFi
 {
     [ApiExplorerSettings(IgnoreApi = true)]
@@ -10009,6 +10083,43 @@ namespace EdFi.Ods.Api.Services.Controllers.OtherNameTypeDescriptors.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Services.Controllers.ParticipantTypeDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/participantTypeDescriptors")]
+    public partial class ParticipantTypeDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.ParticipantTypeDescriptor.EdFi.ParticipantTypeDescriptor,
+        Entities.Common.EdFi.IParticipantTypeDescriptor,
+        Entities.NHibernate.ParticipantTypeDescriptorAggregate.EdFi.ParticipantTypeDescriptor,
+        Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi.ParticipantTypeDescriptorPut,
+        Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi.ParticipantTypeDescriptorPost,
+        Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi.ParticipantTypeDescriptorDelete,
+        Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi.ParticipantTypeDescriptorGetByExample>
+    {
+        public ParticipantTypeDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi.ParticipantTypeDescriptorGetByExample request, Entities.Common.EdFi.IParticipantTypeDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.ParticipantTypeDescriptorId = request.ParticipantTypeDescriptorId;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
 namespace EdFi.Ods.Api.Services.Controllers.ParticipationDescriptors.EdFi
 {
     [ApiExplorerSettings(IgnoreApi = true)]
@@ -10041,6 +10152,43 @@ namespace EdFi.Ods.Api.Services.Controllers.ParticipationDescriptors.EdFi
             specification.Id = request.Id;
             specification.Namespace = request.Namespace;
             specification.ParticipationDescriptorId = request.ParticipationDescriptorId;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
+namespace EdFi.Ods.Api.Services.Controllers.ParticipationMethodDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/participationMethodDescriptors")]
+    public partial class ParticipationMethodDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.ParticipationMethodDescriptor.EdFi.ParticipationMethodDescriptor,
+        Entities.Common.EdFi.IParticipationMethodDescriptor,
+        Entities.NHibernate.ParticipationMethodDescriptorAggregate.EdFi.ParticipationMethodDescriptor,
+        Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi.ParticipationMethodDescriptorPut,
+        Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi.ParticipationMethodDescriptorPost,
+        Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi.ParticipationMethodDescriptorDelete,
+        Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi.ParticipationMethodDescriptorGetByExample>
+    {
+        public ParticipationMethodDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi.ParticipationMethodDescriptorGetByExample request, Entities.Common.EdFi.IParticipationMethodDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.ParticipationMethodDescriptorId = request.ParticipationMethodDescriptorId;
             specification.ShortDescription = request.ShortDescription;
         }
     }
@@ -10593,6 +10741,117 @@ namespace EdFi.Ods.Api.Services.Controllers.PersonalInformationVerificationDescr
             specification.Id = request.Id;
             specification.Namespace = request.Namespace;
             specification.PersonalInformationVerificationDescriptorId = request.PersonalInformationVerificationDescriptorId;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
+namespace EdFi.Ods.Api.Services.Controllers.PlanChoiceTypeDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/planChoiceTypeDescriptors")]
+    public partial class PlanChoiceTypeDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.PlanChoiceTypeDescriptor.EdFi.PlanChoiceTypeDescriptor,
+        Entities.Common.EdFi.IPlanChoiceTypeDescriptor,
+        Entities.NHibernate.PlanChoiceTypeDescriptorAggregate.EdFi.PlanChoiceTypeDescriptor,
+        Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi.PlanChoiceTypeDescriptorPut,
+        Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi.PlanChoiceTypeDescriptorPost,
+        Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi.PlanChoiceTypeDescriptorDelete,
+        Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi.PlanChoiceTypeDescriptorGetByExample>
+    {
+        public PlanChoiceTypeDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi.PlanChoiceTypeDescriptorGetByExample request, Entities.Common.EdFi.IPlanChoiceTypeDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.PlanChoiceTypeDescriptorId = request.PlanChoiceTypeDescriptorId;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
+namespace EdFi.Ods.Api.Services.Controllers.PlanDesignationDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/planDesignationDescriptors")]
+    public partial class PlanDesignationDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.PlanDesignationDescriptor.EdFi.PlanDesignationDescriptor,
+        Entities.Common.EdFi.IPlanDesignationDescriptor,
+        Entities.NHibernate.PlanDesignationDescriptorAggregate.EdFi.PlanDesignationDescriptor,
+        Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi.PlanDesignationDescriptorPut,
+        Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi.PlanDesignationDescriptorPost,
+        Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi.PlanDesignationDescriptorDelete,
+        Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi.PlanDesignationDescriptorGetByExample>
+    {
+        public PlanDesignationDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi.PlanDesignationDescriptorGetByExample request, Entities.Common.EdFi.IPlanDesignationDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.PlanDesignationDescriptorId = request.PlanDesignationDescriptorId;
+            specification.ShortDescription = request.ShortDescription;
+        }
+    }
+}
+
+namespace EdFi.Ods.Api.Services.Controllers.PlanGoalTypeDescriptors.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/planGoalTypeDescriptors")]
+    public partial class PlanGoalTypeDescriptorsController : DataManagementControllerBase<
+        Api.Common.Models.Resources.PlanGoalTypeDescriptor.EdFi.PlanGoalTypeDescriptor,
+        Entities.Common.EdFi.IPlanGoalTypeDescriptor,
+        Entities.NHibernate.PlanGoalTypeDescriptorAggregate.EdFi.PlanGoalTypeDescriptor,
+        Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi.PlanGoalTypeDescriptorPut,
+        Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi.PlanGoalTypeDescriptorPost,
+        Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi.PlanGoalTypeDescriptorDelete,
+        Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi.PlanGoalTypeDescriptorGetByExample>
+    {
+        public PlanGoalTypeDescriptorsController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi.PlanGoalTypeDescriptorGetByExample request, Entities.Common.EdFi.IPlanGoalTypeDescriptor specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.CodeValue = request.CodeValue;
+            specification.Description = request.Description;
+            specification.EffectiveBeginDate = request.EffectiveBeginDate;
+            specification.EffectiveEndDate = request.EffectiveEndDate;
+            specification.Id = request.Id;
+            specification.Namespace = request.Namespace;
+            specification.PlanGoalTypeDescriptorId = request.PlanGoalTypeDescriptorId;
             specification.ShortDescription = request.ShortDescription;
         }
     }
@@ -15406,6 +15665,47 @@ namespace EdFi.Ods.Api.Services.Controllers.StudentGradebookEntries.EdFi
             specification.StudentUniqueId = request.StudentUniqueId;
             specification.SubmissionStatusDescriptor = request.SubmissionStatusDescriptor;
             specification.TimeFulfilled = request.TimeFulfilled;
+        }
+    }
+}
+
+namespace EdFi.Ods.Api.Services.Controllers.StudentGraduationPlans.EdFi
+{
+    [ApiExplorerSettings(IgnoreApi = true)]
+    [ExcludeFromCodeCoverage]
+    [ApiController]
+    [Authorize]
+    [ApplyOdsRouteRootTemplate, Route($"{RouteConstants.DataManagementRoutePrefix}/ed-fi/studentGraduationPlans")]
+    public partial class StudentGraduationPlansController : DataManagementControllerBase<
+        Api.Common.Models.Resources.StudentGraduationPlan.EdFi.StudentGraduationPlan,
+        Entities.Common.EdFi.IStudentGraduationPlan,
+        Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlan,
+        Api.Common.Models.Requests.StudentGraduationPlans.EdFi.StudentGraduationPlanPut,
+        Api.Common.Models.Requests.StudentGraduationPlans.EdFi.StudentGraduationPlanPost,
+        Api.Common.Models.Requests.StudentGraduationPlans.EdFi.StudentGraduationPlanDelete,
+        Api.Common.Models.Requests.StudentGraduationPlans.EdFi.StudentGraduationPlanGetByExample>
+    {
+        public StudentGraduationPlansController(IPipelineFactory pipelineFactory, IEdFiProblemDetailsProvider problemDetailsProvider, IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider, ApiSettings apiSettings, IContextProvider<ProfileContentTypeContext> profileContentTypeContextProvider, IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider, ILogContextAccessor logContextAccessor)
+            : base(pipelineFactory, problemDetailsProvider, defaultPageSizeLimitProvider, apiSettings, profileContentTypeContextProvider, dataManagementResourceContextProvider, logContextAccessor)
+        {
+        }
+
+        protected override void MapAll(Api.Common.Models.Requests.StudentGraduationPlans.EdFi.StudentGraduationPlanGetByExample request, Entities.Common.EdFi.IStudentGraduationPlan specification)
+        {
+            // Copy all existing values
+            specification.SuspendReferenceAssignmentCheck();
+            specification.BeginDate = request.BeginDate;
+            specification.EducationOrganizationId = request.EducationOrganizationId;
+            specification.EndDate = request.EndDate;
+            specification.FinalizedDate = request.FinalizedDate;
+            specification.GraduationPlanTypeDescriptor = request.GraduationPlanTypeDescriptor;
+            specification.GraduationSchoolYear = request.GraduationSchoolYear;
+            specification.Id = request.Id;
+            specification.PlanDesignationDescriptor = request.PlanDesignationDescriptor;
+            specification.PlanName = request.PlanName;
+            specification.PlanNarrative = request.PlanNarrative;
+            specification.SchoolYear = request.SchoolYear;
+            specification.StudentUniqueId = request.StudentUniqueId;
         }
     }
 }
