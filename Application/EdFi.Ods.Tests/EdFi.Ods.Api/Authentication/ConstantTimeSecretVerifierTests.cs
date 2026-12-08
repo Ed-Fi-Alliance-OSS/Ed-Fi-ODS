@@ -92,6 +92,21 @@ public class ConstantTimeSecretVerifierTests
             .MustHaveHappenedOnceExactly();
     }
 
+    [TestCase(true, true)]
+    [TestCase(false, false)]
+    public void PlainTextSecretsSetting_GetStartupWarning_ShouldWarnOnlyWhenEnabled(bool plainTextSecrets, bool expectWarning)
+    {
+        var warning = PlainTextSecretVerifierModule.GetStartupWarning(new ApiSettings { PlainTextSecrets = plainTextSecrets });
+
+        if (expectWarning)
+        {
+            warning.ShouldContain("ApiSettings:PlainTextSecrets");
+        }
+        else
+        {
+            warning.ShouldBeNull();
+        }
+    }
 
     private static IContainer BuildContainer(bool plainTextSecrets, IApiClientSecretWriter secretWriter = null)
     {

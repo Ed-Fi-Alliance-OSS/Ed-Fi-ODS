@@ -24,6 +24,16 @@ namespace EdFi.Ods.Api.Container.Modules
 
         protected override bool IsSelected() => _apiSettings.PlainTextSecrets;
 
+        /// <summary>
+        /// Gets the warning to log at startup when secrets are stored without a hash, or null when they're hashed.
+        /// </summary>
+        public static string GetStartupWarning(ApiSettings apiSettings)
+        {
+            return apiSettings.PlainTextSecrets
+                ? $"ApiSettings:{nameof(ApiSettings.PlainTextSecrets)} is enabled, so API client secrets are stored in the EdFi_Admin database without a hash. This is expected for development and sandbox environments. Turn it off in production."
+                : null;
+        }
+
         protected override void ApplyConfigurationSpecificRegistrations(ContainerBuilder builder)
         {
             // Compares the secrets in constant time; PlainTextSecretVerifier still rejects secrets that are hashed

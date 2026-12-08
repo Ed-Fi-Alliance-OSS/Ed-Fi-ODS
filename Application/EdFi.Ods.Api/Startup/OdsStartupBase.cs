@@ -19,6 +19,7 @@ using Autofac.Extensions.DependencyInjection;
 using EdFi.Common.InversionOfControl;
 using EdFi.Ods.Api.Configuration;
 using EdFi.Ods.Api.Constants;
+using EdFi.Ods.Api.Container.Modules;
 using EdFi.Ods.Api.Extensions;
 using EdFi.Ods.Api.Helpers;
 using EdFi.Ods.Api.InversionOfControl;
@@ -210,6 +211,13 @@ namespace EdFi.Ods.Api.Startup
             if (tokenRateLimitProxyWarning != null)
             {
                 _logger.Warn(tokenRateLimitProxyWarning);
+            }
+
+            var plainTextSecretsWarning = PlainTextSecretVerifierModule.GetStartupWarning(_apiSettings);
+
+            if (plainTextSecretsWarning != null)
+            {
+                _logger.Warn(plainTextSecretsWarning);
             }
 
             services.AddCors();
