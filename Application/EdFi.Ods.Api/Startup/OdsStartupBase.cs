@@ -215,9 +215,18 @@ namespace EdFi.Ods.Api.Startup
 
             var plainTextSecretsWarning = PlainTextSecretVerifierModule.GetStartupWarning(_apiSettings);
 
+            // A warning rather than a startup failure: initdev and the Sandbox installer enable PlainTextSecrets, and
+            // installer-based sandboxes run in the Production environment. In Development, it's only information.
             if (plainTextSecretsWarning != null)
             {
-                _logger.Warn(plainTextSecretsWarning);
+                if (_webHostEnvironment.IsDevelopment())
+                {
+                    _logger.Info(plainTextSecretsWarning);
+                }
+                else
+                {
+                    _logger.Warn(plainTextSecretsWarning);
+                }
             }
 
             services.AddCors();
