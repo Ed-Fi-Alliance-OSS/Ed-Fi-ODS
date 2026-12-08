@@ -5,6 +5,7 @@
 
 using Autofac;
 using EdFi.Common.Security;
+using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Common.Configuration;
 using EdFi.Ods.Common.Container;
 using Microsoft.FeatureManagement;
@@ -30,6 +31,10 @@ namespace EdFi.Ods.Api.Container.Modules
                 .SingleInstance();
 
             builder.RegisterDecorator<AutoUpgradingHashedSecretVerifierDecorator, ISecretVerifier>();
+
+            // A token request for a client_id that doesn't exist costs a hash, so response times don't reveal which
+            // client_ids exist
+            builder.RegisterDecorator<ApiClientNotFoundHashingDecorator, IApiClientDetailsProvider>();
 
             builder.RegisterType<SecureHasherProvider>()
                 .As<ISecureHasherProvider>()

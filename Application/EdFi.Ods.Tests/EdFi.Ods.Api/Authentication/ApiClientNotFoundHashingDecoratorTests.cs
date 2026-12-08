@@ -15,7 +15,7 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Api.Authentication;
 [TestFixture]
 public class ApiClientNotFoundHashingDecoratorTests
 {
-    private const string HashAlgorithm = "PBKDF2-HMACSHA1";
+    private const string HashAlgorithm = Pbkdf2HmacSha256SecureHasher.ConfigurationAlgorithmName;
 
     private IApiClientDetailsProvider _next;
     private ISecurePackedHashProvider _securePackedHashProvider;
@@ -30,7 +30,7 @@ public class ApiClientNotFoundHashingDecoratorTests
         var hashConfigurationProvider = A.Fake<IHashConfigurationProvider>();
 
         A.CallTo(() => hashConfigurationProvider.GetHashConfiguration())
-            .Returns(new HashConfiguration { Algorithm = HashAlgorithm, Iterations = 10000, SaltSize = 128 });
+            .Returns(new HashConfiguration { Algorithm = HashAlgorithm, Iterations = 600000, SaltSize = 128 });
 
         _decorator = new ApiClientNotFoundHashingDecorator(_next, _securePackedHashProvider, hashConfigurationProvider);
     }
@@ -46,8 +46,20 @@ public class ApiClientNotFoundHashingDecoratorTests
 
         var expectedAlgorithm = new HashConfiguration { Algorithm = HashAlgorithm }.GetAlgorithmHashCode();
 
-        A.CallTo(() => _securePackedHashProvider.ComputePackedHashString(A<string>._, expectedAlgorithm, 10000, 16))
+        A.CallTo(() => _securePackedHashProvider.ComputePackedHashString(A<string>._, expectedAlgorithm, 600000, 16))
             .MustHaveHappenedOnceExactly();
+    }
+
+    [Test]
+    public async Task KeyLongerThanAnyClientId_GetApiClientDetailsForKeyAsync_ShouldNotHash()
+    {
+        var key = new string('k', 51);
+        A.CallTo(() => _next.GetApiClientDetailsForKeyAsync(key)).Returns((ApiClientDetails) null);
+
+        var result = await _decorator.GetApiClientDetailsForKeyAsync(key);
+
+        result.ShouldBeNull();
+        A.CallTo(_securePackedHashProvider).MustNotHaveHappened();
     }
 
     [Test]
