@@ -1,0 +1,20 @@
+<SecurityMetadata modifyHierarchy = 'true'>
+	<Claims>
+		<Claim name="http://ed-fi.org/ods/identity/claims/domains/systemDescriptors">
+			<Claims>
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/choiceStatusDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/meetingTypeDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/participantTypeDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/participationMethodDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/planChoiceTypeDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/planDesignationDescriptor" />
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/planGoalTypeDescriptor" />
+			</Claims>
+		</Claim>
+		<Claim name="http://ed-fi.org/ods/identity/claims/domains/relationshipBasedData">
+			<Claims>
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/studentGraduationPlan" />
+			</Claims>
+		</Claim>
+	</Claims>
+</SecurityMetadata>
