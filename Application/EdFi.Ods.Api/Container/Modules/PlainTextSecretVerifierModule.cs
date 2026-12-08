@@ -37,8 +37,9 @@ namespace EdFi.Ods.Api.Container.Modules
 
         protected override void ApplyConfigurationSpecificRegistrations(ContainerBuilder builder)
         {
-            // Compares the secrets in constant time; PlainTextSecretVerifier still rejects secrets that are hashed
-            builder.Register(c => new ConstantTimeSecretVerifier(new PlainTextSecretVerifier()))
+            // Registered as the implementation rather than as a decorator, so a plugin's own verifier replaces it.
+            // Without a hashed secret verifier, it rejects hashed secrets as PlainTextSecretVerifier does.
+            builder.Register(_ => new ConstantTimeUnhashedSecretVerifier())
                 .As<ISecretVerifier>()
                 .SingleInstance();
         }

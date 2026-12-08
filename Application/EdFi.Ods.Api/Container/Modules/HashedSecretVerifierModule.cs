@@ -26,9 +26,10 @@ namespace EdFi.Ods.Api.Container.Modules
 
         protected override void ApplyConfigurationSpecificRegistrations(ContainerBuilder builder)
         {
-            // A secret that isn't hashed yet is compared in constant time, then hashed by the decorator below
+            // A secret that isn't hashed yet is compared in constant time, then hashed by the decorator below.
+            // Registered as the implementation rather than as a decorator, so a plugin's own verifier replaces it.
             builder.Register(
-                    c => new ConstantTimeSecretVerifier(
+                    c => new ConstantTimeUnhashedSecretVerifier(
                         new SecureHashAwareSecretVerifier(
                             c.Resolve<IPackedHashConverter>(),
                             c.Resolve<ISecureHasherProvider>())))
