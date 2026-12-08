@@ -32,8 +32,10 @@ namespace EdFi.Ods.Api.Container.Modules
 
             builder.RegisterDecorator<AutoUpgradingHashedSecretVerifierDecorator, ISecretVerifier>();
 
-            // A token request for a client_id that doesn't exist costs a hash, so response times don't reveal which
-            // client_ids exist
+            // Token requests cost a hash with the current configuration whether or not the client_id exists and whatever
+            // the state of its secret, so response times don't reveal which client_ids exist. Registered after the
+            // auto-upgrade decorator, so it wraps it.
+            builder.RegisterDecorator<FailedVerificationHashingDecorator, ISecretVerifier>();
             builder.RegisterDecorator<ApiClientNotFoundHashingDecorator, IApiClientDetailsProvider>();
 
             builder.RegisterType<SecureHasherProvider>()
