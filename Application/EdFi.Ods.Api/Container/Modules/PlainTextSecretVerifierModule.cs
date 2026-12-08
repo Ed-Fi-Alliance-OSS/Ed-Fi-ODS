@@ -5,6 +5,7 @@
 
 using Autofac;
 using EdFi.Common.Security;
+using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Common.Configuration;
 using EdFi.Ods.Common.Container;
 using Microsoft.FeatureManagement;
@@ -25,7 +26,8 @@ namespace EdFi.Ods.Api.Container.Modules
 
         protected override void ApplyConfigurationSpecificRegistrations(ContainerBuilder builder)
         {
-            builder.RegisterType<PlainTextSecretVerifier>()
+            // Compares the secrets in constant time; PlainTextSecretVerifier still rejects secrets that are hashed
+            builder.Register(c => new ConstantTimeSecretVerifier(new PlainTextSecretVerifier()))
                 .As<ISecretVerifier>()
                 .SingleInstance();
         }
