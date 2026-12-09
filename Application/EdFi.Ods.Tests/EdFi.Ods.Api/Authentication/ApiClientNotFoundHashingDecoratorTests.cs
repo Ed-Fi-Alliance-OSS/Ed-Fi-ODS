@@ -51,15 +51,19 @@ public class ApiClientNotFoundHashingDecoratorTests
     }
 
     [Test]
-    public async Task KeyLongerThanAnyClientId_GetApiClientDetailsForKeyAsync_ShouldNotHash()
+    public async Task KeyNotFoundLongerThanTheKeyColumn_GetApiClientDetailsForKeyAsync_ShouldStillHash()
     {
-        var key = new string('k', 51);
+        // SQL Server cuts the parameter to the column's 50 characters and ignores trailing spaces, so a longer value
+        // can match an existing client. A missing one must cost the same hash.
+        var key = "nokey" + new string(' ', 60);
         A.CallTo(() => _next.GetApiClientDetailsForKeyAsync(key)).Returns((ApiClientDetails) null);
 
         var result = await _decorator.GetApiClientDetailsForKeyAsync(key);
 
         result.ShouldBeNull();
-        A.CallTo(_securePackedHashProvider).MustNotHaveHappened();
+
+        A.CallTo(() => _securePackedHashProvider.ComputePackedHashString(A<string>._, A<int>._, A<int>._, A<int>._))
+            .MustHaveHappenedOnceExactly();
     }
 
     [Test]

@@ -24,10 +24,6 @@ namespace EdFi.Ods.Api.Security.Authentication;
 /// </remarks>
 public class ApiClientNotFoundHashingDecorator : IApiClientDetailsProvider
 {
-    // The length of the Key column of the Admin database's ApiClients table. No client_id is longer, so a longer
-    // value can't match a client and needs no hash.
-    private const int MaxClientIdLength = 50;
-
     private const string StandInSecret = "ApiClientNotFound";
 
     private readonly ILog _logger = LogManager.GetLogger(typeof(ApiClientNotFoundHashingDecorator));
@@ -57,11 +53,11 @@ public class ApiClientNotFoundHashingDecorator : IApiClientDetailsProvider
             // The client_id isn't logged: it comes from the caller
             _logger.Debug("No API client has the client_id of the token request.");
 
-            if (key == null || key.Length <= MaxClientIdLength)
-            {
-                // Computed only to take the time a secret verification takes
-                _ = _securePackedHashProvider.ComputePackedHashString(StandInSecret, _hashConfiguration);
-            }
+            // Computed only to take the time a secret verification takes. Every missing client_id costs it, whatever
+            // its length: the database can match a longer value to an existing client (SQL Server cuts the parameter
+            // to the column's 50 characters and ignores trailing spaces), so skipping long values would reveal which
+            // client_ids exist.
+            _ = _securePackedHashProvider.ComputePackedHashString(StandInSecret, _hashConfiguration);
         }
 
         return apiClientDetails;
