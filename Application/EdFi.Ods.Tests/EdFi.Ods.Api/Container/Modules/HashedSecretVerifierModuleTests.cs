@@ -26,7 +26,8 @@ public class HashedSecretVerifierModuleTests
             .Single()
             .Activator.LimitType.ShouldBe(typeof(ConstantTimeUnhashedSecretVerifier));
 
-        container.Resolve<ISecretVerifier>().ShouldBeOfType<AutoUpgradingHashedSecretVerifierDecorator>();
+        // The failed-verification decorator wraps the auto-upgrade decorator, which wraps this verifier
+        container.Resolve<ISecretVerifier>().ShouldBeOfType<FailedVerificationHashingDecorator>();
     }
 
     [Test]
@@ -64,7 +65,7 @@ public class HashedSecretVerifierModuleTests
 
         var verifier = container.Resolve<ISecretVerifier>();
 
-        verifier.ShouldBeOfType<AutoUpgradingHashedSecretVerifierDecorator>();
+        verifier.ShouldBeOfType<FailedVerificationHashingDecorator>();
         verifier.VerifySecret("key", "secret", actualSecret).ShouldBeFalse();
         A.CallTo(() => pluginVerifier.VerifySecret("key", "secret", actualSecret)).MustHaveHappenedOnceExactly();
     }
