@@ -5,6 +5,7 @@
 
 using Autofac;
 using EdFi.Common.Security;
+using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Common.Configuration;
 using EdFi.Ods.Common.Container;
 using Microsoft.FeatureManagement;
@@ -25,7 +26,13 @@ namespace EdFi.Ods.Api.Container.Modules
 
         protected override void ApplyConfigurationSpecificRegistrations(ContainerBuilder builder)
         {
-            builder.RegisterType<SecureHashAwareSecretVerifier>()
+            // A secret that isn't hashed yet is compared in constant time, then hashed by the decorator below.
+            // Registered as the implementation rather than as a decorator, so a plugin's own verifier replaces it.
+            builder.Register(
+                    c => new ConstantTimeUnhashedSecretVerifier(
+                        new SecureHashAwareSecretVerifier(
+                            c.Resolve<IPackedHashConverter>(),
+                            c.Resolve<ISecureHasherProvider>())))
                 .As<ISecretVerifier>()
                 .SingleInstance();
 

@@ -27,6 +27,8 @@ namespace EdFi.Common.Security
         {
             if (!actualSecret.IsHashed)
             {
+                // Not a constant-time comparison. The ODS / API compares secrets that aren't hashed with
+                // ConstantTimeUnhashedSecretVerifier (EdFi.Ods.Api) before they reach this verifier.
                 return presentedSecret == actualSecret.Secret;
             }
 
