@@ -19,6 +19,7 @@ using Autofac.Extensions.DependencyInjection;
 using EdFi.Common.InversionOfControl;
 using EdFi.Ods.Api.Configuration;
 using EdFi.Ods.Api.Constants;
+using EdFi.Ods.Api.Container.Modules;
 using EdFi.Ods.Api.Extensions;
 using EdFi.Ods.Api.Helpers;
 using EdFi.Ods.Api.InversionOfControl;
@@ -210,6 +211,22 @@ namespace EdFi.Ods.Api.Startup
             if (tokenRateLimitProxyWarning != null)
             {
                 _logger.Warn(tokenRateLimitProxyWarning);
+            }
+
+            var plainTextSecretsWarning = PlainTextSecretVerifierModule.GetStartupWarning(_apiSettings);
+
+            // A warning rather than a startup failure: initdev and the Sandbox installer enable PlainTextSecrets, and
+            // installer-based sandboxes run in the Production environment. In Development, it's only information.
+            if (plainTextSecretsWarning != null)
+            {
+                if (_webHostEnvironment.IsDevelopment())
+                {
+                    _logger.Info(plainTextSecretsWarning);
+                }
+                else
+                {
+                    _logger.Warn(plainTextSecretsWarning);
+                }
             }
 
             services.AddCors();

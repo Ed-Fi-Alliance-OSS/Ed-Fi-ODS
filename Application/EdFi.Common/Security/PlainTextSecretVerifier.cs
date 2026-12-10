@@ -16,6 +16,8 @@ namespace EdFi.Common.Security
                 throw new ArgumentException("Password is hashed.");
             }
 
+            // Not a constant-time comparison. The ODS / API uses ConstantTimeUnhashedSecretVerifier (EdFi.Ods.Api)
+            // instead of this verifier.
             return presentedSecret == actualSecret.Secret;
         }
     }
