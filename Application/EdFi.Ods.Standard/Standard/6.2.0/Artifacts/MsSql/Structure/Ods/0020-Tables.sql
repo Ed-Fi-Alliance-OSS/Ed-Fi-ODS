@@ -13046,15 +13046,15 @@ GO
 
 -- Table [edfi].[StudentGraduationPlan] --
 CREATE TABLE [edfi].[StudentGraduationPlan] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
-    [EndDate] [DATE] NULL,
     [FinalizedDate] [DATE] NULL,
     [PlanDesignationDescriptorId] [INT] NOT NULL,
+    [PlanEndDate] [DATE] NULL,
     [PlanName] [NVARCHAR](120) NOT NULL,
     [PlanNarrative] [NVARCHAR](2048) NULL,
     [Discriminator] [NVARCHAR](128) NULL,
@@ -13062,10 +13062,10 @@ CREATE TABLE [edfi].[StudentGraduationPlan] (
     [LastModifiedDate] [DATETIME2] NOT NULL,
     [Id] [UNIQUEIDENTIFIER] NOT NULL,
     CONSTRAINT [StudentGraduationPlan_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
@@ -13080,10 +13080,10 @@ GO
 
 -- Table [edfi].[StudentGraduationPlanChoice] --
 CREATE TABLE [edfi].[StudentGraduationPlanChoice] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
     [PlanChoiceName] [NVARCHAR](120) NOT NULL,
@@ -13091,10 +13091,10 @@ CREATE TABLE [edfi].[StudentGraduationPlanChoice] (
     [ChoiceStatusDescriptorId] [INT] NULL,
     [CreateDate] [DATETIME2] NOT NULL,
     CONSTRAINT [StudentGraduationPlanChoice_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC,
         [PlanChoiceName] ASC,
@@ -13107,10 +13107,10 @@ GO
 
 -- Table [edfi].[StudentGraduationPlanGoal] --
 CREATE TABLE [edfi].[StudentGraduationPlanGoal] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
     [GoalIdentifier] [NVARCHAR](120) NOT NULL,
@@ -13118,10 +13118,10 @@ CREATE TABLE [edfi].[StudentGraduationPlanGoal] (
     [PlanGoalTypeDescriptorId] [INT] NOT NULL,
     [CreateDate] [DATETIME2] NOT NULL,
     CONSTRAINT [StudentGraduationPlanGoal_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC,
         [GoalIdentifier] ASC
@@ -13133,20 +13133,21 @@ GO
 
 -- Table [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] --
 CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
     [GoalIdentifier] [NVARCHAR](120) NOT NULL,
+    [BeginDate] [DATE] NOT NULL,
     [EndDate] [DATE] NULL,
     [CreateDate] [DATETIME2] NOT NULL,
     CONSTRAINT [StudentGraduationPlanGoalAchievementPeriodPeriod_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC,
         [GoalIdentifier] ASC
@@ -13158,10 +13159,10 @@ GO
 
 -- Table [edfi].[StudentGraduationPlanMeeting] --
 CREATE TABLE [edfi].[StudentGraduationPlanMeeting] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
     [MeetingDate] [DATE] NOT NULL,
@@ -13169,10 +13170,10 @@ CREATE TABLE [edfi].[StudentGraduationPlanMeeting] (
     [MeetingNarrative] [NVARCHAR](2048) NULL,
     [CreateDate] [DATETIME2] NOT NULL,
     CONSTRAINT [StudentGraduationPlanMeeting_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC,
         [MeetingDate] ASC,
@@ -13185,10 +13186,10 @@ GO
 
 -- Table [edfi].[StudentGraduationPlanMeetingParticipant] --
 CREATE TABLE [edfi].[StudentGraduationPlanMeetingParticipant] (
-    [BeginDate] [DATE] NOT NULL,
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
     [SchoolYear] [SMALLINT] NOT NULL,
     [StudentUSI] [INT] NOT NULL,
     [MeetingDate] [DATE] NOT NULL,
@@ -13199,10 +13200,10 @@ CREATE TABLE [edfi].[StudentGraduationPlanMeetingParticipant] (
     [StaffUSI] [INT] NULL,
     [CreateDate] [DATETIME2] NOT NULL,
     CONSTRAINT [StudentGraduationPlanMeetingParticipant_PK] PRIMARY KEY CLUSTERED (
-        [BeginDate] ASC,
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
         [SchoolYear] ASC,
         [StudentUSI] ASC,
         [MeetingDate] ASC,

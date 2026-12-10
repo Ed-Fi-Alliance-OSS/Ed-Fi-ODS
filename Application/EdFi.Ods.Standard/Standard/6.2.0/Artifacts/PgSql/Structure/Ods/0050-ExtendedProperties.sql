@@ -5622,24 +5622,24 @@ COMMENT ON COLUMN edfi.StudentGradebookEntry.TimeFulfilled IS 'The time an assig
 
 -- Extended Properties [edfi].[StudentGraduationPlan] --
 COMMENT ON TABLE edfi.StudentGraduationPlan IS 'This entity links a student to a GraduationPlan and records the student’s plan for a school year, including its designation, effective dates, finalization, narrative, meetings, choices, and goals.';
-COMMENT ON COLUMN edfi.StudentGraduationPlan.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
-COMMENT ON COLUMN edfi.StudentGraduationPlan.EndDate IS 'Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its EndDate to the day before the new record''s BeginDate.';
-COMMENT ON COLUMN edfi.StudentGraduationPlan.FinalizedDate IS 'Date the plan was finalized. A plan without a FinalizedDate is not yet final.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.FinalizedDate IS 'Date the plan was finalized. A plan without a FinalizedDate is not yet final.Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanDesignationDescriptorId IS 'Whether this is the student''s Primary or an Alternative plan.';
+COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanEndDate IS 'Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its PlanEndDate to the day before the new record''s PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanName IS 'Human-readable name of the plan.';
 COMMENT ON COLUMN edfi.StudentGraduationPlan.PlanNarrative IS 'Free-text narrative for the plan.';
 
 -- Extended Properties [edfi].[StudentGraduationPlanChoice] --
 COMMENT ON TABLE edfi.StudentGraduationPlanChoice IS 'Structured selections in the plan; at least one is required.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.PlanChoiceName IS 'The selected or recommended value (e.g., Health Science, Sports Medicine, Four-Year College).';
@@ -5648,10 +5648,10 @@ COMMENT ON COLUMN edfi.StudentGraduationPlanChoice.ChoiceStatusDescriptorId IS '
 
 -- Extended Properties [edfi].[StudentGraduationPlanGoal] --
 COMMENT ON TABLE edfi.StudentGraduationPlanGoal IS 'Student goal statements.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
@@ -5660,21 +5660,22 @@ COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.PlanGoalTypeDescriptorId IS 'Ca
 
 -- Extended Properties [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] --
 COMMENT ON TABLE edfi.StudentGraduationPlanGoalAchievementPeriodPeriod IS 'The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.BeginDate IS 'The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EndDate IS 'The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 
 -- Extended Properties [edfi].[StudentGraduationPlanMeeting] --
 COMMENT ON TABLE edfi.StudentGraduationPlanMeeting IS 'Meetings about the plan.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.MeetingDate IS 'Date the meeting occurred.';
@@ -5683,10 +5684,10 @@ COMMENT ON COLUMN edfi.StudentGraduationPlanMeeting.MeetingNarrative IS 'Narrati
 
 -- Extended Properties [edfi].[StudentGraduationPlanMeetingParticipant] --
 COMMENT ON TABLE edfi.StudentGraduationPlanMeetingParticipant IS 'Who took part in the meeting.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.BeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.EducationOrganizationId IS 'The identifier assigned to an education organization.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.SchoolYear IS 'The school year in which the plan is active.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
 COMMENT ON COLUMN edfi.StudentGraduationPlanMeetingParticipant.MeetingDate IS 'Date the meeting occurred.';

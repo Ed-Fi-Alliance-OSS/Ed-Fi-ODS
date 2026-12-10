@@ -64714,24 +64714,6 @@
       "name": "StudentGraduationPlan",
       "locallyDefinedProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "CreateDate",
           "propertyType": {
             "dbType": "DateTime2",
@@ -64749,24 +64731,6 @@
           }
         },
         {
-          "propertyName": "EndDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": true
-          },
-          "description": "Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its EndDate to the day before the new record's BeginDate.",
-          "isIdentifying": false,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "EndDate",
-            "postgreSql": "EndDate"
-          }
-        },
-        {
           "propertyName": "FinalizedDate",
           "propertyType": {
             "dbType": "Date",
@@ -64776,7 +64740,7 @@
             "scale": 0,
             "isNullable": true
           },
-          "description": "Date the plan was finalized. A plan without a FinalizedDate is not yet final.",
+          "description": "Date the plan was finalized. A plan without a FinalizedDate is not yet final.Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
           "isIdentifying": false,
           "isServerAssigned": false,
           "columnNames": {
@@ -64816,6 +64780,42 @@
           "columnNames": {
             "sqlServer": "LastModifiedDate",
             "postgreSql": "LastModifiedDate"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "PlanEndDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its PlanEndDate to the day before the new record's PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanEndDate",
+            "postgreSql": "PlanEndDate"
           }
         },
         {
@@ -64859,10 +64859,10 @@
         {
           "identifierName": "StudentGraduationPlan_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI"
           ],
@@ -64941,10 +64941,10 @@
         {
           "identifierName": "StudentGraduationPlanChoice_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI",
             "PlanChoiceName",
@@ -65031,10 +65031,10 @@
         {
           "identifierName": "StudentGraduationPlanGoal_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI",
             "GoalIdentifier"
@@ -65062,6 +65062,24 @@
       "schema": "edfi",
       "name": "StudentGraduationPlanGoalAchievementPeriodPeriod",
       "locallyDefinedProperties": [
+        {
+          "propertyName": "BeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "BeginDate",
+            "postgreSql": "BeginDate"
+          }
+        },
         {
           "propertyName": "CreateDate",
           "propertyType": {
@@ -65102,10 +65120,10 @@
         {
           "identifierName": "StudentGraduationPlanGoalAchievementPeriodPeriod_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI",
             "GoalIdentifier"
@@ -65188,10 +65206,10 @@
         {
           "identifierName": "StudentGraduationPlanMeeting_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI",
             "MeetingDate",
@@ -65242,10 +65260,10 @@
         {
           "identifierName": "StudentGraduationPlanMeetingParticipant_PK",
           "identifyingPropertyNames": [
-            "BeginDate",
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
             "GraduationSchoolYear",
+            "PlanBeginDate",
             "SchoolYear",
             "StudentUSI",
             "MeetingDate",
@@ -197994,24 +198012,6 @@
       },
       "primaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198060,6 +198060,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198103,24 +198121,6 @@
       },
       "secondaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198169,6 +198169,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198286,24 +198304,6 @@
       },
       "primaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198352,6 +198352,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198395,24 +198413,6 @@
       },
       "secondaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198461,6 +198461,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198518,24 +198536,6 @@
       },
       "primaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198584,6 +198584,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198645,24 +198663,6 @@
       },
       "secondaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198711,6 +198711,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198846,24 +198864,6 @@
       },
       "primaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -198912,6 +198912,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -198955,24 +198973,6 @@
       },
       "secondaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -199021,6 +199021,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -199318,24 +199336,6 @@
       },
       "primaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -199384,6 +199384,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {
@@ -199462,24 +199480,6 @@
       },
       "secondaryEntityProperties": [
         {
-          "propertyName": "BeginDate",
-          "propertyType": {
-            "dbType": "Date",
-            "minLength": 0,
-            "maxLength": 0,
-            "precision": 0,
-            "scale": 0,
-            "isNullable": false
-          },
-          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.",
-          "isIdentifying": true,
-          "isServerAssigned": false,
-          "columnNames": {
-            "sqlServer": "BeginDate",
-            "postgreSql": "BeginDate"
-          }
-        },
-        {
           "propertyName": "EducationOrganizationId",
           "propertyType": {
             "dbType": "Int64",
@@ -199528,6 +199528,24 @@
           "columnNames": {
             "sqlServer": "GraduationSchoolYear",
             "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
           }
         },
         {

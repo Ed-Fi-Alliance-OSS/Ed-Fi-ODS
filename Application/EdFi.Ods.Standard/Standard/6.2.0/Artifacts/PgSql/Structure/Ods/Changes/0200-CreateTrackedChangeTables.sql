@@ -3107,21 +3107,21 @@ END IF;
 IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'tracked_changes_edfi' AND table_name = 'studentgraduationplan') THEN
 CREATE TABLE tracked_changes_edfi.studentgraduationplan
 (
-       oldbegindate DATE NOT NULL,
        oldeducationorganizationid BIGINT NOT NULL,
        oldgraduationplantypedescriptorid INT NOT NULL,
        oldgraduationplantypedescriptornamespace VARCHAR(255) NOT NULL,
        oldgraduationplantypedescriptorcodevalue VARCHAR(50) NOT NULL,
        oldgraduationschoolyear SMALLINT NOT NULL,
+       oldplanbegindate DATE NOT NULL,
        oldschoolyear SMALLINT NOT NULL,
        oldstudentusi INT NOT NULL,
        oldstudentuniqueid VARCHAR(32) NOT NULL,
-       newbegindate DATE NULL,
        neweducationorganizationid BIGINT NULL,
        newgraduationplantypedescriptorid INT NULL,
        newgraduationplantypedescriptornamespace VARCHAR(255) NULL,
        newgraduationplantypedescriptorcodevalue VARCHAR(50) NULL,
        newgraduationschoolyear SMALLINT NULL,
+       newplanbegindate DATE NULL,
        newschoolyear SMALLINT NULL,
        newstudentusi INT NULL,
        newstudentuniqueid VARCHAR(32) NULL,

@@ -2822,21 +2822,21 @@ CREATE TABLE [tracked_changes_edfi].[StudentGradebookEntry]
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE object_id = OBJECT_ID(N'[tracked_changes_edfi].[StudentGraduationPlan]'))
 CREATE TABLE [tracked_changes_edfi].[StudentGraduationPlan]
 (
-       OldBeginDate [DATE] NOT NULL,
        OldEducationOrganizationId [BIGINT] NOT NULL,
        OldGraduationPlanTypeDescriptorId [INT] NOT NULL,
        OldGraduationPlanTypeDescriptorNamespace [NVARCHAR](255) NOT NULL,
        OldGraduationPlanTypeDescriptorCodeValue [NVARCHAR](50) NOT NULL,
        OldGraduationSchoolYear [SMALLINT] NOT NULL,
+       OldPlanBeginDate [DATE] NOT NULL,
        OldSchoolYear [SMALLINT] NOT NULL,
        OldStudentUSI [INT] NOT NULL,
        OldStudentUniqueId [NVARCHAR](32) NOT NULL,
-       NewBeginDate [DATE] NULL,
        NewEducationOrganizationId [BIGINT] NULL,
        NewGraduationPlanTypeDescriptorId [INT] NULL,
        NewGraduationPlanTypeDescriptorNamespace [NVARCHAR](255) NULL,
        NewGraduationPlanTypeDescriptorCodeValue [NVARCHAR](50) NULL,
        NewGraduationSchoolYear [SMALLINT] NULL,
+       NewPlanBeginDate [DATE] NULL,
        NewSchoolYear [SMALLINT] NULL,
        NewStudentUSI [INT] NULL,
        NewStudentUniqueId [NVARCHAR](32) NULL,
