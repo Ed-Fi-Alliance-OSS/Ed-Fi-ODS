@@ -25572,10 +25572,10 @@
     <class name="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanReferenceData" table="StudentGraduationPlan" lazy="true" >
         <!-- Composite primary key -->
         <composite-id>
-            <key-property name="BeginDate" column="BeginDate" type="date"  />
             <key-property name="EducationOrganizationId" column="EducationOrganizationId" type="long"  />
             <key-property name="GraduationPlanTypeDescriptorId" column="GraduationPlanTypeDescriptorId" type="int"  />
             <key-property name="GraduationSchoolYear" column="GraduationSchoolYear" type="short"  />
+            <key-property name="PlanBeginDate" column="PlanBeginDate" type="date"  />
             <key-property name="SchoolYear" column="SchoolYear" type="short"  />
             <key-property name="StudentUSI" column="StudentUSI" type="int"  />
         </composite-id>
@@ -25590,10 +25590,10 @@
   <class name="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlan" table="StudentGraduationPlan" lazy="false" discriminator-value="null">
     <!-- Composite primary key -->
     <composite-id>
-      <key-property name="BeginDate" column="BeginDate" type="date" />
       <key-property name="EducationOrganizationId" column="EducationOrganizationId" type="long" />
       <key-property name="GraduationPlanTypeDescriptorId" column="GraduationPlanTypeDescriptorId" type="int" />
       <key-property name="GraduationSchoolYear" column="GraduationSchoolYear" type="short" />
+      <key-property name="PlanBeginDate" column="PlanBeginDate" type="date" />
       <key-property name="SchoolYear" column="SchoolYear" type="short" />
       <key-property name="StudentUSI" column="StudentUSI" type="int" />
     </composite-id>
@@ -25612,9 +25612,9 @@
     <property name="AggregateId" column="AggregateId" type="int" not-null="true" insert="false" update="false" />
 
     <!-- Properties -->
-    <property name="EndDate" column="EndDate" type="date" />
     <property name="FinalizedDate" column="FinalizedDate" type="date" />
     <property name="PlanDesignationDescriptorId" column="PlanDesignationDescriptorId" type="int" not-null="true" />
+    <property name="PlanEndDate" column="PlanEndDate" type="date" />
     <property name="PlanName" column="PlanName" type="string" length="120" not-null="true" />
     <property name="PlanNarrative" column="PlanNarrative" type="string" length="2048" />
 
@@ -25636,10 +25636,10 @@
     <!-- Collections -->
     <set name="StudentGraduationPlanChoices" cascade="all-delete-orphan" inverse="true" lazy="true">
       <key>
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
@@ -25648,10 +25648,10 @@
 
     <set name="StudentGraduationPlanGoals" cascade="all-delete-orphan" inverse="true" lazy="true">
       <key>
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
@@ -25660,10 +25660,10 @@
 
     <set name="StudentGraduationPlanMeetings" cascade="all-delete-orphan" inverse="true" lazy="true">
       <key>
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
@@ -25681,10 +25681,10 @@
       <key-property name="PlanChoiceName" column="PlanChoiceName" type="string" length="120" />
       <key-property name="PlanChoiceTypeDescriptorId" column="PlanChoiceTypeDescriptorId" type="int" />
       <key-many-to-one name="StudentGraduationPlan">
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key-many-to-one>
@@ -25711,10 +25711,10 @@
     <composite-id>
       <key-property name="GoalIdentifier" column="GoalIdentifier" type="string" length="120" />
       <key-many-to-one name="StudentGraduationPlan">
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key-many-to-one>
@@ -25731,10 +25731,10 @@
     <set name="StudentGraduationPlanGoalAchievementPeriodPeriod" access="EdFi.Ods.Common.Infrastructure.Accessors.EmbeddedObjectPropertyAccessor, EdFi.Ods.Common" cascade="all-delete-orphan" inverse="true" lazy="true">
       <key>
         <column name="GoalIdentifier" />
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
@@ -25756,10 +25756,10 @@
     <composite-id>
       <key-many-to-one name="StudentGraduationPlanGoal">
         <column name="GoalIdentifier" />
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key-many-to-one>
@@ -25769,6 +25769,7 @@
 
 
     <!-- Properties -->
+    <property name="BeginDate" column="BeginDate" type="date" not-null="true" />
     <property name="EndDate" column="EndDate" type="date" />
 
     <!-- Aggregate references -->
@@ -25787,10 +25788,10 @@
       <key-property name="MeetingDate" column="MeetingDate" type="date" />
       <key-property name="MeetingTypeDescriptorId" column="MeetingTypeDescriptorId" type="int" />
       <key-many-to-one name="StudentGraduationPlan">
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key-many-to-one>
@@ -25811,10 +25812,10 @@
       <key>
         <column name="MeetingDate" />
         <column name="MeetingTypeDescriptorId" />
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
@@ -25833,10 +25834,10 @@
       <key-many-to-one name="StudentGraduationPlanMeeting">
         <column name="MeetingDate" />
         <column name="MeetingTypeDescriptorId" />
-        <column name="BeginDate" />
         <column name="EducationOrganizationId" />
         <column name="GraduationPlanTypeDescriptorId" />
         <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key-many-to-one>

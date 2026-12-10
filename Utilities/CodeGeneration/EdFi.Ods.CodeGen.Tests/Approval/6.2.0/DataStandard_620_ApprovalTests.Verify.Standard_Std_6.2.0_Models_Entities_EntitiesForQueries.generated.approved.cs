@@ -36486,13 +36486,13 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregat
         //                         Primary Key
         // -------------------------------------------------------------
         [DomainSignature]
-        public virtual DateTime BeginDate { get; set; }
-        [DomainSignature]
         public virtual long EducationOrganizationId { get; set; }
         [DomainSignature]
         public virtual int GraduationPlanTypeDescriptorId { get; set; }
         [DomainSignature]
         public virtual short GraduationSchoolYear { get; set; }
+        [DomainSignature]
+        public virtual DateTime PlanBeginDate { get; set; }
         [DomainSignature]
         public virtual short SchoolYear { get; set; }
         [DomainSignature]
@@ -36508,9 +36508,9 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregat
         // =============================================================
         //                          Properties
         // -------------------------------------------------------------
-        public virtual DateTime? EndDate  { get; set; }
         public virtual DateTime? FinalizedDate  { get; set; }
         public virtual int PlanDesignationDescriptorId  { get; set; }
+        public virtual DateTime? PlanEndDate  { get; set; }
         public virtual string PlanName  { get; set; }
         public virtual string PlanNarrative  { get; set; }
         // -------------------------------------------------------------
@@ -36658,6 +36658,7 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregat
         // =============================================================
         //                          Properties
         // -------------------------------------------------------------
+        public virtual DateTime BeginDate  { get; set; }
         public virtual DateTime? EndDate  { get; set; }
         // -------------------------------------------------------------
 

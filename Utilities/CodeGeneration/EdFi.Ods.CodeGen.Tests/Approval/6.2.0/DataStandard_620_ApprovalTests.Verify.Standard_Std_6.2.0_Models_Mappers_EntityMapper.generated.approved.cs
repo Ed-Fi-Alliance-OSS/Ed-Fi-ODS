@@ -103216,10 +103216,10 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
 
             // Detect primary key changes
             if (
-                 (target.BeginDate != source.BeginDate)
-                || (target.EducationOrganizationId != source.EducationOrganizationId)
+                 (target.EducationOrganizationId != source.EducationOrganizationId)
                 || !string.Equals(target.GraduationPlanTypeDescriptor, source.GraduationPlanTypeDescriptor, StringComparison.OrdinalIgnoreCase)
                 || (target.GraduationSchoolYear != source.GraduationSchoolYear)
+                || (target.PlanBeginDate != source.PlanBeginDate)
                 || (target.SchoolYear != source.SchoolYear)
                 || (target.StudentUniqueId != source.StudentUniqueId))
             {
@@ -103229,13 +103229,6 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
 
 
             // Copy non-PK properties
-
-            if ((mappingContract?.IsEndDateSupported != false)
-                && target.EndDate != source.EndDate)
-            {
-                target.EndDate = source.EndDate;
-                isModified = true;
-            }
 
             if ((mappingContract?.IsFinalizedDateSupported != false)
                 && target.FinalizedDate != source.FinalizedDate)
@@ -103248,6 +103241,13 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
                 && target.PlanDesignationDescriptor != source.PlanDesignationDescriptor)
             {
                 target.PlanDesignationDescriptor = source.PlanDesignationDescriptor;
+                isModified = true;
+            }
+
+            if ((mappingContract?.IsPlanEndDateSupported != false)
+                && target.PlanEndDate != source.PlanEndDate)
+            {
+                target.PlanEndDate = source.PlanEndDate;
                 isModified = true;
             }
 
@@ -103348,23 +103348,23 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
                 identifierSource.IdSource = (source as IHasIdentifierSource).IdSource;
 
             // Copy contextual primary key values
-            target.BeginDate = source.BeginDate;
             target.EducationOrganizationId = source.EducationOrganizationId;
             target.GraduationPlanTypeDescriptor = source.GraduationPlanTypeDescriptor;
             target.GraduationSchoolYear = source.GraduationSchoolYear;
+            target.PlanBeginDate = source.PlanBeginDate;
             target.SchoolYear = source.SchoolYear;
             target.StudentUniqueId = source.StudentUniqueId;
 
             // Copy non-PK properties
-
-            if (mappingContract?.IsEndDateSupported != false)
-                target.EndDate = source.EndDate;
 
             if (mappingContract?.IsFinalizedDateSupported != false)
                 target.FinalizedDate = source.FinalizedDate;
 
             if (mappingContract?.IsPlanDesignationDescriptorSupported != false)
                 target.PlanDesignationDescriptor = source.PlanDesignationDescriptor;
+
+            if (mappingContract?.IsPlanEndDateSupported != false)
+                target.PlanEndDate = source.PlanEndDate;
 
             if (mappingContract?.IsPlanNameSupported != false)
                 target.PlanName = source.PlanName;
@@ -103695,6 +103695,13 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
 
             // Copy non-PK properties
 
+            if ((mappingContract?.IsBeginDateSupported != false)
+                && target.BeginDate != source.BeginDate)
+            {
+                target.BeginDate = source.BeginDate;
+                isModified = true;
+            }
+
             if ((mappingContract?.IsEndDateSupported != false)
                 && target.EndDate != source.EndDate)
             {
@@ -103721,6 +103728,9 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
             // Copy contextual primary key values
 
             // Copy non-PK properties
+
+            if (mappingContract?.IsBeginDateSupported != false)
+                target.BeginDate = source.BeginDate;
 
             if (mappingContract?.IsEndDateSupported != false)
                 target.EndDate = source.EndDate;

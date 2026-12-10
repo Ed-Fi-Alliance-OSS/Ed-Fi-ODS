@@ -288167,9 +288167,6 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
     [ExcludeFromCodeCoverage]
     public class StudentGraduationPlanReference : IResourceReference
     {
-        [DataMember(Name="beginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
-        public DateTime BeginDate { get; set; }
-
         [DataMember(Name="educationOrganizationId")]
         public long EducationOrganizationId { get; set; }
 
@@ -288178,6 +288175,9 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
 
         [DataMember(Name="graduationSchoolYear")]
         public short GraduationSchoolYear { get; set; }
+
+        [DataMember(Name="planBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime PlanBeginDate { get; set; }
 
         [DataMember(Name="schoolYear")]
         public short SchoolYear { get; set; }
@@ -288230,16 +288230,11 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         /// <returns><b>true</b> if the reference's properties are all set to non-default values; otherwise <b>false</b>.</returns>
         public bool IsReferenceFullyDefined()
         {
-            return BeginDate != default(DateTime) && EducationOrganizationId != default(long) && GraduationPlanTypeDescriptor != default(string) && GraduationSchoolYear != default(short) && SchoolYear != default(short) && StudentUniqueId != default(string);
+            return EducationOrganizationId != default(long) && GraduationPlanTypeDescriptor != default(string) && GraduationSchoolYear != default(short) && PlanBeginDate != default(DateTime) && SchoolYear != default(short) && StudentUniqueId != default(string);
         }
 
         IEnumerable<string> IResourceReference.GetUndefinedProperties()
         {
-            if (BeginDate == default)
-            {
-                yield return "BeginDate";
-            }
-
             if (EducationOrganizationId == default)
             {
                 yield return "EducationOrganizationId";
@@ -288253,6 +288248,11 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
             if (GraduationSchoolYear == default)
             {
                 yield return "GraduationSchoolYear";
+            }
+
+            if (PlanBeginDate == default)
+            {
+                yield return "PlanBeginDate";
             }
 
             if (SchoolYear == default)
@@ -288453,14 +288453,6 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         // -------------------------------------------------------------
 
         /// <summary>
-        /// Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new BeginDate.
-        /// </summary>
-        // NOT in a reference, NOT a lookup column 
-        [RequiredWithNonDefault]
-        [DataMember(Name="beginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
-        public DateTime BeginDate { get; set; }
-
-        /// <summary>
         /// The identifier assigned to an education organization.
         /// </summary>
         // IS in a reference, NOT a lookup column 
@@ -288530,6 +288522,14 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
                 ImplicitGraduationPlanReference.GraduationSchoolYear = value;
             }
         }
+
+        /// <summary>
+        /// Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [DataMember(Name="planBeginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime PlanBeginDate { get; set; }
 
         /// <summary>
         /// The school year in which the plan is active.
@@ -288604,11 +288604,6 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
                 return false;
 
 
-            // Standard Property
-            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).BeginDate.Equals(compareTo.BeginDate))
-                return false;
-
-
             // Referenced Property
             if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).EducationOrganizationId.Equals(compareTo.EducationOrganizationId))
                 return false;
@@ -288621,6 +288616,11 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
 
             // Referenced Property
             if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationSchoolYear.Equals(compareTo.GraduationSchoolYear))
+                return false;
+
+
+            // Standard Property
+            if (!(this as Entities.Common.EdFi.IStudentGraduationPlan).PlanBeginDate.Equals(compareTo.PlanBeginDate))
                 return false;
 
 
@@ -288647,10 +288647,6 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         {
             var hash = new HashCode();
 
-            // Standard Property
-                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).BeginDate);
-
-
             //Referenced Property
             hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).EducationOrganizationId);
 
@@ -288660,6 +288656,10 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
 
             //Referenced Property
             hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).GraduationSchoolYear);
+
+            // Standard Property
+                hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).PlanBeginDate);
+
 
             //Referenced Property
             hash.Add((this as Entities.Common.EdFi.IStudentGraduationPlan).SchoolYear);
@@ -288680,14 +288680,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         // -------------------------------------------------------------
 
         /// <summary>
-        /// Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its EndDate to the day before the new record's BeginDate.
-        /// </summary>
-        // NOT in a reference, NOT a lookup column 
-        [DataMember(Name="endDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
-        public DateTime? EndDate { get; set; }
-
-        /// <summary>
-        /// Date the plan was finalized. A plan without a FinalizedDate is not yet final.
+        /// Date the plan was finalized. A plan without a FinalizedDate is not yet final.Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
         /// </summary>
         // NOT in a reference, NOT a lookup column 
         [DataMember(Name="finalizedDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
@@ -288701,6 +288694,13 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         [NonDefaultStringLength(306, ErrorMessage=ValidationHelpers.StringLengthMessageFormat), NoDangerousText]
         [DataMember(Name="planDesignationDescriptor")][DescriptorExists("PlanDesignationDescriptor")]
         public string PlanDesignationDescriptor { get; set; }
+
+        /// <summary>
+        /// Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its PlanEndDate to the day before the new record's PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [DataMember(Name="planEndDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime? PlanEndDate { get; set; }
 
         /// <summary>
         /// Human-readable name of the plan.
@@ -289851,6 +289851,14 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         // =============================================================
         //                          Properties
         // -------------------------------------------------------------
+
+        /// <summary>
+        /// The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.
+        /// </summary>
+        // NOT in a reference, NOT a lookup column 
+        [RequiredWithNonDefault]
+        [DataMember(Name="beginDate")][JsonConverter(typeof(Iso8601UtcDateOnlyConverter))]
+        public DateTime BeginDate { get; set; }
 
         /// <summary>
         /// The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.

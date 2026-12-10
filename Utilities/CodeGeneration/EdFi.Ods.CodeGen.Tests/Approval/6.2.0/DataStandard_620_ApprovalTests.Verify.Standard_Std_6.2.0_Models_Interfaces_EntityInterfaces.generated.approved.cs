@@ -62898,22 +62898,22 @@ namespace EdFi.Ods.Entities.Common.EdFi
     {
         // Primary Key properties
         
-        DateTime BeginDate { get; set; }
-        
         long EducationOrganizationId { get; set; }
         
         string GraduationPlanTypeDescriptor { get; set; }
         
         short GraduationSchoolYear { get; set; }
         
+        DateTime PlanBeginDate { get; set; }
+        
         short SchoolYear { get; set; }
         
         string StudentUniqueId { get; set; }
 
         // Non-PK properties
-        DateTime? EndDate { get; set; }
         DateTime? FinalizedDate { get; set; }
         string PlanDesignationDescriptor { get; set; }
+        DateTime? PlanEndDate { get; set; }
         string PlanName { get; set; }
         string PlanNarrative { get; set; }
 
@@ -62939,10 +62939,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
     public class StudentGraduationPlanMappingContract : IMappingContract, IExtensionsMappingContract
     {
         public StudentGraduationPlanMappingContract(
-            bool isEndDateSupported,
             bool isFinalizedDateSupported,
             bool isGraduationPlanReferenceSupported,
             bool isPlanDesignationDescriptorSupported,
+            bool isPlanEndDateSupported,
             bool isPlanNameSupported,
             bool isPlanNarrativeSupported,
             bool isSchoolYearTypeReferenceSupported,
@@ -62959,10 +62959,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
             IReadOnlyList<string> supportedExtensions
             )
         {
-            IsEndDateSupported = isEndDateSupported;
             IsFinalizedDateSupported = isFinalizedDateSupported;
             IsGraduationPlanReferenceSupported = isGraduationPlanReferenceSupported;
             IsPlanDesignationDescriptorSupported = isPlanDesignationDescriptorSupported;
+            IsPlanEndDateSupported = isPlanEndDateSupported;
             IsPlanNameSupported = isPlanNameSupported;
             IsPlanNarrativeSupported = isPlanNarrativeSupported;
             IsSchoolYearTypeReferenceSupported = isSchoolYearTypeReferenceSupported;
@@ -62979,10 +62979,10 @@ namespace EdFi.Ods.Entities.Common.EdFi
             SupportedExtensions = supportedExtensions;
         }
 
-        public bool IsEndDateSupported { get; }
         public bool IsFinalizedDateSupported { get; }
         public bool IsGraduationPlanReferenceSupported { get; }
         public bool IsPlanDesignationDescriptorSupported { get; }
+        public bool IsPlanEndDateSupported { get; }
         public bool IsPlanNameSupported { get; }
         public bool IsPlanNarrativeSupported { get; }
         public bool IsSchoolYearTypeReferenceSupported { get; }
@@ -63001,14 +63001,14 @@ namespace EdFi.Ods.Entities.Common.EdFi
         {
             switch (memberName)
             {
-                case "EndDate":
-                    return IsEndDateSupported;
                 case "FinalizedDate":
                     return IsFinalizedDateSupported;
                 case "GraduationPlanReference":
                     return IsGraduationPlanReferenceSupported;
                 case "PlanDesignationDescriptor":
                     return IsPlanDesignationDescriptorSupported;
+                case "PlanEndDate":
+                    return IsPlanEndDateSupported;
                 case "PlanName":
                     return IsPlanNameSupported;
                 case "PlanNarrative":
@@ -63024,13 +63024,13 @@ namespace EdFi.Ods.Entities.Common.EdFi
                 case "StudentReference":
                     return IsStudentReferenceSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
-                case "BeginDate":
-                    return true;
                 case "EducationOrganizationId":
                     return true;
                 case "GraduationPlanTypeDescriptor":
                     return true;
                 case "GraduationSchoolYear":
+                    return true;
+                case "PlanBeginDate":
                     return true;
                 case "SchoolYear":
                     return true;
@@ -63224,6 +63224,7 @@ namespace EdFi.Ods.Entities.Common.EdFi
         IStudentGraduationPlanGoal StudentGraduationPlanGoal { get; set; }
 
         // Non-PK properties
+        DateTime BeginDate { get; set; }
         DateTime? EndDate { get; set; }
 
         // One-to-one relationships
@@ -63240,20 +63241,25 @@ namespace EdFi.Ods.Entities.Common.EdFi
     public class StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract : IMappingContract, IExtensionsMappingContract
     {
         public StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract(
+            bool isBeginDateSupported,
             bool isEndDateSupported,
             IReadOnlyList<string> supportedExtensions
             )
         {
+            IsBeginDateSupported = isBeginDateSupported;
             IsEndDateSupported = isEndDateSupported;
             SupportedExtensions = supportedExtensions;
         }
 
+        public bool IsBeginDateSupported { get; }
         public bool IsEndDateSupported { get; }
 
         bool IMappingContract.IsMemberSupported(string memberName)
         {
             switch (memberName)
             {
+                case "BeginDate":
+                    return IsBeginDateSupported;
                 case "EndDate":
                     return IsEndDateSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation

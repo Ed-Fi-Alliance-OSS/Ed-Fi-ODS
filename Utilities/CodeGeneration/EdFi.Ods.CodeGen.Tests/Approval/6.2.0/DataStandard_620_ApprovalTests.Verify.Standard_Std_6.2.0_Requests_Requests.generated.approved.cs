@@ -22299,14 +22299,14 @@ namespace EdFi.Ods.Api.Common.Models.Requests.StudentGraduationPlans.EdFi
     [ExcludeFromCodeCoverage]
     public class StudentGraduationPlanGetByExample
     {
-        public DateTime BeginDate { get; set; }
         public long EducationOrganizationId { get; set; }
-        public DateTime EndDate { get; set; }
         public DateTime FinalizedDate { get; set; }
         public string GraduationPlanTypeDescriptor { get; set; }
         public short GraduationSchoolYear { get; set; }
         public Guid Id { get; set; }
+        public DateTime PlanBeginDate { get; set; }
         public string PlanDesignationDescriptor { get; set; }
+        public DateTime PlanEndDate { get; set; }
         public string PlanName { get; set; }
         public string PlanNarrative { get; set; }
         public short SchoolYear { get; set; }

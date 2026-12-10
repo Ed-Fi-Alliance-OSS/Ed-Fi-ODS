@@ -15694,14 +15694,14 @@ namespace EdFi.Ods.Api.Services.Controllers.StudentGraduationPlans.EdFi
         {
             // Copy all existing values
             specification.SuspendReferenceAssignmentCheck();
-            specification.BeginDate = request.BeginDate;
             specification.EducationOrganizationId = request.EducationOrganizationId;
-            specification.EndDate = request.EndDate;
             specification.FinalizedDate = request.FinalizedDate;
             specification.GraduationPlanTypeDescriptor = request.GraduationPlanTypeDescriptor;
             specification.GraduationSchoolYear = request.GraduationSchoolYear;
             specification.Id = request.Id;
+            specification.PlanBeginDate = request.PlanBeginDate;
             specification.PlanDesignationDescriptor = request.PlanDesignationDescriptor;
+            specification.PlanEndDate = request.PlanEndDate;
             specification.PlanName = request.PlanName;
             specification.PlanNarrative = request.PlanNarrative;
             specification.SchoolYear = request.SchoolYear;

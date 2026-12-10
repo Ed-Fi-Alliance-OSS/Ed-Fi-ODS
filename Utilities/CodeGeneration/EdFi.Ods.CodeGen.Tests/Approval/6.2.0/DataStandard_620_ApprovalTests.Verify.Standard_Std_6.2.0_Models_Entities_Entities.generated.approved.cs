@@ -277874,15 +277874,15 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         }
 
         // Constructor used for link support with Serialized Data feature
-        public StudentGraduationPlanReferenceData(DateTime contextualBeginDate = default, long contextualEducationOrganizationId = default, int contextualGraduationPlanTypeDescriptorId = default, short contextualGraduationSchoolYear = default, short contextualSchoolYear = default, int contextualStudentUSI = default, bool trackLookupContext = true)
+        public StudentGraduationPlanReferenceData(long contextualEducationOrganizationId = default, int contextualGraduationPlanTypeDescriptorId = default, short contextualGraduationSchoolYear = default, DateTime contextualPlanBeginDate = default, short contextualSchoolYear = default, int contextualStudentUSI = default, bool trackLookupContext = true)
         {
             _trackLookupContext = trackLookupContext;
     
             // Assign supplied contextual values (values pre-determined from parent context)
-            _beginDate = contextualBeginDate;
             _educationOrganizationId = contextualEducationOrganizationId;
             _graduationPlanTypeDescriptorId = contextualGraduationPlanTypeDescriptorId;
             _graduationSchoolYear = contextualGraduationSchoolYear;
+            _planBeginDate = contextualPlanBeginDate;
             _schoolYear = contextualSchoolYear;
             _studentUSI = contextualStudentUSI;
 
@@ -277916,39 +277916,9 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
             }
         }
 
-        private DateTime _beginDate;
-
-        [Key(1)]
-        public virtual DateTime BeginDate
-        {
-            get { EnsureContextualValuesInitialized(); return _beginDate; }
-            set
-            {
-                var originalValue = _beginDate;
-                _beginDate = value;
-
-                if (_trackLookupContext)
-                {
-                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
-                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
-                    {
-                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
-                    }
-                }
-                
-                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
-                if (originalValue != default && value != originalValue) 
-                {
-                    // Clear the values
-                    Id = default;
-                    Discriminator = null;
-                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
-                }
-            }
-        }
         private long _educationOrganizationId;
 
-        [Key(2)]
+        [Key(1)]
         public virtual long EducationOrganizationId
         {
             get { EnsureContextualValuesInitialized(); return _educationOrganizationId; }
@@ -277978,7 +277948,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         }
         private int _graduationPlanTypeDescriptorId;
 
-        [Key(3)]
+        [Key(2)]
         public virtual int GraduationPlanTypeDescriptorId
         {
             get { EnsureContextualValuesInitialized(); return _graduationPlanTypeDescriptorId; }
@@ -278008,7 +277978,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         }
         private short _graduationSchoolYear;
 
-        [Key(4)]
+        [Key(3)]
         public virtual short GraduationSchoolYear
         {
             get { EnsureContextualValuesInitialized(); return _graduationSchoolYear; }
@@ -278016,6 +277986,36 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
             {
                 var originalValue = _graduationSchoolYear;
                 _graduationSchoolYear = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private DateTime _planBeginDate;
+
+        [Key(4)]
+        public virtual DateTime PlanBeginDate
+        {
+            get { EnsureContextualValuesInitialized(); return _planBeginDate; }
+            set
+            {
+                var originalValue = _planBeginDate;
+                _planBeginDate = value;
 
                 if (_trackLookupContext)
                 {
@@ -278109,10 +278109,10 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         public virtual bool IsFullyDefined()
         {
             return
-                _beginDate != default
-                            && _educationOrganizationId != default
+                _educationOrganizationId != default
                             && _graduationPlanTypeDescriptorId != default
                             && _graduationSchoolYear != default
+                            && _planBeginDate != default
                             && _schoolYear != default
                             && _studentUSI != default
             ;
@@ -278135,10 +278135,10 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
             var keyValues = new OrderedDictionary();
 
             // Add current key values
-            keyValues.Add("BeginDate", BeginDate);
             keyValues.Add("EducationOrganizationId", EducationOrganizationId);
             keyValues.Add("GraduationPlanTypeDescriptorId", GraduationPlanTypeDescriptorId);
             keyValues.Add("GraduationSchoolYear", GraduationSchoolYear);
+            keyValues.Add("PlanBeginDate", PlanBeginDate);
             keyValues.Add("SchoolYear", SchoolYear);
             keyValues.Add("StudentUSI", StudentUSI);
 
@@ -278385,17 +278385,6 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         // -------------------------------------------------------------
         [DomainSignature]
         [Key(9)]
-        public virtual DateTime BeginDate 
-        {
-            get { return _beginDate; }
-            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
-            set { _beginDate = new DateTime(value.Year, value.Month, value.Day); }
-        }
-
-        private DateTime _beginDate;
-
-        [DomainSignature]
-        [Key(10)]
         public virtual long EducationOrganizationId 
         {
             get => _educationOrganizationId;
@@ -278414,7 +278403,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         private long _educationOrganizationId;
 
         [DomainSignature]
-        [Key(11)]
+        [Key(10)]
         public virtual int GraduationPlanTypeDescriptorId 
         {
             get
@@ -278472,7 +278461,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         }
 
         [DomainSignature]
-        [Key(12)]
+        [Key(11)]
         public virtual short GraduationSchoolYear 
         {
             get => _graduationSchoolYear;
@@ -278489,6 +278478,17 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         }
 
         private short _graduationSchoolYear;
+
+        [DomainSignature]
+        [Key(12)]
+        public virtual DateTime PlanBeginDate 
+        {
+            get { return _planBeginDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _planBeginDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _planBeginDate;
 
         [DomainSignature]
         [Key(13)]
@@ -278594,26 +278594,6 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         //                          Properties
         // -------------------------------------------------------------
         [Key(15)]
-        public virtual DateTime? EndDate 
-        {
-            get { return _endDate; }
-            set 
-            { 
-                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
-                if(value == null)
-                {
-                    _endDate = null;
-                } else
-                {
-                    var given = (DateTime) value;
-                    _endDate = new DateTime(given.Year, given.Month, given.Day);
-                }
-            }
-        }
-
-        private DateTime? _endDate;
-
-        [Key(16)]
         public virtual DateTime? FinalizedDate 
         {
             get { return _finalizedDate; }
@@ -278633,7 +278613,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
 
         private DateTime? _finalizedDate;
 
-        [Key(17)]
+        [Key(16)]
         public virtual int PlanDesignationDescriptorId 
         {
             get
@@ -278671,6 +278651,26 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
                 _planDesignationDescriptorId = default(int);
             }
         }
+
+        [Key(17)]
+        public virtual DateTime? PlanEndDate 
+        {
+            get { return _planEndDate; }
+            set 
+            { 
+                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+                if(value == null)
+                {
+                    _planEndDate = null;
+                } else
+                {
+                    var given = (DateTime) value;
+                    _planEndDate = new DateTime(given.Year, given.Month, given.Day);
+                }
+            }
+        }
+
+        private DateTime? _planEndDate;
 
         [Key(18)]
         public virtual string PlanName { get => _planName; set { _planName = value; } }
@@ -278960,10 +278960,10 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
             var keyValues = new OrderedDictionary();
 
             // Add current key values
-            keyValues.Add("BeginDate", BeginDate);
             keyValues.Add("EducationOrganizationId", EducationOrganizationId);
             keyValues.Add("GraduationPlanTypeDescriptorId", GraduationPlanTypeDescriptorId);
             keyValues.Add("GraduationSchoolYear", GraduationSchoolYear);
+            keyValues.Add("PlanBeginDate", PlanBeginDate);
             keyValues.Add("SchoolYear", SchoolYear);
             keyValues.Add("StudentUSI", StudentUSI);
 
@@ -279777,6 +279777,16 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         //                          Properties
         // -------------------------------------------------------------
         [Key(1)]
+        public virtual DateTime BeginDate 
+        {
+            get { return _beginDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _beginDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _beginDate;
+
+        [Key(2)]
         public virtual DateTime? EndDate 
         {
             get { return _endDate; }
@@ -279809,7 +279819,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         private IDictionary _extensions;
 
         [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
-        [Key(2)]
+        [Key(3)]
         public IDictionary Extensions
         {
             get 
@@ -279850,7 +279860,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         private IDictionary _aggregateExtensions;
 
         [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
-        [Key(3)]
+        [Key(4)]
         public IDictionary AggregateExtensions
         { 
             get
