@@ -285,6 +285,8 @@ ALTER TABLE edfi.StudentEducationOrganizationResponsibilityAssociation ADD Creat
 
 ALTER TABLE edfi.StudentGradebookEntry ADD CreatedByOwnershipTokenId SMALLINT NULL;
 
+ALTER TABLE edfi.StudentGraduationPlan ADD CreatedByOwnershipTokenId SMALLINT NULL;
+
 ALTER TABLE edfi.StudentHealth ADD CreatedByOwnershipTokenId SMALLINT NULL;
 
 ALTER TABLE edfi.StudentIdentificationCode ADD CreatedByOwnershipTokenId SMALLINT NULL;

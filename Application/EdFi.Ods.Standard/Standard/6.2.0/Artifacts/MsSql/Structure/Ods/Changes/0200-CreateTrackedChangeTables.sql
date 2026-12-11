@@ -2819,6 +2819,33 @@ CREATE TABLE [tracked_changes_edfi].[StudentGradebookEntry]
        CreateDate DateTime2 NOT NULL DEFAULT (getutcdate()),
        CONSTRAINT PK_StudentGradebookEntry PRIMARY KEY CLUSTERED (ChangeVersion)
 )
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE object_id = OBJECT_ID(N'[tracked_changes_edfi].[StudentGraduationPlan]'))
+CREATE TABLE [tracked_changes_edfi].[StudentGraduationPlan]
+(
+       OldEducationOrganizationId [BIGINT] NOT NULL,
+       OldGraduationPlanTypeDescriptorId [INT] NOT NULL,
+       OldGraduationPlanTypeDescriptorNamespace [NVARCHAR](255) NOT NULL,
+       OldGraduationPlanTypeDescriptorCodeValue [NVARCHAR](50) NOT NULL,
+       OldGraduationSchoolYear [SMALLINT] NOT NULL,
+       OldPlanBeginDate [DATE] NOT NULL,
+       OldSchoolYear [SMALLINT] NOT NULL,
+       OldStudentUSI [INT] NOT NULL,
+       OldStudentUniqueId [NVARCHAR](32) NOT NULL,
+       NewEducationOrganizationId [BIGINT] NULL,
+       NewGraduationPlanTypeDescriptorId [INT] NULL,
+       NewGraduationPlanTypeDescriptorNamespace [NVARCHAR](255) NULL,
+       NewGraduationPlanTypeDescriptorCodeValue [NVARCHAR](50) NULL,
+       NewGraduationSchoolYear [SMALLINT] NULL,
+       NewPlanBeginDate [DATE] NULL,
+       NewSchoolYear [SMALLINT] NULL,
+       NewStudentUSI [INT] NULL,
+       NewStudentUniqueId [NVARCHAR](32) NULL,
+       Id uniqueidentifier NOT NULL,
+       ChangeVersion bigint NOT NULL,
+       Discriminator [NVARCHAR](128) NULL,
+       CreateDate DateTime2 NOT NULL DEFAULT (getutcdate()),
+       CONSTRAINT PK_StudentGraduationPlan PRIMARY KEY CLUSTERED (ChangeVersion)
+)
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE object_id = OBJECT_ID(N'[tracked_changes_edfi].[StudentHealth]'))
 CREATE TABLE [tracked_changes_edfi].[StudentHealth]
 (

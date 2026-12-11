@@ -12184,6 +12184,82 @@ namespace EdFi.Ods.Entities.Common.EdFi
     }
 
     /// <summary>
+    /// Defines available properties and methods for the abstraction of the ChoiceStatusDescriptor model.
+    /// </summary>
+    public interface IChoiceStatusDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int ChoiceStatusDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class ChoiceStatusDescriptorMappingContract : IMappingContract
+    {
+        public ChoiceStatusDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ChoiceStatusDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
     /// Defines available properties and methods for the abstraction of the CitizenshipStatusDescriptor model.
     /// </summary>
     public interface ICitizenshipStatusDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
@@ -37006,6 +37082,82 @@ namespace EdFi.Ods.Entities.Common.EdFi
     }
 
     /// <summary>
+    /// Defines available properties and methods for the abstraction of the MeetingTypeDescriptor model.
+    /// </summary>
+    public interface IMeetingTypeDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int MeetingTypeDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class MeetingTypeDescriptorMappingContract : IMappingContract
+    {
+        public MeetingTypeDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "MeetingTypeDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
     /// Defines available properties and methods for the abstraction of the MethodCreditEarnedDescriptor model.
     /// </summary>
     public interface IMethodCreditEarnedDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
@@ -39436,6 +39588,82 @@ namespace EdFi.Ods.Entities.Common.EdFi
     }
 
     /// <summary>
+    /// Defines available properties and methods for the abstraction of the ParticipantTypeDescriptor model.
+    /// </summary>
+    public interface IParticipantTypeDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int ParticipantTypeDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class ParticipantTypeDescriptorMappingContract : IMappingContract
+    {
+        public ParticipantTypeDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ParticipantTypeDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
     /// Defines available properties and methods for the abstraction of the ParticipationDescriptor model.
     /// </summary>
     public interface IParticipationDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
@@ -39501,6 +39729,82 @@ namespace EdFi.Ods.Entities.Common.EdFi
                     return IsShortDescriptionSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
                 case "ParticipationDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the ParticipationMethodDescriptor model.
+    /// </summary>
+    public interface IParticipationMethodDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int ParticipationMethodDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class ParticipationMethodDescriptorMappingContract : IMappingContract
+    {
+        public ParticipationMethodDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ParticipationMethodDescriptorId":
                     return true;
                 default:
                     throw new Exception($"Unknown member '{memberName}'.");
@@ -41225,6 +41529,234 @@ namespace EdFi.Ods.Entities.Common.EdFi
                     return IsShortDescriptionSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
                 case "PersonalInformationVerificationDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the PlanChoiceTypeDescriptor model.
+    /// </summary>
+    public interface IPlanChoiceTypeDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int PlanChoiceTypeDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class PlanChoiceTypeDescriptorMappingContract : IMappingContract
+    {
+        public PlanChoiceTypeDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "PlanChoiceTypeDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the PlanDesignationDescriptor model.
+    /// </summary>
+    public interface IPlanDesignationDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int PlanDesignationDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class PlanDesignationDescriptorMappingContract : IMappingContract
+    {
+        public PlanDesignationDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "PlanDesignationDescriptorId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the PlanGoalTypeDescriptor model.
+    /// </summary>
+    public interface IPlanGoalTypeDescriptor : EdFi.IDescriptor, ISynchronizable, IMappable, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        [AutoIncrement]
+        int PlanGoalTypeDescriptorId { get; set; }
+
+        // Non-PK properties
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class PlanGoalTypeDescriptorMappingContract : IMappingContract
+    {
+        public PlanGoalTypeDescriptorMappingContract(
+            bool isCodeValueSupported,
+            bool isDescriptionSupported,
+            bool isEffectiveBeginDateSupported,
+            bool isEffectiveEndDateSupported,
+            bool isNamespaceSupported,
+            bool isShortDescriptionSupported
+            )
+        {
+            IsCodeValueSupported = isCodeValueSupported;
+            IsDescriptionSupported = isDescriptionSupported;
+            IsEffectiveBeginDateSupported = isEffectiveBeginDateSupported;
+            IsEffectiveEndDateSupported = isEffectiveEndDateSupported;
+            IsNamespaceSupported = isNamespaceSupported;
+            IsShortDescriptionSupported = isShortDescriptionSupported;
+        }
+
+        public bool IsCodeValueSupported { get; }
+        public bool IsDescriptionSupported { get; }
+        public bool IsEffectiveBeginDateSupported { get; }
+        public bool IsEffectiveEndDateSupported { get; }
+        public bool IsNamespaceSupported { get; }
+        public bool IsShortDescriptionSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "CodeValue":
+                    return IsCodeValueSupported;
+                case "Description":
+                    return IsDescriptionSupported;
+                case "EffectiveBeginDate":
+                    return IsEffectiveBeginDateSupported;
+                case "EffectiveEndDate":
+                    return IsEffectiveEndDateSupported;
+                case "Namespace":
+                    return IsNamespaceSupported;
+                case "ShortDescription":
+                    return IsShortDescriptionSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "PlanGoalTypeDescriptorId":
                     return true;
                 default:
                     throw new Exception($"Unknown member '{memberName}'.");
@@ -62343,6 +62875,566 @@ namespace EdFi.Ods.Entities.Common.EdFi
                 case "Namespace":
                     return true;
                 case "StudentUniqueId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlan model.
+    /// </summary>
+    public interface IStudentGraduationPlan : ISynchronizable, IMappable, IHasExtensions, IHasIdentifier, IHasIdentifierSource, IGetByExample
+    {
+        // Primary Key properties
+        
+        long EducationOrganizationId { get; set; }
+        
+        string GraduationPlanTypeDescriptor { get; set; }
+        
+        short GraduationSchoolYear { get; set; }
+        
+        DateTime PlanBeginDate { get; set; }
+        
+        short SchoolYear { get; set; }
+        
+        string StudentUniqueId { get; set; }
+
+        // Non-PK properties
+        DateTime? FinalizedDate { get; set; }
+        string PlanDesignationDescriptor { get; set; }
+        DateTime? PlanEndDate { get; set; }
+        string PlanName { get; set; }
+        string PlanNarrative { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+        ICollection<IStudentGraduationPlanChoice> StudentGraduationPlanChoices { get; set; }
+        ICollection<IStudentGraduationPlanGoal> StudentGraduationPlanGoals { get; set; }
+        ICollection<IStudentGraduationPlanMeeting> StudentGraduationPlanMeetings { get; set; }
+
+        // Resource reference data
+        Guid? GraduationPlanResourceId { get; set; }
+        string GraduationPlanDiscriminator { get; set; }
+        Guid? SchoolYearTypeResourceId { get; set; }
+        Guid? StudentResourceId { get; set; }
+        string StudentDiscriminator { get; set; }
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanMappingContract(
+            bool isFinalizedDateSupported,
+            bool isGraduationPlanReferenceSupported,
+            bool isPlanDesignationDescriptorSupported,
+            bool isPlanEndDateSupported,
+            bool isPlanNameSupported,
+            bool isPlanNarrativeSupported,
+            bool isSchoolYearTypeReferenceSupported,
+            bool isStudentGraduationPlanChoicesSupported,
+            bool isStudentGraduationPlanGoalsSupported,
+            bool isStudentGraduationPlanMeetingsSupported,
+            bool isStudentReferenceSupported,
+            bool isStudentGraduationPlanChoicesItemCreatable,
+            Func<IStudentGraduationPlanChoice, bool> isStudentGraduationPlanChoiceIncluded,
+            bool isStudentGraduationPlanGoalsItemCreatable,
+            Func<IStudentGraduationPlanGoal, bool> isStudentGraduationPlanGoalIncluded,
+            bool isStudentGraduationPlanMeetingsItemCreatable,
+            Func<IStudentGraduationPlanMeeting, bool> isStudentGraduationPlanMeetingIncluded,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsFinalizedDateSupported = isFinalizedDateSupported;
+            IsGraduationPlanReferenceSupported = isGraduationPlanReferenceSupported;
+            IsPlanDesignationDescriptorSupported = isPlanDesignationDescriptorSupported;
+            IsPlanEndDateSupported = isPlanEndDateSupported;
+            IsPlanNameSupported = isPlanNameSupported;
+            IsPlanNarrativeSupported = isPlanNarrativeSupported;
+            IsSchoolYearTypeReferenceSupported = isSchoolYearTypeReferenceSupported;
+            IsStudentGraduationPlanChoicesSupported = isStudentGraduationPlanChoicesSupported;
+            IsStudentGraduationPlanGoalsSupported = isStudentGraduationPlanGoalsSupported;
+            IsStudentGraduationPlanMeetingsSupported = isStudentGraduationPlanMeetingsSupported;
+            IsStudentReferenceSupported = isStudentReferenceSupported;
+            IsStudentGraduationPlanChoicesItemCreatable = isStudentGraduationPlanChoicesItemCreatable;
+            IsStudentGraduationPlanChoiceIncluded = isStudentGraduationPlanChoiceIncluded;
+            IsStudentGraduationPlanGoalsItemCreatable = isStudentGraduationPlanGoalsItemCreatable;
+            IsStudentGraduationPlanGoalIncluded = isStudentGraduationPlanGoalIncluded;
+            IsStudentGraduationPlanMeetingsItemCreatable = isStudentGraduationPlanMeetingsItemCreatable;
+            IsStudentGraduationPlanMeetingIncluded = isStudentGraduationPlanMeetingIncluded;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsFinalizedDateSupported { get; }
+        public bool IsGraduationPlanReferenceSupported { get; }
+        public bool IsPlanDesignationDescriptorSupported { get; }
+        public bool IsPlanEndDateSupported { get; }
+        public bool IsPlanNameSupported { get; }
+        public bool IsPlanNarrativeSupported { get; }
+        public bool IsSchoolYearTypeReferenceSupported { get; }
+        public bool IsStudentGraduationPlanChoicesSupported { get; }
+        public bool IsStudentGraduationPlanGoalsSupported { get; }
+        public bool IsStudentGraduationPlanMeetingsSupported { get; }
+        public bool IsStudentReferenceSupported { get; }
+        public bool IsStudentGraduationPlanChoicesItemCreatable { get; }
+        public Func<IStudentGraduationPlanChoice, bool> IsStudentGraduationPlanChoiceIncluded { get; }
+        public bool IsStudentGraduationPlanGoalsItemCreatable { get; }
+        public Func<IStudentGraduationPlanGoal, bool> IsStudentGraduationPlanGoalIncluded { get; }
+        public bool IsStudentGraduationPlanMeetingsItemCreatable { get; }
+        public Func<IStudentGraduationPlanMeeting, bool> IsStudentGraduationPlanMeetingIncluded { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "FinalizedDate":
+                    return IsFinalizedDateSupported;
+                case "GraduationPlanReference":
+                    return IsGraduationPlanReferenceSupported;
+                case "PlanDesignationDescriptor":
+                    return IsPlanDesignationDescriptorSupported;
+                case "PlanEndDate":
+                    return IsPlanEndDateSupported;
+                case "PlanName":
+                    return IsPlanNameSupported;
+                case "PlanNarrative":
+                    return IsPlanNarrativeSupported;
+                case "SchoolYearTypeReference":
+                    return IsSchoolYearTypeReferenceSupported;
+                case "StudentGraduationPlanChoices":
+                    return IsStudentGraduationPlanChoicesSupported;
+                case "StudentGraduationPlanGoals":
+                    return IsStudentGraduationPlanGoalsSupported;
+                case "StudentGraduationPlanMeetings":
+                    return IsStudentGraduationPlanMeetingsSupported;
+                case "StudentReference":
+                    return IsStudentReferenceSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "EducationOrganizationId":
+                    return true;
+                case "GraduationPlanTypeDescriptor":
+                    return true;
+                case "GraduationSchoolYear":
+                    return true;
+                case "PlanBeginDate":
+                    return true;
+                case "SchoolYear":
+                    return true;
+                case "StudentUniqueId":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName)
+        {
+            switch (memberName)
+            {
+                case "StudentGraduationPlanChoices":
+                    return IsStudentGraduationPlanChoicesItemCreatable;
+                case "StudentGraduationPlanGoals":
+                    return IsStudentGraduationPlanGoalsItemCreatable;
+                case "StudentGraduationPlanMeetings":
+                    return IsStudentGraduationPlanMeetingsItemCreatable;
+                default:
+                    throw new Exception($"Unknown child item '{memberName}'.");
+            }
+        }
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanChoice model.
+    /// </summary>
+    public interface IStudentGraduationPlanChoice : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentGraduationPlan StudentGraduationPlan { get; set; }
+        
+        string PlanChoiceName { get; set; }
+        
+        string PlanChoiceTypeDescriptor { get; set; }
+
+        // Non-PK properties
+        string ChoiceStatusDescriptor { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanChoiceMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanChoiceMappingContract(
+            bool isChoiceStatusDescriptorSupported,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsChoiceStatusDescriptorSupported = isChoiceStatusDescriptorSupported;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsChoiceStatusDescriptorSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "ChoiceStatusDescriptor":
+                    return IsChoiceStatusDescriptorSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "PlanChoiceName":
+                    return true;
+                case "PlanChoiceTypeDescriptor":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanGoal model.
+    /// </summary>
+    public interface IStudentGraduationPlanGoal : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentGraduationPlan StudentGraduationPlan { get; set; }
+        
+        string GoalIdentifier { get; set; }
+
+        // Non-PK properties
+        string GoalDetails { get; set; }
+        string PlanGoalTypeDescriptor { get; set; }
+
+        // One-to-one relationships
+
+        IStudentGraduationPlanGoalAchievementPeriod StudentGraduationPlanGoalAchievementPeriod { get; set; }
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanGoalMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanGoalMappingContract(
+            bool isGoalDetailsSupported,
+            bool isPlanGoalTypeDescriptorSupported,
+            bool isStudentGraduationPlanGoalAchievementPeriodSupported,
+            bool isStudentGraduationPlanGoalAchievementPeriodCreatable,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsGoalDetailsSupported = isGoalDetailsSupported;
+            IsPlanGoalTypeDescriptorSupported = isPlanGoalTypeDescriptorSupported;
+            IsStudentGraduationPlanGoalAchievementPeriodSupported = isStudentGraduationPlanGoalAchievementPeriodSupported;
+            IsStudentGraduationPlanGoalAchievementPeriodCreatable = isStudentGraduationPlanGoalAchievementPeriodCreatable;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsGoalDetailsSupported { get; }
+        public bool IsPlanGoalTypeDescriptorSupported { get; }
+        public bool IsStudentGraduationPlanGoalAchievementPeriodSupported { get; }
+        public bool IsStudentGraduationPlanGoalAchievementPeriodCreatable { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "GoalDetails":
+                    return IsGoalDetailsSupported;
+                case "PlanGoalTypeDescriptor":
+                    return IsPlanGoalTypeDescriptorSupported;
+                case "StudentGraduationPlanGoalAchievementPeriod":
+                    return IsStudentGraduationPlanGoalAchievementPeriodSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "GoalIdentifier":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName)
+        {
+            switch (memberName)
+            {
+                case "StudentGraduationPlanGoalAchievementPeriod":
+                    return IsStudentGraduationPlanGoalAchievementPeriodCreatable;
+                default:
+                    throw new Exception($"Unknown child item '{memberName}'.");
+            }
+        }
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanGoalAchievementPeriod model.
+    /// </summary>
+    public interface IStudentGraduationPlanGoalAchievementPeriod : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentGraduationPlanGoal StudentGraduationPlanGoal { get; set; }
+
+        // Non-PK properties
+        DateTime BeginDate { get; set; }
+        DateTime? EndDate { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanGoalAchievementPeriodMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanGoalAchievementPeriodMappingContract(
+            bool isBeginDateSupported,
+            bool isEndDateSupported,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsBeginDateSupported = isBeginDateSupported;
+            IsEndDateSupported = isEndDateSupported;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsBeginDateSupported { get; }
+        public bool IsEndDateSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "BeginDate":
+                    return IsBeginDateSupported;
+                case "EndDate":
+                    return IsEndDateSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName) => throw new Exception($"Unknown child item member '{memberName}'.");
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanMeeting model.
+    /// </summary>
+    public interface IStudentGraduationPlanMeeting : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentGraduationPlan StudentGraduationPlan { get; set; }
+        
+        DateTime MeetingDate { get; set; }
+        
+        string MeetingTypeDescriptor { get; set; }
+
+        // Non-PK properties
+        string MeetingNarrative { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+        ICollection<IStudentGraduationPlanMeetingParticipant> StudentGraduationPlanMeetingParticipants { get; set; }
+
+        // Resource reference data
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanMeetingMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanMeetingMappingContract(
+            bool isMeetingNarrativeSupported,
+            bool isStudentGraduationPlanMeetingParticipantsSupported,
+            bool isStudentGraduationPlanMeetingParticipantsItemCreatable,
+            Func<IStudentGraduationPlanMeetingParticipant, bool> isStudentGraduationPlanMeetingParticipantIncluded,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsMeetingNarrativeSupported = isMeetingNarrativeSupported;
+            IsStudentGraduationPlanMeetingParticipantsSupported = isStudentGraduationPlanMeetingParticipantsSupported;
+            IsStudentGraduationPlanMeetingParticipantsItemCreatable = isStudentGraduationPlanMeetingParticipantsItemCreatable;
+            IsStudentGraduationPlanMeetingParticipantIncluded = isStudentGraduationPlanMeetingParticipantIncluded;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsMeetingNarrativeSupported { get; }
+        public bool IsStudentGraduationPlanMeetingParticipantsSupported { get; }
+        public bool IsStudentGraduationPlanMeetingParticipantsItemCreatable { get; }
+        public Func<IStudentGraduationPlanMeetingParticipant, bool> IsStudentGraduationPlanMeetingParticipantIncluded { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "MeetingNarrative":
+                    return IsMeetingNarrativeSupported;
+                case "StudentGraduationPlanMeetingParticipants":
+                    return IsStudentGraduationPlanMeetingParticipantsSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "MeetingDate":
+                    return true;
+                case "MeetingTypeDescriptor":
+                    return true;
+                default:
+                    throw new Exception($"Unknown member '{memberName}'.");
+            }
+        }
+
+        bool IMappingContract.IsItemCreatable(string memberName)
+        {
+            switch (memberName)
+            {
+                case "StudentGraduationPlanMeetingParticipants":
+                    return IsStudentGraduationPlanMeetingParticipantsItemCreatable;
+                default:
+                    throw new Exception($"Unknown child item '{memberName}'.");
+            }
+        }
+
+        public IReadOnlyList<string> SupportedExtensions { get; }
+
+        public bool IsExtensionSupported(string name)
+        {
+            return SupportedExtensions.Contains(name);    
+        }
+    }
+
+    /// <summary>
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanMeetingParticipant model.
+    /// </summary>
+    public interface IStudentGraduationPlanMeetingParticipant : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    {
+        // Primary Key properties
+        IStudentGraduationPlanMeeting StudentGraduationPlanMeeting { get; set; }
+        
+        string ParticipantTypeDescriptor { get; set; }
+
+        // Non-PK properties
+        string ContactUniqueId { get; set; }
+        string ParticipationMethodDescriptor { get; set; }
+        string StaffUniqueId { get; set; }
+
+        // One-to-one relationships
+
+        // Lists
+
+        // Resource reference data
+        Guid? ContactResourceId { get; set; }
+        string ContactDiscriminator { get; set; }
+        Guid? StaffResourceId { get; set; }
+        string StaffDiscriminator { get; set; }
+    }
+
+    /// <summary>
+    /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
+    /// between entities/resources during API request processing.
+    /// </summary>
+    public class StudentGraduationPlanMeetingParticipantMappingContract : IMappingContract, IExtensionsMappingContract
+    {
+        public StudentGraduationPlanMeetingParticipantMappingContract(
+            bool isContactReferenceSupported,
+            bool isContactUniqueIdSupported,
+            bool isParticipationMethodDescriptorSupported,
+            bool isStaffReferenceSupported,
+            bool isStaffUniqueIdSupported,
+            IReadOnlyList<string> supportedExtensions
+            )
+        {
+            IsContactReferenceSupported = isContactReferenceSupported;
+            IsContactUniqueIdSupported = isContactUniqueIdSupported;
+            IsParticipationMethodDescriptorSupported = isParticipationMethodDescriptorSupported;
+            IsStaffReferenceSupported = isStaffReferenceSupported;
+            IsStaffUniqueIdSupported = isStaffUniqueIdSupported;
+            SupportedExtensions = supportedExtensions;
+        }
+
+        public bool IsContactReferenceSupported { get; }
+        public bool IsContactUniqueIdSupported { get; }
+        public bool IsParticipationMethodDescriptorSupported { get; }
+        public bool IsStaffReferenceSupported { get; }
+        public bool IsStaffUniqueIdSupported { get; }
+
+        bool IMappingContract.IsMemberSupported(string memberName)
+        {
+            switch (memberName)
+            {
+                case "ContactReference":
+                    return IsContactReferenceSupported;
+                case "ContactUniqueId":
+                    return IsContactUniqueIdSupported;
+                case "ParticipationMethodDescriptor":
+                    return IsParticipationMethodDescriptorSupported;
+                case "StaffReference":
+                    return IsStaffReferenceSupported;
+                case "StaffUniqueId":
+                    return IsStaffUniqueIdSupported;
+                // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
+                case "ParticipantTypeDescriptor":
                     return true;
                 default:
                     throw new Exception($"Unknown member '{memberName}'.");

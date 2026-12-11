@@ -1114,6 +1114,18 @@
     {
       "aggregateRootEntityName": {
         "schema": "edfi",
+        "name": "ChoiceStatusDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "ChoiceStatusDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
         "name": "CitizenshipStatusDescriptor"
       },
       "aggregateEntityNames": [
@@ -3714,6 +3726,18 @@
     {
       "aggregateRootEntityName": {
         "schema": "edfi",
+        "name": "MeetingTypeDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "MeetingTypeDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
         "name": "MethodCreditEarnedDescriptor"
       },
       "aggregateEntityNames": [
@@ -3990,12 +4014,36 @@
     {
       "aggregateRootEntityName": {
         "schema": "edfi",
+        "name": "ParticipantTypeDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "ParticipantTypeDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
         "name": "ParticipationDescriptor"
       },
       "aggregateEntityNames": [
         {
           "schema": "edfi",
           "name": "ParticipationDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "ParticipationMethodDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "ParticipationMethodDescriptor"
         }
       ]
     },
@@ -4200,6 +4248,42 @@
         {
           "schema": "edfi",
           "name": "PersonalInformationVerificationDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "PlanChoiceTypeDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "PlanChoiceTypeDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "PlanDesignationDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "PlanDesignationDescriptor"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "PlanGoalTypeDescriptor"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "PlanGoalTypeDescriptor"
         }
       ]
     },
@@ -6168,6 +6252,38 @@
         {
           "schema": "edfi",
           "name": "StudentGradebookEntry"
+        }
+      ]
+    },
+    {
+      "aggregateRootEntityName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "aggregateEntityNames": [
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlan"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlanChoice"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlanGoal"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlanGoalAchievementPeriod"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlanMeeting"
+        },
+        {
+          "schema": "edfi",
+          "name": "StudentGraduationPlanMeetingParticipant"
         }
       ]
     },
@@ -18776,6 +18892,35 @@
       "tableNames": {
         "sqlServer": "ChartOfAccountReportingTag",
         "postgreSql": "ChartOfAccountReportingTag"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "ChoiceStatusDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "ChoiceStatusDescriptor_PK",
+          "identifyingPropertyNames": [
+            "ChoiceStatusDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "ChoiceStatusDescriptor_PK",
+            "postgreSql": "ChoiceStatusDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The status of a plan choice, such as selected, recommended, or completed.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "ChoiceStatusDescriptor",
+        "postgreSql": "ChoiceStatusDescriptor"
       }
     },
     {
@@ -40634,6 +40779,35 @@
     },
     {
       "schema": "edfi",
+      "name": "MeetingTypeDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "MeetingTypeDescriptor_PK",
+          "identifyingPropertyNames": [
+            "MeetingTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "MeetingTypeDescriptor_PK",
+            "postgreSql": "MeetingTypeDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The purpose of a meeting held about a student graduation plan.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "MeetingTypeDescriptor",
+        "postgreSql": "MeetingTypeDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
       "name": "MethodCreditEarnedDescriptor",
       "locallyDefinedProperties": [],
       "identifiers": [
@@ -42511,6 +42685,35 @@
     },
     {
       "schema": "edfi",
+      "name": "ParticipantTypeDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "ParticipantTypeDescriptor_PK",
+          "identifyingPropertyNames": [
+            "ParticipantTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "ParticipantTypeDescriptor_PK",
+            "postgreSql": "ParticipantTypeDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The role of a person who took part in a graduation plan meeting.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "ParticipantTypeDescriptor",
+        "postgreSql": "ParticipantTypeDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
       "name": "ParticipationDescriptor",
       "locallyDefinedProperties": [],
       "identifiers": [
@@ -42535,6 +42738,35 @@
       "tableNames": {
         "sqlServer": "ParticipationDescriptor",
         "postgreSql": "ParticipationDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "ParticipationMethodDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "ParticipationMethodDescriptor_PK",
+          "identifyingPropertyNames": [
+            "ParticipationMethodDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "ParticipationMethodDescriptor_PK",
+            "postgreSql": "ParticipationMethodDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "How a participant took part in a graduation plan meeting.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "ParticipationMethodDescriptor",
+        "postgreSql": "ParticipationMethodDescriptor"
       }
     },
     {
@@ -44130,6 +44362,93 @@
       "tableNames": {
         "sqlServer": "PersonalInformationVerificationDescriptor",
         "postgreSql": "PersonalInformationVerificationDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "PlanChoiceTypeDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "PlanChoiceTypeDescriptor_PK",
+          "identifyingPropertyNames": [
+            "PlanChoiceTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "PlanChoiceTypeDescriptor_PK",
+            "postgreSql": "PlanChoiceTypeDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The kind of selection recorded in a graduation plan, such as a career cluster, major, or post-secondary plan.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "PlanChoiceTypeDescriptor",
+        "postgreSql": "PlanChoiceTypeDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "PlanDesignationDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "PlanDesignationDescriptor_PK",
+          "identifyingPropertyNames": [
+            "PlanDesignationDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "PlanDesignationDescriptor_PK",
+            "postgreSql": "PlanDesignationDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Whether a student graduation plan is the student's primary plan or an alternative plan.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "PlanDesignationDescriptor",
+        "postgreSql": "PlanDesignationDescriptor"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "PlanGoalTypeDescriptor",
+      "locallyDefinedProperties": [],
+      "identifiers": [
+        {
+          "identifierName": "PlanGoalTypeDescriptor_PK",
+          "identifyingPropertyNames": [
+            "PlanGoalTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "PlanGoalTypeDescriptor_PK",
+            "postgreSql": "PlanGoalTypeDescriptor_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The category of a goal in a graduation plan.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "PlanGoalTypeDescriptor",
+        "postgreSql": "PlanGoalTypeDescriptor"
       }
     },
     {
@@ -64388,6 +64707,583 @@
       "tableNames": {
         "sqlServer": "StudentGradebookEntry",
         "postgreSql": "StudentGradebookEntry"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlan",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "FinalizedDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "Date the plan was finalized. A plan without a FinalizedDate is not yet final.Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "FinalizedDate",
+            "postgreSql": "FinalizedDate"
+          }
+        },
+        {
+          "propertyName": "Id",
+          "propertyType": {
+            "dbType": "Guid",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "Id",
+            "postgreSql": "Id"
+          }
+        },
+        {
+          "propertyName": "LastModifiedDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "LastModifiedDate",
+            "postgreSql": "LastModifiedDate"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "PlanEndDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "Last date on which the plan is active (inclusive). When a plan is amended, the prior record is ended by setting its PlanEndDate to the day before the new record's PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanEndDate",
+            "postgreSql": "PlanEndDate"
+          }
+        },
+        {
+          "propertyName": "PlanName",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Human-readable name of the plan.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanName",
+            "postgreSql": "PlanName"
+          }
+        },
+        {
+          "propertyName": "PlanNarrative",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 2048,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "Free-text narrative for the plan.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanNarrative",
+            "postgreSql": "PlanNarrative"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlan_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlan_PK",
+            "postgreSql": "StudentGraduationPlan_PK"
+          }
+        },
+        {
+          "identifierName": "UX_StudentGraduationPlan_Id",
+          "identifyingPropertyNames": [
+            "Id"
+          ],
+          "isPrimary": false,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "UX_StudentGraduationPlan_Id",
+            "postgreSql": "UX_198f1e_Id"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "This entity links a student to a GraduationPlan and records the student’s plan for a school year, including its designation, effective dates, finalization, narrative, meetings, choices, and goals.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlan",
+        "postgreSql": "StudentGraduationPlan"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlanChoice",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "PlanChoiceName",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The selected or recommended value (e.g., Health Science, Sports Medicine, Four-Year College).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanChoiceName",
+            "postgreSql": "PlanChoiceName"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlanChoice_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI",
+            "PlanChoiceName",
+            "PlanChoiceTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlanChoice_PK",
+            "postgreSql": "StudentGraduationPlanChoice_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Structured selections in the plan; at least one is required.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlanChoice",
+        "postgreSql": "StudentGraduationPlanChoice"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlanGoal",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "GoalDetails",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 2048,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The goal statement (e.g., Veterinarian).",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GoalDetails",
+            "postgreSql": "GoalDetails"
+          }
+        },
+        {
+          "propertyName": "GoalIdentifier",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Identifier for the goal within the plan. Allows more than one goal of the same type.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GoalIdentifier",
+            "postgreSql": "GoalIdentifier"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlanGoal_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI",
+            "GoalIdentifier"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlanGoal_PK",
+            "postgreSql": "StudentGraduationPlanGoal_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Student goal statements.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlanGoal",
+        "postgreSql": "StudentGraduationPlanGoal"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlanGoalAchievementPeriod",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "BeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "BeginDate",
+            "postgreSql": "BeginDate"
+          }
+        },
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "EndDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EndDate",
+            "postgreSql": "EndDate"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlanGoalAchievementPeriod_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI",
+            "GoalIdentifier"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlanGoalAchievementPeriod_PK",
+            "postgreSql": "StudentGraduationPlanGoalAchievementPeriod_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).",
+      "domains": [],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlanGoalAchievementPeriod",
+        "postgreSql": "StudentGraduationPlanGoalAchievementPeriod"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlanMeeting",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        },
+        {
+          "propertyName": "MeetingDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the meeting occurred.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingDate",
+            "postgreSql": "MeetingDate"
+          }
+        },
+        {
+          "propertyName": "MeetingNarrative",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 2048,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "Narrative notes about the meeting.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingNarrative",
+            "postgreSql": "MeetingNarrative"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlanMeeting_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI",
+            "MeetingDate",
+            "MeetingTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlanMeeting_PK",
+            "postgreSql": "StudentGraduationPlanMeeting_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Meetings about the plan.",
+      "domains": [
+        "Enrollment",
+        "Graduation"
+      ],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlanMeeting",
+        "postgreSql": "StudentGraduationPlanMeeting"
+      }
+    },
+    {
+      "schema": "edfi",
+      "name": "StudentGraduationPlanMeetingParticipant",
+      "locallyDefinedProperties": [
+        {
+          "propertyName": "CreateDate",
+          "propertyType": {
+            "dbType": "DateTime2",
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "CreateDate",
+            "postgreSql": "CreateDate"
+          }
+        }
+      ],
+      "identifiers": [
+        {
+          "identifierName": "StudentGraduationPlanMeetingParticipant_PK",
+          "identifyingPropertyNames": [
+            "EducationOrganizationId",
+            "GraduationPlanTypeDescriptorId",
+            "GraduationSchoolYear",
+            "PlanBeginDate",
+            "SchoolYear",
+            "StudentUSI",
+            "MeetingDate",
+            "MeetingTypeDescriptorId",
+            "ParticipantTypeDescriptorId"
+          ],
+          "isPrimary": true,
+          "isUpdatable": false,
+          "constraintNames": {
+            "sqlServer": "StudentGraduationPlanMeetingParticipant_PK",
+            "postgreSql": "StudentGraduationPlanMeetingParticipant_PK"
+          }
+        }
+      ],
+      "isAbstract": false,
+      "description": "Who took part in the meeting.",
+      "domains": [],
+      "tableNames": {
+        "sqlServer": "StudentGraduationPlanMeetingParticipant",
+        "postgreSql": "StudentGraduationPlanMeetingParticipant"
       }
     },
     {
@@ -97530,6 +98426,66 @@
       "constraintNames": {
         "sqlServer": "FK_ChartOfAccountReportingTag_ReportingTagDescriptor",
         "postgreSql": "FK_8422f4_ReportingTagDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_ChoiceStatusDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ChoiceStatusDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ChoiceStatusDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "ChoiceStatusDescriptorId",
+            "postgreSql": "ChoiceStatusDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_ChoiceStatusDescriptor_Descriptor",
+        "postgreSql": "FK_9d65b3_Descriptor"
       },
       "potentiallyLogical": false
     },
@@ -142924,6 +143880,66 @@
     {
       "fullName": {
         "schema": "edfi",
+        "name": "FK_MeetingTypeDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "MeetingTypeDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "MeetingTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "MeetingTypeDescriptorId",
+            "postgreSql": "MeetingTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_MeetingTypeDescriptor_Descriptor",
+        "postgreSql": "FK_1fe17c_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
         "name": "FK_MethodCreditEarnedDescriptor_Descriptor"
       },
       "cardinality": "OneToOneInheritance",
@@ -146790,6 +147806,66 @@
     {
       "fullName": {
         "schema": "edfi",
+        "name": "FK_ParticipantTypeDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ParticipantTypeDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ParticipantTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "ParticipantTypeDescriptorId",
+            "postgreSql": "ParticipantTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_ParticipantTypeDescriptor_Descriptor",
+        "postgreSql": "FK_369650_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
         "name": "FK_ParticipationDescriptor_Descriptor"
       },
       "cardinality": "OneToOneInheritance",
@@ -146844,6 +147920,66 @@
       "constraintNames": {
         "sqlServer": "FK_ParticipationDescriptor_Descriptor",
         "postgreSql": "FK_e94f88_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_ParticipationMethodDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ParticipationMethodDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ParticipationMethodDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "ParticipationMethodDescriptorId",
+            "postgreSql": "ParticipationMethodDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_ParticipationMethodDescriptor_Descriptor",
+        "postgreSql": "FK_7cfe10_Descriptor"
       },
       "potentiallyLogical": false
     },
@@ -150542,6 +151678,186 @@
       "constraintNames": {
         "sqlServer": "FK_PersonalInformationVerificationDescriptor_Descriptor",
         "postgreSql": "FK_e35818_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_PlanChoiceTypeDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanChoiceTypeDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanChoiceTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "PlanChoiceTypeDescriptorId",
+            "postgreSql": "PlanChoiceTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_PlanChoiceTypeDescriptor_Descriptor",
+        "postgreSql": "FK_508f1d_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_PlanDesignationDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanDesignationDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanDesignationDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "PlanDesignationDescriptorId",
+            "postgreSql": "PlanDesignationDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_PlanDesignationDescriptor_Descriptor",
+        "postgreSql": "FK_44b79e_Descriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_PlanGoalTypeDescriptor_Descriptor"
+      },
+      "cardinality": "OneToOneInheritance",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Descriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "DescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "DescriptorId",
+            "postgreSql": "DescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanGoalTypeDescriptor"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanGoalTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "PlanGoalTypeDescriptorId",
+            "postgreSql": "PlanGoalTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_PlanGoalTypeDescriptor_Descriptor",
+        "postgreSql": "FK_54b6de_Descriptor"
       },
       "potentiallyLogical": false
     },
@@ -196253,6 +197569,2060 @@
       "constraintNames": {
         "sqlServer": "FK_StudentGradebookEntry_SubmissionStatusDescriptor",
         "postgreSql": "FK_c2efaa_SubmissionStatusDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlan_GraduationPlan"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "GraduationPlan"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlan_GraduationPlan",
+        "postgreSql": "FK_198f1e_GraduationPlan"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlan_PlanDesignationDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanDesignationDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "PlanDesignationDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanDesignationDescriptorId",
+            "postgreSql": "PlanDesignationDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanDesignationDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Whether this is the student's Primary or an Alternative plan.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanDesignationDescriptorId",
+            "postgreSql": "PlanDesignationDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlan_PlanDesignationDescriptor",
+        "postgreSql": "FK_198f1e_PlanDesignationDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlan_SchoolYearType"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "SchoolYearType"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Key for School Year",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlan_SchoolYearType",
+        "postgreSql": "FK_198f1e_SchoolYearType"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlan_Student"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Student"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlan_Student",
+        "postgreSql": "FK_198f1e_Student"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanChoice_ChoiceStatusDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ChoiceStatusDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ChoiceStatusDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ChoiceStatusDescriptorId",
+            "postgreSql": "ChoiceStatusDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanChoice"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ChoiceStatusDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "The status of the choice (e.g., selected, recommended, completed).",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ChoiceStatusDescriptorId",
+            "postgreSql": "ChoiceStatusDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": false,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanChoice_ChoiceStatusDescriptor",
+        "postgreSql": "FK_6ff75f_ChoiceStatusDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanChoice_PlanChoiceTypeDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanChoiceTypeDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "PlanChoiceTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanChoiceTypeDescriptorId",
+            "postgreSql": "PlanChoiceTypeDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanChoice"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanChoiceTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Kind of choice (Career Cluster, Major, Post-secondary Plan, Academy, …).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanChoiceTypeDescriptorId",
+            "postgreSql": "PlanChoiceTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanChoice_PlanChoiceTypeDescriptor",
+        "postgreSql": "FK_6ff75f_PlanChoiceTypeDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanChoice_StudentGraduationPlan"
+      },
+      "cardinality": "OneToOneOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanChoice"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanChoice_StudentGraduationPlan",
+        "postgreSql": "FK_6ff75f_StudentGraduationPlan"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanGoal_PlanGoalTypeDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "PlanGoalTypeDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "PlanGoalTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanGoalTypeDescriptorId",
+            "postgreSql": "PlanGoalTypeDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanGoal"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "PlanGoalTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Career, academic, or post-secondary goal.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanGoalTypeDescriptorId",
+            "postgreSql": "PlanGoalTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanGoal_PlanGoalTypeDescriptor",
+        "postgreSql": "FK_bd56d6_PlanGoalTypeDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanGoal_StudentGraduationPlan"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanGoal"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanGoal_StudentGraduationPlan",
+        "postgreSql": "FK_bd56d6_StudentGraduationPlan"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal"
+      },
+      "cardinality": "OneToZeroOrOne",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanGoal"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        },
+        {
+          "propertyName": "GoalIdentifier",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Identifier for the goal within the plan. Allows more than one goal of the same type.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GoalIdentifier",
+            "postgreSql": "GoalIdentifier"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanGoalAchievementPeriod"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        },
+        {
+          "propertyName": "GoalIdentifier",
+          "propertyType": {
+            "dbType": "String",
+            "minLength": 0,
+            "maxLength": 120,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Identifier for the goal within the plan. Allows more than one goal of the same type.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GoalIdentifier",
+            "postgreSql": "GoalIdentifier"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal",
+        "postgreSql": "FK_dfeb41_StudentGraduationPlanGoal"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeeting_MeetingTypeDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "MeetingTypeDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "MeetingTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingTypeDescriptorId",
+            "postgreSql": "MeetingTypeDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeeting"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "MeetingTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Type of meeting (initial planning, review, amendment, finalization).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingTypeDescriptorId",
+            "postgreSql": "MeetingTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeeting_MeetingTypeDescriptor",
+        "postgreSql": "FK_da16c5_MeetingTypeDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeeting_StudentGraduationPlan"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlan"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeeting"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeeting_StudentGraduationPlan",
+        "postgreSql": "FK_da16c5_StudentGraduationPlan"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeetingParticipant_Contact"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Contact"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": false,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeetingParticipant"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ContactUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "A unique alphanumeric code assigned to a contact.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ContactUSI",
+            "postgreSql": "ContactUSI"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": false,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeetingParticipant_Contact",
+        "postgreSql": "FK_7bcb04_Contact"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeetingParticipant_ParticipantTypeDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ParticipantTypeDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ParticipantTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ParticipantTypeDescriptorId",
+            "postgreSql": "ParticipantTypeDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeetingParticipant"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ParticipantTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Role of the participant (e.g., Parent/Step-Parent/Guardian, Other Representative, Counselor, Student).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ParticipantTypeDescriptorId",
+            "postgreSql": "ParticipantTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeetingParticipant_ParticipantTypeDescriptor",
+        "postgreSql": "FK_7bcb04_ParticipantTypeDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeetingParticipant_ParticipationMethodDescriptor"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "ParticipationMethodDescriptor"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "ParticipationMethodDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique identifier used as Primary Key, not derived from business logic, when acting as Foreign Key, references the parent table.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ParticipationMethodDescriptorId",
+            "postgreSql": "ParticipationMethodDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeetingParticipant"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "ParticipationMethodDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "How the participant took part in the meeting (e.g., In Person, Phone, Video Conference).",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "ParticipationMethodDescriptorId",
+            "postgreSql": "ParticipationMethodDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": false,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeetingParticipant_ParticipationMethodDescriptor",
+        "postgreSql": "FK_7bcb04_ParticipationMethodDescriptor"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeetingParticipant_Staff"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "Staff"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "StaffUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a staff.",
+          "isIdentifying": false,
+          "isServerAssigned": true,
+          "columnNames": {
+            "sqlServer": "StaffUSI",
+            "postgreSql": "StaffUSI"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeetingParticipant"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "StaffUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": true
+          },
+          "description": "A unique alphanumeric code assigned to a staff.",
+          "isIdentifying": false,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StaffUSI",
+            "postgreSql": "StaffUSI"
+          }
+        }
+      ],
+      "isIdentifying": false,
+      "isRequired": false,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeetingParticipant_Staff",
+        "postgreSql": "FK_7bcb04_Staff"
+      },
+      "potentiallyLogical": false
+    },
+    {
+      "fullName": {
+        "schema": "edfi",
+        "name": "FK_StudentGraduationPlanMeetingParticipant_StudentGraduationPlanMeeting"
+      },
+      "cardinality": "OneToZeroOrMore",
+      "primaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeeting"
+      },
+      "primaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        },
+        {
+          "propertyName": "MeetingDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the meeting occurred.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingDate",
+            "postgreSql": "MeetingDate"
+          }
+        },
+        {
+          "propertyName": "MeetingTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Type of meeting (initial planning, review, amendment, finalization).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingTypeDescriptorId",
+            "postgreSql": "MeetingTypeDescriptorId"
+          }
+        }
+      ],
+      "secondaryEntityFullName": {
+        "schema": "edfi",
+        "name": "StudentGraduationPlanMeetingParticipant"
+      },
+      "secondaryEntityProperties": [
+        {
+          "propertyName": "EducationOrganizationId",
+          "propertyType": {
+            "dbType": "Int64",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The identifier assigned to an education organization.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "EducationOrganizationId",
+            "postgreSql": "EducationOrganizationId"
+          }
+        },
+        {
+          "propertyName": "GraduationPlanTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The type of academic plan the student is following for graduation.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationPlanTypeDescriptorId",
+            "postgreSql": "GraduationPlanTypeDescriptorId"
+          }
+        },
+        {
+          "propertyName": "GraduationSchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year the student is expected to graduate.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "GraduationSchoolYear",
+            "postgreSql": "GraduationSchoolYear"
+          }
+        },
+        {
+          "propertyName": "PlanBeginDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "PlanBeginDate",
+            "postgreSql": "PlanBeginDate"
+          }
+        },
+        {
+          "propertyName": "SchoolYear",
+          "propertyType": {
+            "dbType": "Int16",
+            "maxLength": 0,
+            "precision": 5,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "The school year in which the plan is active.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "SchoolYear",
+            "postgreSql": "SchoolYear"
+          }
+        },
+        {
+          "propertyName": "StudentUSI",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "A unique alphanumeric code assigned to a student.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "StudentUSI",
+            "postgreSql": "StudentUSI"
+          }
+        },
+        {
+          "propertyName": "MeetingDate",
+          "propertyType": {
+            "dbType": "Date",
+            "minLength": 0,
+            "maxLength": 0,
+            "precision": 0,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Date the meeting occurred.",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingDate",
+            "postgreSql": "MeetingDate"
+          }
+        },
+        {
+          "propertyName": "MeetingTypeDescriptorId",
+          "propertyType": {
+            "dbType": "Int32",
+            "maxLength": 0,
+            "precision": 10,
+            "scale": 0,
+            "isNullable": false
+          },
+          "description": "Type of meeting (initial planning, review, amendment, finalization).",
+          "isIdentifying": true,
+          "isServerAssigned": false,
+          "columnNames": {
+            "sqlServer": "MeetingTypeDescriptorId",
+            "postgreSql": "MeetingTypeDescriptorId"
+          }
+        }
+      ],
+      "isIdentifying": true,
+      "isRequired": true,
+      "constraintNames": {
+        "sqlServer": "FK_StudentGraduationPlanMeetingParticipant_StudentGraduationPlanMeeting",
+        "postgreSql": "FK_7bcb04_StudentGraduationPlanMeeting"
       },
       "potentiallyLogical": false
     },

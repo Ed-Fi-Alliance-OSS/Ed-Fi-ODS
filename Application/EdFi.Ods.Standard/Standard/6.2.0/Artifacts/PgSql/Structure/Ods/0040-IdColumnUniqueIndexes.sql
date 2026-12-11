@@ -285,6 +285,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS UX_42aa64_Id ON edfi.StudentEducationOrganizat
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_c2efaa_Id ON edfi.StudentGradebookEntry(Id);
 
+CREATE UNIQUE INDEX IF NOT EXISTS UX_198f1e_Id ON edfi.StudentGraduationPlan(Id);
+
 CREATE UNIQUE INDEX IF NOT EXISTS UX_12f7e6_Id ON edfi.StudentHealth(Id);
 
 CREATE UNIQUE INDEX IF NOT EXISTS UX_06688a_Id ON edfi.StudentIdentificationCode(Id);

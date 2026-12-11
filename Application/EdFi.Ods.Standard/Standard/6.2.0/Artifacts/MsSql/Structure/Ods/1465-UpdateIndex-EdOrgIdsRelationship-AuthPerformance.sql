@@ -579,6 +579,14 @@ BEGIN
     CREATE INDEX IX_StudentGradebookEntry_StudentUSI ON [edfi].[StudentGradebookEntry](StudentUSI) INCLUDE (AggregateId)
 END;
 
+DROP INDEX IF EXISTS IX_StudentGraduationPlan_EducationOrganizationId ON [edfi].[StudentGraduationPlan];
+CREATE INDEX IX_StudentGraduationPlan_EducationOrganizationId ON [edfi].[StudentGraduationPlan](EducationOrganizationId) INCLUDE (AggregateId);
+
+IF NOT EXISTS(SELECT * FROM sys.indexes WHERE name='IX_StudentGraduationPlan_StudentUSI' AND object_id = OBJECT_ID('edfi.StudentGraduationPlan')) 
+BEGIN
+    CREATE INDEX IX_StudentGraduationPlan_StudentUSI ON [edfi].[StudentGraduationPlan](StudentUSI) INCLUDE (AggregateId)
+END;
+
 DROP INDEX IF EXISTS IX_StudentHealth_EducationOrganizationId ON [edfi].[StudentHealth];
 CREATE INDEX IX_StudentHealth_EducationOrganizationId ON [edfi].[StudentHealth](EducationOrganizationId) INCLUDE (AggregateId);
 

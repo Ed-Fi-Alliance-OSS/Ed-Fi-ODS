@@ -1775,6 +1775,11 @@ REFERENCES edfi.ReportingTagDescriptor (ReportingTagDescriptorId)
 CREATE INDEX FK_8422f4_ReportingTagDescriptor
 ON edfi.ChartOfAccountReportingTag (ReportingTagDescriptorId ASC);
 
+ALTER TABLE edfi.ChoiceStatusDescriptor ADD CONSTRAINT FK_9d65b3_Descriptor FOREIGN KEY (ChoiceStatusDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
 ALTER TABLE edfi.CitizenshipStatusDescriptor ADD CONSTRAINT FK_4c97e8_Descriptor FOREIGN KEY (CitizenshipStatusDescriptorId)
 REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
@@ -4861,6 +4866,11 @@ REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
 ;
 
+ALTER TABLE edfi.MeetingTypeDescriptor ADD CONSTRAINT FK_1fe17c_Descriptor FOREIGN KEY (MeetingTypeDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
 ALTER TABLE edfi.MethodCreditEarnedDescriptor ADD CONSTRAINT FK_ba36b2_Descriptor FOREIGN KEY (MethodCreditEarnedDescriptorId)
 REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
@@ -5174,7 +5184,17 @@ REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
 ;
 
+ALTER TABLE edfi.ParticipantTypeDescriptor ADD CONSTRAINT FK_369650_Descriptor FOREIGN KEY (ParticipantTypeDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
 ALTER TABLE edfi.ParticipationDescriptor ADD CONSTRAINT FK_e94f88_Descriptor FOREIGN KEY (ParticipationDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.ParticipationMethodDescriptor ADD CONSTRAINT FK_7cfe10_Descriptor FOREIGN KEY (ParticipationMethodDescriptorId)
 REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
 ;
@@ -5384,6 +5404,21 @@ CREATE INDEX FK_6007db_SourceSystemDescriptor
 ON edfi.Person (SourceSystemDescriptorId ASC);
 
 ALTER TABLE edfi.PersonalInformationVerificationDescriptor ADD CONSTRAINT FK_e35818_Descriptor FOREIGN KEY (PersonalInformationVerificationDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.PlanChoiceTypeDescriptor ADD CONSTRAINT FK_508f1d_Descriptor FOREIGN KEY (PlanChoiceTypeDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.PlanDesignationDescriptor ADD CONSTRAINT FK_44b79e_Descriptor FOREIGN KEY (PlanDesignationDescriptorId)
+REFERENCES edfi.Descriptor (DescriptorId)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.PlanGoalTypeDescriptor ADD CONSTRAINT FK_54b6de_Descriptor FOREIGN KEY (PlanGoalTypeDescriptorId)
 REFERENCES edfi.Descriptor (DescriptorId)
 ON DELETE CASCADE
 ;
@@ -8406,6 +8441,112 @@ REFERENCES edfi.SubmissionStatusDescriptor (SubmissionStatusDescriptorId)
 
 CREATE INDEX FK_c2efaa_SubmissionStatusDescriptor
 ON edfi.StudentGradebookEntry (SubmissionStatusDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlan ADD CONSTRAINT FK_198f1e_GraduationPlan FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear)
+REFERENCES edfi.GraduationPlan (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear)
+;
+
+CREATE INDEX FK_198f1e_GraduationPlan
+ON edfi.StudentGraduationPlan (EducationOrganizationId ASC, GraduationPlanTypeDescriptorId ASC, GraduationSchoolYear ASC);
+
+ALTER TABLE edfi.StudentGraduationPlan ADD CONSTRAINT FK_198f1e_PlanDesignationDescriptor FOREIGN KEY (PlanDesignationDescriptorId)
+REFERENCES edfi.PlanDesignationDescriptor (PlanDesignationDescriptorId)
+;
+
+CREATE INDEX FK_198f1e_PlanDesignationDescriptor
+ON edfi.StudentGraduationPlan (PlanDesignationDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlan ADD CONSTRAINT FK_198f1e_SchoolYearType FOREIGN KEY (SchoolYear)
+REFERENCES edfi.SchoolYearType (SchoolYear)
+;
+
+CREATE INDEX FK_198f1e_SchoolYearType
+ON edfi.StudentGraduationPlan (SchoolYear ASC);
+
+ALTER TABLE edfi.StudentGraduationPlan ADD CONSTRAINT FK_198f1e_Student FOREIGN KEY (StudentUSI)
+REFERENCES edfi.Student (StudentUSI)
+;
+
+ALTER TABLE edfi.StudentGraduationPlanChoice ADD CONSTRAINT FK_6ff75f_ChoiceStatusDescriptor FOREIGN KEY (ChoiceStatusDescriptorId)
+REFERENCES edfi.ChoiceStatusDescriptor (ChoiceStatusDescriptorId)
+;
+
+CREATE INDEX FK_6ff75f_ChoiceStatusDescriptor
+ON edfi.StudentGraduationPlanChoice (ChoiceStatusDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanChoice ADD CONSTRAINT FK_6ff75f_PlanChoiceTypeDescriptor FOREIGN KEY (PlanChoiceTypeDescriptorId)
+REFERENCES edfi.PlanChoiceTypeDescriptor (PlanChoiceTypeDescriptorId)
+;
+
+CREATE INDEX FK_6ff75f_PlanChoiceTypeDescriptor
+ON edfi.StudentGraduationPlanChoice (PlanChoiceTypeDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanChoice ADD CONSTRAINT FK_6ff75f_StudentGraduationPlan FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+REFERENCES edfi.StudentGraduationPlan (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.StudentGraduationPlanGoal ADD CONSTRAINT FK_bd56d6_PlanGoalTypeDescriptor FOREIGN KEY (PlanGoalTypeDescriptorId)
+REFERENCES edfi.PlanGoalTypeDescriptor (PlanGoalTypeDescriptorId)
+;
+
+CREATE INDEX FK_bd56d6_PlanGoalTypeDescriptor
+ON edfi.StudentGraduationPlanGoal (PlanGoalTypeDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanGoal ADD CONSTRAINT FK_bd56d6_StudentGraduationPlan FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+REFERENCES edfi.StudentGraduationPlan (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.StudentGraduationPlanGoalAchievementPeriod ADD CONSTRAINT FK_dfeb41_StudentGraduationPlanGoal FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
+REFERENCES edfi.StudentGraduationPlanGoal (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.StudentGraduationPlanMeeting ADD CONSTRAINT FK_da16c5_MeetingTypeDescriptor FOREIGN KEY (MeetingTypeDescriptorId)
+REFERENCES edfi.MeetingTypeDescriptor (MeetingTypeDescriptorId)
+;
+
+CREATE INDEX FK_da16c5_MeetingTypeDescriptor
+ON edfi.StudentGraduationPlanMeeting (MeetingTypeDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanMeeting ADD CONSTRAINT FK_da16c5_StudentGraduationPlan FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+REFERENCES edfi.StudentGraduationPlan (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+ON DELETE CASCADE
+;
+
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ADD CONSTRAINT FK_7bcb04_Contact FOREIGN KEY (ContactUSI)
+REFERENCES edfi.Contact (ContactUSI)
+;
+
+CREATE INDEX FK_7bcb04_Contact
+ON edfi.StudentGraduationPlanMeetingParticipant (ContactUSI ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ADD CONSTRAINT FK_7bcb04_ParticipantTypeDescriptor FOREIGN KEY (ParticipantTypeDescriptorId)
+REFERENCES edfi.ParticipantTypeDescriptor (ParticipantTypeDescriptorId)
+;
+
+CREATE INDEX FK_7bcb04_ParticipantTypeDescriptor
+ON edfi.StudentGraduationPlanMeetingParticipant (ParticipantTypeDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ADD CONSTRAINT FK_7bcb04_ParticipationMethodDescriptor FOREIGN KEY (ParticipationMethodDescriptorId)
+REFERENCES edfi.ParticipationMethodDescriptor (ParticipationMethodDescriptorId)
+;
+
+CREATE INDEX FK_7bcb04_ParticipationMethodDescriptor
+ON edfi.StudentGraduationPlanMeetingParticipant (ParticipationMethodDescriptorId ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ADD CONSTRAINT FK_7bcb04_Staff FOREIGN KEY (StaffUSI)
+REFERENCES edfi.Staff (StaffUSI)
+;
+
+CREATE INDEX FK_7bcb04_Staff
+ON edfi.StudentGraduationPlanMeetingParticipant (StaffUSI ASC);
+
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ADD CONSTRAINT FK_7bcb04_StudentGraduationPlanMeeting FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, MeetingDate, MeetingTypeDescriptorId)
+REFERENCES edfi.StudentGraduationPlanMeeting (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, MeetingDate, MeetingTypeDescriptorId)
+ON DELETE CASCADE
+;
 
 ALTER TABLE edfi.StudentHealth ADD CONSTRAINT FK_12f7e6_EducationOrganization FOREIGN KEY (EducationOrganizationId)
 REFERENCES edfi.EducationOrganization (EducationOrganizationId)
