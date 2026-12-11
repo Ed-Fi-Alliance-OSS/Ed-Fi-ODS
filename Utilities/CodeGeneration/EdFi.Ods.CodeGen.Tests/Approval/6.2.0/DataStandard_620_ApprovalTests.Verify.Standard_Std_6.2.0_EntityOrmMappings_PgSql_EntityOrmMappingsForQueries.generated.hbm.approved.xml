@@ -32903,7 +32903,7 @@
     <property name="PlanGoalTypeDescriptorId" column="PlanGoalTypeDescriptorId" type="int" not-null="true" />
 
     <!-- One-to-one child mappings -->
-    <one-to-one name="StudentGraduationPlanGoalAchievementPeriodPeriod" class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodQ" />
+    <one-to-one name="StudentGraduationPlanGoalAchievementPeriod" class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodQ" />
 
     <!-- Aggregate references -->
 
@@ -32918,7 +32918,7 @@
 
 
   <!-- Class definition -->
-  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodQ" table="StudentGraduationPlanGoalAchievementPeriodPeriod" lazy="false">
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodQ" table="StudentGraduationPlanGoalAchievementPeriod" lazy="false">
     <!-- Composite primary key -->
     <composite-id>
       <key-many-to-one name="StudentGraduationPlanGoal">

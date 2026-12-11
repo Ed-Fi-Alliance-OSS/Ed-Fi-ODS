@@ -36616,7 +36616,7 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregat
         // =============================================================
         //                     One-to-one relationships
         // -------------------------------------------------------------
-        public virtual StudentGraduationPlanGoalAchievementPeriodPeriodQ StudentGraduationPlanGoalAchievementPeriodPeriod { get; set; }
+        public virtual StudentGraduationPlanGoalAchievementPeriodQ StudentGraduationPlanGoalAchievementPeriod { get; set; }
         // -------------------------------------------------------------
 
         // =============================================================
@@ -36635,11 +36635,11 @@ namespace EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregat
     }
 
     /// <summary>
-    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriodPeriod table of the StudentGraduationPlan aggregate in the ODS database.
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriod table of the StudentGraduationPlan aggregate in the ODS database.
     /// </summary>
     [Serializable]
     [ExcludeFromCodeCoverage]
-    public class StudentGraduationPlanGoalAchievementPeriodPeriodQ : EntityWithCompositeKey
+    public class StudentGraduationPlanGoalAchievementPeriodQ : EntityWithCompositeKey
     {
 
         // =============================================================

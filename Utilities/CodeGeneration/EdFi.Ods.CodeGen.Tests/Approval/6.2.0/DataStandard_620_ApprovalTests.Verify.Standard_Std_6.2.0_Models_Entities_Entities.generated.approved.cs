@@ -279384,7 +279384,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
 
         public StudentGraduationPlanGoal()
         {
-           StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList = new HashSet<StudentGraduationPlanGoalAchievementPeriodPeriod>();
+           StudentGraduationPlanGoalAchievementPeriodPersistentList = new HashSet<StudentGraduationPlanGoalAchievementPeriod>();
             Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanGoal>(this));
             AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanGoal>());
         }
@@ -279472,13 +279472,13 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         //                     One-to-one relationships
         // -------------------------------------------------------------
         [IgnoreMember]
-        public virtual Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod StudentGraduationPlanGoalAchievementPeriodPeriod
+        public virtual Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod StudentGraduationPlanGoalAchievementPeriod
         {
             get
             {
                 // Return the item in the list, if one exists
-                if (StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList.Any())
-                    return StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList.First();
+                if (StudentGraduationPlanGoalAchievementPeriodPersistentList.Any())
+                    return StudentGraduationPlanGoalAchievementPeriodPersistentList.First();
 
                 // No reference is present
                 return null;
@@ -279486,8 +279486,8 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
             set
             {
                 // Delete the existing object
-                if (StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList.Any())
-                    StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList.Clear();
+                if (StudentGraduationPlanGoalAchievementPeriodPersistentList.Any())
+                    StudentGraduationPlanGoalAchievementPeriodPersistentList.Clear();
 
                 // If we're setting a value, add it to the list now
                 if (value != null)
@@ -279495,22 +279495,22 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
                     // Set the back-reference to the parent
                     value.StudentGraduationPlanGoal = this;
 
-                    StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList.Add(value);
+                    StudentGraduationPlanGoalAchievementPeriodPersistentList.Add(value);
                 }
             }
         }
 
-        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriodPeriod
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriod
         {
-            get { return StudentGraduationPlanGoalAchievementPeriodPeriod; }
-            set { StudentGraduationPlanGoalAchievementPeriodPeriod = (Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod) value; }
+            get { return StudentGraduationPlanGoalAchievementPeriod; }
+            set { StudentGraduationPlanGoalAchievementPeriod = (Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod) value; }
         }
 
-        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod> _studentGraduationPlanGoalAchievementPeriodPeriodPersistentList;
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> _studentGraduationPlanGoalAchievementPeriodPersistentList;
 
         [Key(4)]
-        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod>))]
-        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod> StudentGraduationPlanGoalAchievementPeriodPeriodPersistentList
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> StudentGraduationPlanGoalAchievementPeriodPersistentList
         {
             get
             {
@@ -279519,21 +279519,21 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
                 // due to ServiceStack's lack of [OnDeserialized] attribute support.
                 // Back-reference is required by NHibernate for persistence.
                 // -------------------------------------------------------------
-                if (_studentGraduationPlanGoalAchievementPeriodPeriodPersistentList is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod> set)
+                if (_studentGraduationPlanGoalAchievementPeriodPersistentList is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> set)
                 {
-                    set.Reattach(this, "StudentGraduationPlanGoalAchievementPeriodPeriod");
+                    set.Reattach(this, "StudentGraduationPlanGoalAchievementPeriod");
                 }
 
-                foreach (var item in _studentGraduationPlanGoalAchievementPeriodPeriodPersistentList)
+                foreach (var item in _studentGraduationPlanGoalAchievementPeriodPersistentList)
                     if (item.StudentGraduationPlanGoal == null)
                         item.StudentGraduationPlanGoal = this;
                 // -------------------------------------------------------------
 
-                return _studentGraduationPlanGoalAchievementPeriodPeriodPersistentList;
+                return _studentGraduationPlanGoalAchievementPeriodPersistentList;
             }
             set
             {
-                _studentGraduationPlanGoalAchievementPeriodPeriodPersistentList = value;
+                _studentGraduationPlanGoalAchievementPeriodPersistentList = value;
             }
         }
 
@@ -279731,20 +279731,20 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
 #pragma warning disable 612, 618
 
     /// <summary>
-    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriodPeriod table of the StudentGraduationPlan aggregate in the ODS database.
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriod table of the StudentGraduationPlan aggregate in the ODS database.
     /// </summary>
     [Schema("edfi")]
     [ExcludeFromCodeCoverage]
     [MessagePackObject]
-    public class StudentGraduationPlanGoalAchievementPeriodPeriod : EntityWithCompositeKey, IChildEntity,
-        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    public class StudentGraduationPlanGoalAchievementPeriod : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
     {
         public virtual void SuspendReferenceAssignmentCheck() { }
 
-        public StudentGraduationPlanGoalAchievementPeriodPeriod()
+        public StudentGraduationPlanGoalAchievementPeriod()
         {
-            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanGoalAchievementPeriodPeriod>(this));
-            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanGoalAchievementPeriodPeriod>());
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanGoalAchievementPeriod>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanGoalAchievementPeriod>());
         }
 // restore warnings for inheritance from classes marked Obsolete
 #pragma warning restore 612, 618
@@ -279760,7 +279760,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         [DomainSignature, IgnoreMember]
         public virtual StudentGraduationPlanGoal StudentGraduationPlanGoal { get; set; }
 
-        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriodPeriod.StudentGraduationPlanGoal
+        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriod.StudentGraduationPlanGoal
         {
             get { return StudentGraduationPlanGoal; }
             set { StudentGraduationPlanGoal = (StudentGraduationPlanGoal) value; }
@@ -279818,7 +279818,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         // -------------------------------------------------------------
         private IDictionary _extensions;
 
-        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriod")]
         [Key(3)]
         public IDictionary Extensions
         {
@@ -279859,7 +279859,7 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
 
         private IDictionary _aggregateExtensions;
 
-        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriod")]
         [Key(4)]
         public IDictionary AggregateExtensions
         { 
@@ -279986,12 +279986,12 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
         #endregion
         bool ISynchronizable.Synchronize(object target)
         {
-            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod)target);
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod)target);
         }
 
         void IMappable.Map(object target)
         {
-            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod) target, null);
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod) target, null);
         }
 
         void IChildEntity.SetParent(object value)

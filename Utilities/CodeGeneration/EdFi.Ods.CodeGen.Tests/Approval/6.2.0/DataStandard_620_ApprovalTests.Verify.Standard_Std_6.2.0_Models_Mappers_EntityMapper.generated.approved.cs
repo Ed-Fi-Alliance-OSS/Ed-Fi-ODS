@@ -103549,24 +103549,24 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
             // ----------------------------------
             //   Synch One-to-one relationships
             // ----------------------------------
-            // StudentGraduationPlanGoalAchievementPeriodPeriod (StudentGraduationPlanGoalAchievementPeriodPeriod)
-            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported != false)
+            // StudentGraduationPlanGoalAchievementPeriod (StudentGraduationPlanGoalAchievementPeriod)
+            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodSupported != false)
             {
-                if (source.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                if (source.StudentGraduationPlanGoalAchievementPeriod == null)
                 {
-                    if (target.StudentGraduationPlanGoalAchievementPeriodPeriod != null)
+                    if (target.StudentGraduationPlanGoalAchievementPeriod != null)
                     {
-                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = null;
+                        target.StudentGraduationPlanGoalAchievementPeriod = null;
                         isModified = true;
                     }
                 }
                 else
                 {
-                    if (target.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                    if (target.StudentGraduationPlanGoalAchievementPeriod == null)
                     {
-                        var itemType = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriodPeriod").PropertyType;
+                        var itemType = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriod").PropertyType;
             
-                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable ?? true))
+                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodCreatable ?? true))
                         {
                             string profileName = GeneratedArtifactStaticDependencies.ProfileContentTypeContextProvider.Get().ProfileName;
 
@@ -103574,10 +103574,10 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
                         }
 
                         var newItem = Activator.CreateInstance(itemType);
-                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = (IStudentGraduationPlanGoalAchievementPeriodPeriod) newItem;
+                        target.StudentGraduationPlanGoalAchievementPeriod = (IStudentGraduationPlanGoalAchievementPeriod) newItem;
                     }
 
-                    isModified |= source.StudentGraduationPlanGoalAchievementPeriodPeriod.Synchronize(target.StudentGraduationPlanGoalAchievementPeriodPeriod);
+                    isModified |= source.StudentGraduationPlanGoalAchievementPeriod.Synchronize(target.StudentGraduationPlanGoalAchievementPeriod);
                 }
             }
 
@@ -103615,22 +103615,22 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
             // ----------------------------------
             //   Map One-to-one relationships
             // ----------------------------------
-            // StudentGraduationPlanGoalAchievementPeriodPeriod (StudentGraduationPlanGoalAchievementPeriodPeriod) (Source)
-            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported != false)
+            // StudentGraduationPlanGoalAchievementPeriod (StudentGraduationPlanGoalAchievementPeriod) (Source)
+            if (mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodSupported != false)
             {
-                var itemProperty = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriodPeriod");
+                var itemProperty = target.GetType().GetProperty("StudentGraduationPlanGoalAchievementPeriod");
 
                 if (itemProperty != null)
                 {
-                    if (source.StudentGraduationPlanGoalAchievementPeriodPeriod == null)
+                    if (source.StudentGraduationPlanGoalAchievementPeriod == null)
                     {
-                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = null;
+                        target.StudentGraduationPlanGoalAchievementPeriod = null;
                     }
                     else
                     {
                         var itemType = itemProperty.PropertyType;
 
-                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable ?? true))
+                        if (!(mappingContract?.IsStudentGraduationPlanGoalAchievementPeriodCreatable ?? true))
                         {
                             // If no potential data policy violation has been detected yet
                             if (GeneratedArtifactStaticDependencies.DataPolicyExceptionContextProvider.Get() == null)
@@ -103641,12 +103641,12 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
                             }
                         }
 
-                        object targetStudentGraduationPlanGoalAchievementPeriodPeriod = Activator.CreateInstance(itemType);
-                        (targetStudentGraduationPlanGoalAchievementPeriodPeriod as IChildEntity)?.SetParent(target);
-                        source.StudentGraduationPlanGoalAchievementPeriodPeriod.Map(targetStudentGraduationPlanGoalAchievementPeriodPeriod);
+                        object targetStudentGraduationPlanGoalAchievementPeriod = Activator.CreateInstance(itemType);
+                        (targetStudentGraduationPlanGoalAchievementPeriod as IChildEntity)?.SetParent(target);
+                        source.StudentGraduationPlanGoalAchievementPeriod.Map(targetStudentGraduationPlanGoalAchievementPeriod);
 
                         // Update the target reference appropriately
-                        target.StudentGraduationPlanGoalAchievementPeriodPeriod = (IStudentGraduationPlanGoalAchievementPeriodPeriod) targetStudentGraduationPlanGoalAchievementPeriodPeriod;
+                        target.StudentGraduationPlanGoalAchievementPeriod = (IStudentGraduationPlanGoalAchievementPeriod) targetStudentGraduationPlanGoalAchievementPeriod;
                     }
                 }
             }
@@ -103679,18 +103679,18 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
     }
 
     [ExcludeFromCodeCoverage]
-    public static class StudentGraduationPlanGoalAchievementPeriodPeriodMapper
+    public static class StudentGraduationPlanGoalAchievementPeriodMapper
     {
-        private static readonly FullName _fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriodPeriod");
+        private static readonly FullName _fullName_edfi_StudentGraduationPlanGoalAchievementPeriod = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriod");
     
-        public static bool SynchronizeTo(this IStudentGraduationPlanGoalAchievementPeriodPeriod source, IStudentGraduationPlanGoalAchievementPeriodPeriod target)
+        public static bool SynchronizeTo(this IStudentGraduationPlanGoalAchievementPeriod source, IStudentGraduationPlanGoalAchievementPeriod target)
         {
             bool isModified = false;
 
             // Get the mapping contract for knowing what values to synchronize through to target entity
-            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract) GeneratedArtifactStaticDependencies
+            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodMappingContract) GeneratedArtifactStaticDependencies
                 .MappingContractProvider
-                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod);
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriod);
 
 
             // Copy non-PK properties
@@ -103718,12 +103718,12 @@ namespace EdFi.Ods.Entities.Common.EdFi //.StudentGraduationPlanAggregate
             return isModified;
         }
 
-        public static void MapTo(this IStudentGraduationPlanGoalAchievementPeriodPeriod source, IStudentGraduationPlanGoalAchievementPeriodPeriod target, Action<IStudentGraduationPlanGoalAchievementPeriodPeriod, IStudentGraduationPlanGoalAchievementPeriodPeriod> onMapped)
+        public static void MapTo(this IStudentGraduationPlanGoalAchievementPeriod source, IStudentGraduationPlanGoalAchievementPeriod target, Action<IStudentGraduationPlanGoalAchievementPeriod, IStudentGraduationPlanGoalAchievementPeriod> onMapped)
         {
             // Get the mapping contract for determining what values to map through to target
-            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract) GeneratedArtifactStaticDependencies
+            var mappingContract = (StudentGraduationPlanGoalAchievementPeriodMappingContract) GeneratedArtifactStaticDependencies
                 .MappingContractProvider
-                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriodPeriod);
+                .GetMappingContract(_fullName_edfi_StudentGraduationPlanGoalAchievementPeriod);
     
             // Copy contextual primary key values
 

@@ -63145,7 +63145,7 @@ namespace EdFi.Ods.Entities.Common.EdFi
 
         // One-to-one relationships
 
-        IStudentGraduationPlanGoalAchievementPeriodPeriod StudentGraduationPlanGoalAchievementPeriodPeriod { get; set; }
+        IStudentGraduationPlanGoalAchievementPeriod StudentGraduationPlanGoalAchievementPeriod { get; set; }
 
         // Lists
 
@@ -63161,22 +63161,22 @@ namespace EdFi.Ods.Entities.Common.EdFi
         public StudentGraduationPlanGoalMappingContract(
             bool isGoalDetailsSupported,
             bool isPlanGoalTypeDescriptorSupported,
-            bool isStudentGraduationPlanGoalAchievementPeriodPeriodSupported,
-            bool isStudentGraduationPlanGoalAchievementPeriodPeriodCreatable,
+            bool isStudentGraduationPlanGoalAchievementPeriodSupported,
+            bool isStudentGraduationPlanGoalAchievementPeriodCreatable,
             IReadOnlyList<string> supportedExtensions
             )
         {
             IsGoalDetailsSupported = isGoalDetailsSupported;
             IsPlanGoalTypeDescriptorSupported = isPlanGoalTypeDescriptorSupported;
-            IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported = isStudentGraduationPlanGoalAchievementPeriodPeriodSupported;
-            IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable = isStudentGraduationPlanGoalAchievementPeriodPeriodCreatable;
+            IsStudentGraduationPlanGoalAchievementPeriodSupported = isStudentGraduationPlanGoalAchievementPeriodSupported;
+            IsStudentGraduationPlanGoalAchievementPeriodCreatable = isStudentGraduationPlanGoalAchievementPeriodCreatable;
             SupportedExtensions = supportedExtensions;
         }
 
         public bool IsGoalDetailsSupported { get; }
         public bool IsPlanGoalTypeDescriptorSupported { get; }
-        public bool IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported { get; }
-        public bool IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable { get; }
+        public bool IsStudentGraduationPlanGoalAchievementPeriodSupported { get; }
+        public bool IsStudentGraduationPlanGoalAchievementPeriodCreatable { get; }
 
         bool IMappingContract.IsMemberSupported(string memberName)
         {
@@ -63186,8 +63186,8 @@ namespace EdFi.Ods.Entities.Common.EdFi
                     return IsGoalDetailsSupported;
                 case "PlanGoalTypeDescriptor":
                     return IsPlanGoalTypeDescriptorSupported;
-                case "StudentGraduationPlanGoalAchievementPeriodPeriod":
-                    return IsStudentGraduationPlanGoalAchievementPeriodPeriodSupported;
+                case "StudentGraduationPlanGoalAchievementPeriod":
+                    return IsStudentGraduationPlanGoalAchievementPeriodSupported;
                 // Additional inspection support for identifying properties (which are implicitly supported by Profiles) for use during validation
                 case "GoalIdentifier":
                     return true;
@@ -63200,8 +63200,8 @@ namespace EdFi.Ods.Entities.Common.EdFi
         {
             switch (memberName)
             {
-                case "StudentGraduationPlanGoalAchievementPeriodPeriod":
-                    return IsStudentGraduationPlanGoalAchievementPeriodPeriodCreatable;
+                case "StudentGraduationPlanGoalAchievementPeriod":
+                    return IsStudentGraduationPlanGoalAchievementPeriodCreatable;
                 default:
                     throw new Exception($"Unknown child item '{memberName}'.");
             }
@@ -63216,9 +63216,9 @@ namespace EdFi.Ods.Entities.Common.EdFi
     }
 
     /// <summary>
-    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanGoalAchievementPeriodPeriod model.
+    /// Defines available properties and methods for the abstraction of the StudentGraduationPlanGoalAchievementPeriod model.
     /// </summary>
-    public interface IStudentGraduationPlanGoalAchievementPeriodPeriod : ISynchronizable, IMappable, IHasExtensions, IGetByExample
+    public interface IStudentGraduationPlanGoalAchievementPeriod : ISynchronizable, IMappable, IHasExtensions, IGetByExample
     {
         // Primary Key properties
         IStudentGraduationPlanGoal StudentGraduationPlanGoal { get; set; }
@@ -63238,9 +63238,9 @@ namespace EdFi.Ods.Entities.Common.EdFi
     /// Defines a mapping contract appropriate for a particular context when data is either being mapped or synchronized
     /// between entities/resources during API request processing.
     /// </summary>
-    public class StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract : IMappingContract, IExtensionsMappingContract
+    public class StudentGraduationPlanGoalAchievementPeriodMappingContract : IMappingContract, IExtensionsMappingContract
     {
-        public StudentGraduationPlanGoalAchievementPeriodPeriodMappingContract(
+        public StudentGraduationPlanGoalAchievementPeriodMappingContract(
             bool isBeginDateSupported,
             bool isEndDateSupported,
             IReadOnlyList<string> supportedExtensions

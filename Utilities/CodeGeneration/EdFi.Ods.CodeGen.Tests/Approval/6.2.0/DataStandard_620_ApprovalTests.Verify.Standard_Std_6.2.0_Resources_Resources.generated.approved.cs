@@ -289569,16 +289569,16 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         //                     One-to-one relationships
         // -------------------------------------------------------------
         /// <summary>
-        /// achievementPeriodPeriod
+        /// achievementPeriod
         /// </summary>
         
-        [DataMember(Name = "achievementPeriodPeriod")]
-        public StudentGraduationPlanGoalAchievementPeriodPeriod StudentGraduationPlanGoalAchievementPeriodPeriod { get; set; }
+        [DataMember(Name = "achievementPeriod")]
+        public StudentGraduationPlanGoalAchievementPeriod StudentGraduationPlanGoalAchievementPeriod { get; set; }
 
-        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriodPeriod
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriod
         {
-            get { return StudentGraduationPlanGoalAchievementPeriodPeriod; }
-            set { StudentGraduationPlanGoalAchievementPeriodPeriod = (StudentGraduationPlanGoalAchievementPeriodPeriod) value; }
+            get { return StudentGraduationPlanGoalAchievementPeriod; }
+            set { StudentGraduationPlanGoalAchievementPeriod = (StudentGraduationPlanGoalAchievementPeriod) value; }
         }
 
         // -------------------------------------------------------------
@@ -289659,13 +289659,13 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
                 // ---------------------------
                 //  Validate embedded objects
                 // ---------------------------
-                if (StudentGraduationPlanGoalAchievementPeriodPeriod != null && mappingContract?.IsMemberSupported("StudentGraduationPlanGoalAchievementPeriodPeriod") != false)
+                if (StudentGraduationPlanGoalAchievementPeriod != null && mappingContract?.IsMemberSupported("StudentGraduationPlanGoalAchievementPeriod") != false)
                 {
                     // Reset path builder
                     pathBuilder.Length = dotLength;
-                    pathBuilder.Append("StudentGraduationPlanGoalAchievementPeriodPeriod");
+                    pathBuilder.Append("StudentGraduationPlanGoalAchievementPeriod");
 
-                    foreach (var result in ValidationHelpers.ValidateEmbeddedObject(new ValidationContext(StudentGraduationPlanGoalAchievementPeriodPeriod, validationContext, validationContext.Items.ForEmbeddedObject("StudentGraduationPlanGoalAchievementPeriodPeriod"))))
+                    foreach (var result in ValidationHelpers.ValidateEmbeddedObject(new ValidationContext(StudentGraduationPlanGoalAchievementPeriod, validationContext, validationContext.Items.ForEmbeddedObject("StudentGraduationPlanGoalAchievementPeriod"))))
                     {
                         yield return result;
                     }
@@ -289743,16 +289743,16 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
     // -----------------------------------------------------------------
 
     /// <summary>
-    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriodPeriod table of the StudentGraduationPlan aggregate in the ODS Database.
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriod table of the StudentGraduationPlan aggregate in the ODS Database.
     /// </summary>
     [Serializable, DataContract]
     [ExcludeFromCodeCoverage]
-    public class StudentGraduationPlanGoalAchievementPeriodPeriod : Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod, IValidatableObject
+    public class StudentGraduationPlanGoalAchievementPeriod : Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod, IValidatableObject
     {
-        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriodPeriod");
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlanGoalAchievementPeriod");
 
         // Fluent validator instance (threadsafe)
-        private static StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator _validator = new StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator();
+        private static StudentGraduationPlanGoalAchievementPeriodPutPostRequestValidator _validator = new StudentGraduationPlanGoalAchievementPeriodPutPostRequestValidator();
         
 #pragma warning disable 414
         private bool _SuspendReferenceAssignmentCheck = false;
@@ -289782,7 +289782,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         private Entities.Common.EdFi.IStudentGraduationPlanGoal _studentGraduationPlanGoal;
 
         [IgnoreDataMember]
-        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriodPeriod.StudentGraduationPlanGoal
+        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriod.StudentGraduationPlanGoal
         {
             get { return _studentGraduationPlanGoal; }
             set { SetStudentGraduationPlanGoal(value); }
@@ -289811,7 +289811,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         /// </returns>
         public override bool Equals(object obj)
         {
-            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod;
+            var compareTo = obj as Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod;
 
             if (ReferenceEquals(this, compareTo))
                 return true;
@@ -289886,7 +289886,7 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         // =============================================================
         //                     Extensions
         // -------------------------------------------------------------
-        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriodPeriod")]
+        [JsonProperty("_ext")][JsonConverter(typeof(ExtensionsConverter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriod")]
         public System.Collections.IDictionary Extensions { get; set; }
         // -------------------------------------------------------------
 
@@ -289910,12 +289910,12 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
         // ------------------------------------------------------------
         bool ISynchronizable.Synchronize(object target)
         {
-            return Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod)target);
+            return Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodMapper.SynchronizeTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod)target);
         }
 
         void IMappable.Map(object target)
         {
-            Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriodMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriodPeriod)target, null);
+            Entities.Common.EdFi.StudentGraduationPlanGoalAchievementPeriodMapper.MapTo(this, (Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod)target, null);
         }
         // -------------------------------------------------------------
 
@@ -289990,9 +289990,9 @@ namespace EdFi.Ods.Api.Common.Models.Resources.StudentGraduationPlan.EdFi
     // -----------------------------------------------------------------
 
     [ExcludeFromCodeCoverage]
-    public class StudentGraduationPlanGoalAchievementPeriodPeriodPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanGoalAchievementPeriodPeriod>
+    public class StudentGraduationPlanGoalAchievementPeriodPutPostRequestValidator : FluentValidation.AbstractValidator<StudentGraduationPlanGoalAchievementPeriod>
     {
-        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanGoalAchievementPeriodPeriod> context, FluentValidation.Results.ValidationResult result)
+        protected override bool PreValidate(FluentValidation.ValidationContext<StudentGraduationPlanGoalAchievementPeriod> context, FluentValidation.Results.ValidationResult result)
         {
             if (context.InstanceToValidate == null)
             {

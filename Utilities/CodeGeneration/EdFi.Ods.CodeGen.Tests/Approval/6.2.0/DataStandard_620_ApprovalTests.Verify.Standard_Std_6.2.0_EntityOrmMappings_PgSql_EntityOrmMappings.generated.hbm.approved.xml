@@ -25728,7 +25728,7 @@
     <property name="PlanGoalTypeDescriptorId" column="PlanGoalTypeDescriptorId" type="int" not-null="true" />
 
     <!-- One-to-one child mappings -->
-    <set name="StudentGraduationPlanGoalAchievementPeriodPeriod" access="EdFi.Ods.Common.Infrastructure.Accessors.EmbeddedObjectPropertyAccessor, EdFi.Ods.Common" cascade="all-delete-orphan" inverse="true" lazy="true">
+    <set name="StudentGraduationPlanGoalAchievementPeriod" access="EdFi.Ods.Common.Infrastructure.Accessors.EmbeddedObjectPropertyAccessor, EdFi.Ods.Common" cascade="all-delete-orphan" inverse="true" lazy="true">
       <key>
         <column name="GoalIdentifier" />
         <column name="EducationOrganizationId" />
@@ -25738,7 +25738,7 @@
         <column name="SchoolYear" />
         <column name="StudentUSI" />
       </key>
-      <one-to-many class="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod" />
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod" />
     </set>
 
     <!-- Aggregate references -->
@@ -25751,7 +25751,7 @@
 
 
   <!-- Class definition -->
-  <class name="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodPeriod" table="StudentGraduationPlanGoalAchievementPeriodPeriod" lazy="false">
+  <class name="EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod" table="StudentGraduationPlanGoalAchievementPeriod" lazy="false">
     <!-- Composite primary key -->
     <composite-id>
       <key-many-to-one name="StudentGraduationPlanGoal">
