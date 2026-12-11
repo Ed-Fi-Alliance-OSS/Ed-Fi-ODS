@@ -6275,7 +6275,7 @@
         },
         {
           "schema": "edfi",
-          "name": "StudentGraduationPlanGoalAchievementPeriodPeriod"
+          "name": "StudentGraduationPlanGoalAchievementPeriod"
         },
         {
           "schema": "edfi",
@@ -65060,7 +65060,7 @@
     },
     {
       "schema": "edfi",
-      "name": "StudentGraduationPlanGoalAchievementPeriodPeriod",
+      "name": "StudentGraduationPlanGoalAchievementPeriod",
       "locallyDefinedProperties": [
         {
           "propertyName": "BeginDate",
@@ -65118,7 +65118,7 @@
       ],
       "identifiers": [
         {
-          "identifierName": "StudentGraduationPlanGoalAchievementPeriodPeriod_PK",
+          "identifierName": "StudentGraduationPlanGoalAchievementPeriod_PK",
           "identifyingPropertyNames": [
             "EducationOrganizationId",
             "GraduationPlanTypeDescriptorId",
@@ -65131,8 +65131,8 @@
           "isPrimary": true,
           "isUpdatable": false,
           "constraintNames": {
-            "sqlServer": "StudentGraduationPlanGoalAchievementPeriodPeriod_PK",
-            "postgreSql": "StudentGraduationPlanGoalAchievementPeriodPeriod_PK"
+            "sqlServer": "StudentGraduationPlanGoalAchievementPeriod_PK",
+            "postgreSql": "StudentGraduationPlanGoalAchievementPeriod_PK"
           }
         }
       ],
@@ -65140,8 +65140,8 @@
       "description": "The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).",
       "domains": [],
       "tableNames": {
-        "sqlServer": "StudentGraduationPlanGoalAchievementPeriodPeriod",
-        "postgreSql": "StudentGraduationPlanGoalAchievementPeriodPeriod"
+        "sqlServer": "StudentGraduationPlanGoalAchievementPeriod",
+        "postgreSql": "StudentGraduationPlanGoalAchievementPeriod"
       }
     },
     {
@@ -198527,7 +198527,7 @@
     {
       "fullName": {
         "schema": "edfi",
-        "name": "FK_StudentGraduationPlanGoalAchievementPeriodPeriod_StudentGraduationPlanGoal"
+        "name": "FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal"
       },
       "cardinality": "OneToZeroOrOne",
       "primaryEntityFullName": {
@@ -198659,7 +198659,7 @@
       ],
       "secondaryEntityFullName": {
         "schema": "edfi",
-        "name": "StudentGraduationPlanGoalAchievementPeriodPeriod"
+        "name": "StudentGraduationPlanGoalAchievementPeriod"
       },
       "secondaryEntityProperties": [
         {
@@ -198787,8 +198787,8 @@
       "isIdentifying": true,
       "isRequired": true,
       "constraintNames": {
-        "sqlServer": "FK_StudentGraduationPlanGoalAchievementPeriodPeriod_StudentGraduationPlanGoal",
-        "postgreSql": "FK_02af24_StudentGraduationPlanGoal"
+        "sqlServer": "FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal",
+        "postgreSql": "FK_dfeb41_StudentGraduationPlanGoal"
       },
       "potentiallyLogical": false
     },

@@ -13131,8 +13131,8 @@ GO
 ALTER TABLE [edfi].[StudentGraduationPlanGoal] ADD CONSTRAINT [StudentGraduationPlanGoal_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
 GO
 
--- Table [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] --
-CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] (
+-- Table [edfi].[StudentGraduationPlanGoalAchievementPeriod] --
+CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] (
     [EducationOrganizationId] [BIGINT] NOT NULL,
     [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
     [GraduationSchoolYear] [SMALLINT] NOT NULL,
@@ -13143,7 +13143,7 @@ CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] (
     [BeginDate] [DATE] NOT NULL,
     [EndDate] [DATE] NULL,
     [CreateDate] [DATETIME2] NOT NULL,
-    CONSTRAINT [StudentGraduationPlanGoalAchievementPeriodPeriod_PK] PRIMARY KEY CLUSTERED (
+    CONSTRAINT [StudentGraduationPlanGoalAchievementPeriod_PK] PRIMARY KEY CLUSTERED (
         [EducationOrganizationId] ASC,
         [GraduationPlanTypeDescriptorId] ASC,
         [GraduationSchoolYear] ASC,
@@ -13154,7 +13154,7 @@ CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] (
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] ADD CONSTRAINT [StudentGraduationPlanGoalAchievementPeriodPeriod_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] ADD CONSTRAINT [StudentGraduationPlanGoalAchievementPeriod_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
 GO
 
 -- Table [edfi].[StudentGraduationPlanMeeting] --

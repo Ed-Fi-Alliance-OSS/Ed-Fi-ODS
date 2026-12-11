@@ -9235,7 +9235,7 @@ REFERENCES [edfi].[StudentGraduationPlan] ([EducationOrganizationId], [Graduatio
 ON DELETE CASCADE
 GO
 
-ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanGoalAchievementPeriodPeriod_StudentGraduationPlanGoal] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [GoalIdentifier])
+ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [GoalIdentifier])
 REFERENCES [edfi].[StudentGraduationPlanGoal] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [GoalIdentifier])
 ON DELETE CASCADE
 GO

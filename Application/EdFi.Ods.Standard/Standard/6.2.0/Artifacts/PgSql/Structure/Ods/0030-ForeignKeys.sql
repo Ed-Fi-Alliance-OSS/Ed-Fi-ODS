@@ -8498,7 +8498,7 @@ REFERENCES edfi.StudentGraduationPlan (EducationOrganizationId, GraduationPlanTy
 ON DELETE CASCADE
 ;
 
-ALTER TABLE edfi.StudentGraduationPlanGoalAchievementPeriodPeriod ADD CONSTRAINT FK_02af24_StudentGraduationPlanGoal FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
+ALTER TABLE edfi.StudentGraduationPlanGoalAchievementPeriod ADD CONSTRAINT FK_dfeb41_StudentGraduationPlanGoal FOREIGN KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
 REFERENCES edfi.StudentGraduationPlanGoal (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
 ON DELETE CASCADE
 ;

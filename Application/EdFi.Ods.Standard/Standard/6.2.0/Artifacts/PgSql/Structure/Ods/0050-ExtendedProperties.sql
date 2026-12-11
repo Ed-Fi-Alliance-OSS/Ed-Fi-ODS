@@ -5658,17 +5658,17 @@ COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GoalIdentifier IS 'Identifier f
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.GoalDetails IS 'The goal statement (e.g., Veterinarian).';
 COMMENT ON COLUMN edfi.StudentGraduationPlanGoal.PlanGoalTypeDescriptorId IS 'Career, academic, or post-secondary goal.';
 
--- Extended Properties [edfi].[StudentGraduationPlanGoalAchievementPeriodPeriod] --
-COMMENT ON TABLE edfi.StudentGraduationPlanGoalAchievementPeriodPeriod IS 'The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EducationOrganizationId IS 'The identifier assigned to an education organization.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.SchoolYear IS 'The school year in which the plan is active.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.BeginDate IS 'The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
-COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriodPeriod.EndDate IS 'The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+-- Extended Properties [edfi].[StudentGraduationPlanGoalAchievementPeriod] --
+COMMENT ON TABLE edfi.StudentGraduationPlanGoalAchievementPeriod IS 'The time period for which the goal is applicable or effective, with BeginDate (required) and EndDate (optional).';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.EducationOrganizationId IS 'The identifier assigned to an education organization.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.GraduationPlanTypeDescriptorId IS 'The type of academic plan the student is following for graduation.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.GraduationSchoolYear IS 'The school year the student is expected to graduate.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.PlanBeginDate IS 'Date the plan becomes active or is identified. Distinguishes revisions within the same school year. When a plan is amended, the amended plan is a new record with a new PlanBeginDate. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.SchoolYear IS 'The school year in which the plan is active.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.StudentUSI IS 'A unique alphanumeric code assigned to a student.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.GoalIdentifier IS 'Identifier for the goal within the plan. Allows more than one goal of the same type.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.BeginDate IS 'The month, day, and year for the start of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
+COMMENT ON COLUMN edfi.StudentGraduationPlanGoalAchievementPeriod.EndDate IS 'The month, day, and year for the end of the period.  Note: Date interpretation may vary. Ed-Fi recommends inclusive dates, but states may define dates as inclusive or exclusive. For calculations, align with local guidelines.';
 
 -- Extended Properties [edfi].[StudentGraduationPlanMeeting] --
 COMMENT ON TABLE edfi.StudentGraduationPlanMeeting IS 'Meetings about the plan.';
