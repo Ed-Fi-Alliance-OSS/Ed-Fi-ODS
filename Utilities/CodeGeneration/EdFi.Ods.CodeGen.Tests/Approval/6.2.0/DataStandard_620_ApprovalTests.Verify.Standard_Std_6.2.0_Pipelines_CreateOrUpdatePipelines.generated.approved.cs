@@ -413,6 +413,12 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     }
 
     [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.ChoiceStatusDescriptor.EdFi.ChoiceStatusDescriptor, Entities.NHibernate.ChoiceStatusDescriptorAggregate.EdFi.ChoiceStatusDescriptor>
+    {
+        public ChoiceStatusDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
     public class CitizenshipStatusDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.CitizenshipStatusDescriptor.EdFi.CitizenshipStatusDescriptor, Entities.NHibernate.CitizenshipStatusDescriptorAggregate.EdFi.CitizenshipStatusDescriptor>
     {
         public CitizenshipStatusDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
@@ -1475,6 +1481,12 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     }
 
     [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.MeetingTypeDescriptor.EdFi.MeetingTypeDescriptor, Entities.NHibernate.MeetingTypeDescriptorAggregate.EdFi.MeetingTypeDescriptor>
+    {
+        public MeetingTypeDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
     public class MethodCreditEarnedDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.MethodCreditEarnedDescriptor.EdFi.MethodCreditEarnedDescriptor, Entities.NHibernate.MethodCreditEarnedDescriptorAggregate.EdFi.MethodCreditEarnedDescriptor>
     {
         public MethodCreditEarnedDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
@@ -1595,9 +1607,21 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     }
 
     [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.ParticipantTypeDescriptor.EdFi.ParticipantTypeDescriptor, Entities.NHibernate.ParticipantTypeDescriptorAggregate.EdFi.ParticipantTypeDescriptor>
+    {
+        public ParticipantTypeDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
     public class ParticipationDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.ParticipationDescriptor.EdFi.ParticipationDescriptor, Entities.NHibernate.ParticipationDescriptorAggregate.EdFi.ParticipationDescriptor>
     {
         public ParticipationDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.ParticipationMethodDescriptor.EdFi.ParticipationMethodDescriptor, Entities.NHibernate.ParticipationMethodDescriptorAggregate.EdFi.ParticipationMethodDescriptor>
+    {
+        public ParticipationMethodDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
     }
 
     [ExcludeFromCodeCoverage]
@@ -1688,6 +1712,24 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     public class PersonalInformationVerificationDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.PersonalInformationVerificationDescriptor.EdFi.PersonalInformationVerificationDescriptor, Entities.NHibernate.PersonalInformationVerificationDescriptorAggregate.EdFi.PersonalInformationVerificationDescriptor>
     {
         public PersonalInformationVerificationDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.PlanChoiceTypeDescriptor.EdFi.PlanChoiceTypeDescriptor, Entities.NHibernate.PlanChoiceTypeDescriptorAggregate.EdFi.PlanChoiceTypeDescriptor>
+    {
+        public PlanChoiceTypeDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.PlanDesignationDescriptor.EdFi.PlanDesignationDescriptor, Entities.NHibernate.PlanDesignationDescriptorAggregate.EdFi.PlanDesignationDescriptor>
+    {
+        public PlanDesignationDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.PlanGoalTypeDescriptor.EdFi.PlanGoalTypeDescriptor, Entities.NHibernate.PlanGoalTypeDescriptorAggregate.EdFi.PlanGoalTypeDescriptor>
+    {
+        public PlanGoalTypeDescriptorCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
     }
 
     [ExcludeFromCodeCoverage]
@@ -2450,6 +2492,12 @@ namespace EdFi.Ods.Api.Pipelines.EdFi
     public class StudentGradebookEntryCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.StudentGradebookEntry.EdFi.StudentGradebookEntry, Entities.NHibernate.StudentGradebookEntryAggregate.EdFi.StudentGradebookEntry>
     {
         public StudentGradebookEntryCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanCreateOrUpdatePipeline : CreateOrUpdatePipeline<Common.Models.Resources.StudentGraduationPlan.EdFi.StudentGraduationPlan, Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlan>
+    {
+        public StudentGraduationPlanCreateOrUpdatePipeline(IPipelineFactory factory) : base(factory) { }
     }
 
     [ExcludeFromCodeCoverage]

@@ -360,6 +360,14 @@
     ]
   },
   {
+    "resource": "/ed-fi/choiceStatusDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
     "resource": "/ed-fi/citizenshipStatusDescriptors",
     "order": 1,
     "operations": [
@@ -1320,6 +1328,14 @@
     ]
   },
   {
+    "resource": "/ed-fi/meetingTypeDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
     "resource": "/ed-fi/methodCreditEarnedDescriptors",
     "order": 1,
     "operations": [
@@ -1432,7 +1448,23 @@
     ]
   },
   {
+    "resource": "/ed-fi/participantTypeDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
     "resource": "/ed-fi/participationDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
+    "resource": "/ed-fi/participationMethodDescriptors",
     "order": 1,
     "operations": [
       "Create",
@@ -1505,6 +1537,30 @@
   },
   {
     "resource": "/ed-fi/personalInformationVerificationDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
+    "resource": "/ed-fi/planChoiceTypeDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
+    "resource": "/ed-fi/planDesignationDescriptors",
+    "order": 1,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
+    "resource": "/ed-fi/planGoalTypeDescriptors",
     "order": 1,
     "operations": [
       "Create",
@@ -3659,6 +3715,14 @@
   },
   {
     "resource": "/ed-fi/staffSectionAssociations",
+    "order": 19,
+    "operations": [
+      "Create",
+      "Update"
+    ]
+  },
+  {
+    "resource": "/ed-fi/studentGraduationPlans",
     "order": 19,
     "operations": [
       "Create",

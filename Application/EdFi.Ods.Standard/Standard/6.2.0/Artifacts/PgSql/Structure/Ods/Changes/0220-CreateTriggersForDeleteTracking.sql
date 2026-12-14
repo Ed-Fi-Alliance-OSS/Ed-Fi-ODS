@@ -1250,6 +1250,23 @@ CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.chartofaccount
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.chartofaccount_deleted();
 END IF;
 
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.choicestatusdescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.ChoiceStatusDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.ChoiceStatusDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.ChoiceStatusDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'choicestatusdescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.choicestatusdescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.choicestatusdescriptor_deleted();
+END IF;
+
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.citizenshipstatusdescriptor_deleted()
     RETURNS trigger AS
 $BODY$
@@ -4552,6 +4569,23 @@ CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.mediumofinstructiondescriptor
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.mediumofinstructiondescriptor_deleted();
 END IF;
 
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.meetingtypedescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.MeetingTypeDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.MeetingTypeDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.MeetingTypeDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'meetingtypedescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.meetingtypedescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.meetingtypedescriptor_deleted();
+END IF;
+
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.methodcreditearneddescriptor_deleted()
     RETURNS trigger AS
 $BODY$
@@ -4894,6 +4928,23 @@ CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.othernametypedescriptor
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.othernametypedescriptor_deleted();
 END IF;
 
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.participanttypedescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.ParticipantTypeDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.ParticipantTypeDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.ParticipantTypeDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'participanttypedescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.participanttypedescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.participanttypedescriptor_deleted();
+END IF;
+
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.participationdescriptor_deleted()
     RETURNS trigger AS
 $BODY$
@@ -4909,6 +4960,23 @@ $BODY$ LANGUAGE plpgsql;
 IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'participationdescriptor') THEN
 CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.participationdescriptor 
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.participationdescriptor_deleted();
+END IF;
+
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.participationmethoddescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.ParticipationMethodDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.ParticipationMethodDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.ParticipationMethodDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'participationmethoddescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.participationmethoddescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.participationmethoddescriptor_deleted();
 END IF;
 
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.participationstatusdescriptor_deleted()
@@ -5213,6 +5281,57 @@ $BODY$ LANGUAGE plpgsql;
 IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'personalinformationverificationdescriptor') THEN
 CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.personalinformationverificationdescriptor 
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.personalinformationverificationdescriptor_deleted();
+END IF;
+
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.planchoicetypedescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.PlanChoiceTypeDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.PlanChoiceTypeDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.PlanChoiceTypeDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'planchoicetypedescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.planchoicetypedescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.planchoicetypedescriptor_deleted();
+END IF;
+
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.plandesignationdescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.PlanDesignationDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.PlanDesignationDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.PlanDesignationDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'plandesignationdescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.plandesignationdescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.plandesignationdescriptor_deleted();
+END IF;
+
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.plangoaltypedescriptor_deleted()
+    RETURNS trigger AS
+$BODY$
+BEGIN
+    INSERT INTO tracked_changes_edfi.descriptor(olddescriptorid, oldcodevalue, oldnamespace, id, discriminator, changeversion)
+    SELECT OLD.PlanGoalTypeDescriptorId, b.codevalue, b.namespace, b.id, 'edfi.PlanGoalTypeDescriptor', nextval('changes.ChangeVersionSequence')
+    FROM edfi.descriptor b WHERE old.PlanGoalTypeDescriptorId = b.descriptorid ;
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'plangoaltypedescriptor') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.plangoaltypedescriptor 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.plangoaltypedescriptor_deleted();
 END IF;
 
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.platformtypedescriptor_deleted()
@@ -7710,6 +7829,33 @@ $BODY$ LANGUAGE plpgsql;
 IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'studentgradebookentry') THEN
 CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.studentgradebookentry 
     FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.studentgradebookentry_deleted();
+END IF;
+
+CREATE OR REPLACE FUNCTION tracked_changes_edfi.studentgraduationplan_deleted()
+    RETURNS trigger AS
+$BODY$
+DECLARE
+    dj0 edfi.descriptor%ROWTYPE;
+    dj1 edfi.student%ROWTYPE;
+BEGIN
+    SELECT INTO dj0 * FROM edfi.descriptor j0 WHERE descriptorid = old.graduationplantypedescriptorid;
+
+    SELECT INTO dj1 * FROM edfi.student j1 WHERE studentusi = old.studentusi;
+
+    INSERT INTO tracked_changes_edfi.studentgraduationplan(
+        oldeducationorganizationid, oldgraduationplantypedescriptorid, oldgraduationplantypedescriptornamespace, oldgraduationplantypedescriptorcodevalue, oldgraduationschoolyear, oldplanbegindate, oldschoolyear, oldstudentusi, oldstudentuniqueid,
+        id, discriminator, changeversion)
+    VALUES (
+        OLD.educationorganizationid, OLD.graduationplantypedescriptorid, dj0.namespace, dj0.codevalue, OLD.graduationschoolyear, OLD.planbegindate, OLD.schoolyear, OLD.studentusi, dj1.studentuniqueid, 
+        OLD.id, OLD.discriminator, nextval('changes.changeversionsequence'));
+
+    RETURN NULL;
+END;
+$BODY$ LANGUAGE plpgsql;
+
+IF NOT EXISTS(SELECT 1 FROM information_schema.triggers WHERE trigger_name = 'trackdeletes' AND event_object_schema = 'edfi' AND event_object_table = 'studentgraduationplan') THEN
+CREATE TRIGGER TrackDeletes AFTER DELETE ON edfi.studentgraduationplan 
+    FOR EACH ROW EXECUTE PROCEDURE tracked_changes_edfi.studentgraduationplan_deleted();
 END IF;
 
 CREATE OR REPLACE FUNCTION tracked_changes_edfi.studenthealth_deleted()

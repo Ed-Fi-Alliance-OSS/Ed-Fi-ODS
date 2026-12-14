@@ -1938,6 +1938,11 @@ CREATE NONCLUSTERED INDEX [FK_ChartOfAccountReportingTag_ReportingTagDescriptor]
 ON [edfi].[ChartOfAccountReportingTag] ([ReportingTagDescriptorId] ASC)
 GO
 
+ALTER TABLE [edfi].[ChoiceStatusDescriptor] WITH CHECK ADD CONSTRAINT [FK_ChoiceStatusDescriptor_Descriptor] FOREIGN KEY ([ChoiceStatusDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
 ALTER TABLE [edfi].[CitizenshipStatusDescriptor] WITH CHECK ADD CONSTRAINT [FK_CitizenshipStatusDescriptor_Descriptor] FOREIGN KEY ([CitizenshipStatusDescriptorId])
 REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
@@ -5277,6 +5282,11 @@ REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
 GO
 
+ALTER TABLE [edfi].[MeetingTypeDescriptor] WITH CHECK ADD CONSTRAINT [FK_MeetingTypeDescriptor_Descriptor] FOREIGN KEY ([MeetingTypeDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
 ALTER TABLE [edfi].[MethodCreditEarnedDescriptor] WITH CHECK ADD CONSTRAINT [FK_MethodCreditEarnedDescriptor_Descriptor] FOREIGN KEY ([MethodCreditEarnedDescriptorId])
 REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
@@ -5617,7 +5627,17 @@ REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
 GO
 
+ALTER TABLE [edfi].[ParticipantTypeDescriptor] WITH CHECK ADD CONSTRAINT [FK_ParticipantTypeDescriptor_Descriptor] FOREIGN KEY ([ParticipantTypeDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
 ALTER TABLE [edfi].[ParticipationDescriptor] WITH CHECK ADD CONSTRAINT [FK_ParticipationDescriptor_Descriptor] FOREIGN KEY ([ParticipationDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[ParticipationMethodDescriptor] WITH CHECK ADD CONSTRAINT [FK_ParticipationMethodDescriptor_Descriptor] FOREIGN KEY ([ParticipationMethodDescriptorId])
 REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
 GO
@@ -5845,6 +5865,21 @@ ON [edfi].[Person] ([SourceSystemDescriptorId] ASC)
 GO
 
 ALTER TABLE [edfi].[PersonalInformationVerificationDescriptor] WITH CHECK ADD CONSTRAINT [FK_PersonalInformationVerificationDescriptor_Descriptor] FOREIGN KEY ([PersonalInformationVerificationDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[PlanChoiceTypeDescriptor] WITH CHECK ADD CONSTRAINT [FK_PlanChoiceTypeDescriptor_Descriptor] FOREIGN KEY ([PlanChoiceTypeDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[PlanDesignationDescriptor] WITH CHECK ADD CONSTRAINT [FK_PlanDesignationDescriptor_Descriptor] FOREIGN KEY ([PlanDesignationDescriptorId])
+REFERENCES [edfi].[Descriptor] ([DescriptorId])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[PlanGoalTypeDescriptor] WITH CHECK ADD CONSTRAINT [FK_PlanGoalTypeDescriptor_Descriptor] FOREIGN KEY ([PlanGoalTypeDescriptorId])
 REFERENCES [edfi].[Descriptor] ([DescriptorId])
 ON DELETE CASCADE
 GO
@@ -9136,6 +9171,123 @@ GO
 
 CREATE NONCLUSTERED INDEX [FK_StudentGradebookEntry_SubmissionStatusDescriptor]
 ON [edfi].[StudentGradebookEntry] ([SubmissionStatusDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlan] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlan_GraduationPlan] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear])
+REFERENCES [edfi].[GraduationPlan] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlan_GraduationPlan]
+ON [edfi].[StudentGraduationPlan] ([EducationOrganizationId] ASC, [GraduationPlanTypeDescriptorId] ASC, [GraduationSchoolYear] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlan] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlan_PlanDesignationDescriptor] FOREIGN KEY ([PlanDesignationDescriptorId])
+REFERENCES [edfi].[PlanDesignationDescriptor] ([PlanDesignationDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlan_PlanDesignationDescriptor]
+ON [edfi].[StudentGraduationPlan] ([PlanDesignationDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlan] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlan_SchoolYearType] FOREIGN KEY ([SchoolYear])
+REFERENCES [edfi].[SchoolYearType] ([SchoolYear])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlan_SchoolYearType]
+ON [edfi].[StudentGraduationPlan] ([SchoolYear] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlan] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlan_Student] FOREIGN KEY ([StudentUSI])
+REFERENCES [edfi].[Student] ([StudentUSI])
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanChoice] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanChoice_ChoiceStatusDescriptor] FOREIGN KEY ([ChoiceStatusDescriptorId])
+REFERENCES [edfi].[ChoiceStatusDescriptor] ([ChoiceStatusDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanChoice_ChoiceStatusDescriptor]
+ON [edfi].[StudentGraduationPlanChoice] ([ChoiceStatusDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanChoice] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanChoice_PlanChoiceTypeDescriptor] FOREIGN KEY ([PlanChoiceTypeDescriptorId])
+REFERENCES [edfi].[PlanChoiceTypeDescriptor] ([PlanChoiceTypeDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanChoice_PlanChoiceTypeDescriptor]
+ON [edfi].[StudentGraduationPlanChoice] ([PlanChoiceTypeDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanChoice] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanChoice_StudentGraduationPlan] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+REFERENCES [edfi].[StudentGraduationPlan] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanGoal] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanGoal_PlanGoalTypeDescriptor] FOREIGN KEY ([PlanGoalTypeDescriptorId])
+REFERENCES [edfi].[PlanGoalTypeDescriptor] ([PlanGoalTypeDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanGoal_PlanGoalTypeDescriptor]
+ON [edfi].[StudentGraduationPlanGoal] ([PlanGoalTypeDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanGoal] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanGoal_StudentGraduationPlan] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+REFERENCES [edfi].[StudentGraduationPlan] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanGoalAchievementPeriod_StudentGraduationPlanGoal] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [GoalIdentifier])
+REFERENCES [edfi].[StudentGraduationPlanGoal] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [GoalIdentifier])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeeting] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeeting_MeetingTypeDescriptor] FOREIGN KEY ([MeetingTypeDescriptorId])
+REFERENCES [edfi].[MeetingTypeDescriptor] ([MeetingTypeDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanMeeting_MeetingTypeDescriptor]
+ON [edfi].[StudentGraduationPlanMeeting] ([MeetingTypeDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeeting] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeeting_StudentGraduationPlan] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+REFERENCES [edfi].[StudentGraduationPlan] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI])
+ON DELETE CASCADE
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeetingParticipant_Contact] FOREIGN KEY ([ContactUSI])
+REFERENCES [edfi].[Contact] ([ContactUSI])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanMeetingParticipant_Contact]
+ON [edfi].[StudentGraduationPlanMeetingParticipant] ([ContactUSI] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeetingParticipant_ParticipantTypeDescriptor] FOREIGN KEY ([ParticipantTypeDescriptorId])
+REFERENCES [edfi].[ParticipantTypeDescriptor] ([ParticipantTypeDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanMeetingParticipant_ParticipantTypeDescriptor]
+ON [edfi].[StudentGraduationPlanMeetingParticipant] ([ParticipantTypeDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeetingParticipant_ParticipationMethodDescriptor] FOREIGN KEY ([ParticipationMethodDescriptorId])
+REFERENCES [edfi].[ParticipationMethodDescriptor] ([ParticipationMethodDescriptorId])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanMeetingParticipant_ParticipationMethodDescriptor]
+ON [edfi].[StudentGraduationPlanMeetingParticipant] ([ParticipationMethodDescriptorId] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeetingParticipant_Staff] FOREIGN KEY ([StaffUSI])
+REFERENCES [edfi].[Staff] ([StaffUSI])
+GO
+
+CREATE NONCLUSTERED INDEX [FK_StudentGraduationPlanMeetingParticipant_Staff]
+ON [edfi].[StudentGraduationPlanMeetingParticipant] ([StaffUSI] ASC)
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] WITH CHECK ADD CONSTRAINT [FK_StudentGraduationPlanMeetingParticipant_StudentGraduationPlanMeeting] FOREIGN KEY ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [MeetingDate], [MeetingTypeDescriptorId])
+REFERENCES [edfi].[StudentGraduationPlanMeeting] ([EducationOrganizationId], [GraduationPlanTypeDescriptorId], [GraduationSchoolYear], [PlanBeginDate], [SchoolYear], [StudentUSI], [MeetingDate], [MeetingTypeDescriptorId])
+ON DELETE CASCADE
 GO
 
 ALTER TABLE [edfi].[StudentHealth] WITH CHECK ADD CONSTRAINT [FK_StudentHealth_EducationOrganization] FOREIGN KEY ([EducationOrganizationId])

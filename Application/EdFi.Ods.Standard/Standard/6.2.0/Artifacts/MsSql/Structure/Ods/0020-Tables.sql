@@ -2460,6 +2460,15 @@ GO
 ALTER TABLE [edfi].[ChartOfAccountReportingTag] ADD CONSTRAINT [ChartOfAccountReportingTag_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
 GO
 
+-- Table [edfi].[ChoiceStatusDescriptor] --
+CREATE TABLE [edfi].[ChoiceStatusDescriptor] (
+    [ChoiceStatusDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [ChoiceStatusDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [ChoiceStatusDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
 -- Table [edfi].[CitizenshipStatusDescriptor] --
 CREATE TABLE [edfi].[CitizenshipStatusDescriptor] (
     [CitizenshipStatusDescriptorId] [INT] NOT NULL,
@@ -7486,6 +7495,15 @@ CREATE TABLE [edfi].[MediumOfInstructionDescriptor] (
 ) ON [PRIMARY]
 GO
 
+-- Table [edfi].[MeetingTypeDescriptor] --
+CREATE TABLE [edfi].[MeetingTypeDescriptor] (
+    [MeetingTypeDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [MeetingTypeDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [MeetingTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
 -- Table [edfi].[MethodCreditEarnedDescriptor] --
 CREATE TABLE [edfi].[MethodCreditEarnedDescriptor] (
     [MethodCreditEarnedDescriptorId] [INT] NOT NULL,
@@ -7923,11 +7941,29 @@ CREATE TABLE [edfi].[OtherNameTypeDescriptor] (
 ) ON [PRIMARY]
 GO
 
+-- Table [edfi].[ParticipantTypeDescriptor] --
+CREATE TABLE [edfi].[ParticipantTypeDescriptor] (
+    [ParticipantTypeDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [ParticipantTypeDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [ParticipantTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
 -- Table [edfi].[ParticipationDescriptor] --
 CREATE TABLE [edfi].[ParticipationDescriptor] (
     [ParticipationDescriptorId] [INT] NOT NULL,
     CONSTRAINT [ParticipationDescriptor_PK] PRIMARY KEY CLUSTERED (
         [ParticipationDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+-- Table [edfi].[ParticipationMethodDescriptor] --
+CREATE TABLE [edfi].[ParticipationMethodDescriptor] (
+    [ParticipationMethodDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [ParticipationMethodDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [ParticipationMethodDescriptorId] ASC
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
@@ -8338,6 +8374,33 @@ CREATE TABLE [edfi].[PersonalInformationVerificationDescriptor] (
     [PersonalInformationVerificationDescriptorId] [INT] NOT NULL,
     CONSTRAINT [PersonalInformationVerificationDescriptor_PK] PRIMARY KEY CLUSTERED (
         [PersonalInformationVerificationDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+-- Table [edfi].[PlanChoiceTypeDescriptor] --
+CREATE TABLE [edfi].[PlanChoiceTypeDescriptor] (
+    [PlanChoiceTypeDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [PlanChoiceTypeDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [PlanChoiceTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+-- Table [edfi].[PlanDesignationDescriptor] --
+CREATE TABLE [edfi].[PlanDesignationDescriptor] (
+    [PlanDesignationDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [PlanDesignationDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [PlanDesignationDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+
+-- Table [edfi].[PlanGoalTypeDescriptor] --
+CREATE TABLE [edfi].[PlanGoalTypeDescriptor] (
+    [PlanGoalTypeDescriptorId] [INT] NOT NULL,
+    CONSTRAINT [PlanGoalTypeDescriptor_PK] PRIMARY KEY CLUSTERED (
+        [PlanGoalTypeDescriptorId] ASC
     ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
@@ -12979,6 +13042,177 @@ GO
 ALTER TABLE [edfi].[StudentGradebookEntry] ADD CONSTRAINT [StudentGradebookEntry_DF_Id] DEFAULT (newid()) FOR [Id]
 GO
 ALTER TABLE [edfi].[StudentGradebookEntry] ADD CONSTRAINT [StudentGradebookEntry_DF_LastModifiedDate] DEFAULT (getutcdate()) FOR [LastModifiedDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlan] --
+CREATE TABLE [edfi].[StudentGraduationPlan] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [FinalizedDate] [DATE] NULL,
+    [PlanDesignationDescriptorId] [INT] NOT NULL,
+    [PlanEndDate] [DATE] NULL,
+    [PlanName] [NVARCHAR](120) NOT NULL,
+    [PlanNarrative] [NVARCHAR](2048) NULL,
+    [Discriminator] [NVARCHAR](128) NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    [LastModifiedDate] [DATETIME2] NOT NULL,
+    [Id] [UNIQUEIDENTIFIER] NOT NULL,
+    CONSTRAINT [StudentGraduationPlan_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlan] ADD CONSTRAINT [StudentGraduationPlan_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlan] ADD CONSTRAINT [StudentGraduationPlan_DF_Id] DEFAULT (newid()) FOR [Id]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlan] ADD CONSTRAINT [StudentGraduationPlan_DF_LastModifiedDate] DEFAULT (getutcdate()) FOR [LastModifiedDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlanChoice] --
+CREATE TABLE [edfi].[StudentGraduationPlanChoice] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [PlanChoiceName] [NVARCHAR](120) NOT NULL,
+    [PlanChoiceTypeDescriptorId] [INT] NOT NULL,
+    [ChoiceStatusDescriptorId] [INT] NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentGraduationPlanChoice_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC,
+        [PlanChoiceName] ASC,
+        [PlanChoiceTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlanChoice] ADD CONSTRAINT [StudentGraduationPlanChoice_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlanGoal] --
+CREATE TABLE [edfi].[StudentGraduationPlanGoal] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [GoalIdentifier] [NVARCHAR](120) NOT NULL,
+    [GoalDetails] [NVARCHAR](2048) NOT NULL,
+    [PlanGoalTypeDescriptorId] [INT] NOT NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentGraduationPlanGoal_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC,
+        [GoalIdentifier] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlanGoal] ADD CONSTRAINT [StudentGraduationPlanGoal_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlanGoalAchievementPeriod] --
+CREATE TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [GoalIdentifier] [NVARCHAR](120) NOT NULL,
+    [BeginDate] [DATE] NOT NULL,
+    [EndDate] [DATE] NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentGraduationPlanGoalAchievementPeriod_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC,
+        [GoalIdentifier] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlanGoalAchievementPeriod] ADD CONSTRAINT [StudentGraduationPlanGoalAchievementPeriod_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlanMeeting] --
+CREATE TABLE [edfi].[StudentGraduationPlanMeeting] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [MeetingDate] [DATE] NOT NULL,
+    [MeetingTypeDescriptorId] [INT] NOT NULL,
+    [MeetingNarrative] [NVARCHAR](2048) NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentGraduationPlanMeeting_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC,
+        [MeetingDate] ASC,
+        [MeetingTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlanMeeting] ADD CONSTRAINT [StudentGraduationPlanMeeting_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
+GO
+
+-- Table [edfi].[StudentGraduationPlanMeetingParticipant] --
+CREATE TABLE [edfi].[StudentGraduationPlanMeetingParticipant] (
+    [EducationOrganizationId] [BIGINT] NOT NULL,
+    [GraduationPlanTypeDescriptorId] [INT] NOT NULL,
+    [GraduationSchoolYear] [SMALLINT] NOT NULL,
+    [PlanBeginDate] [DATE] NOT NULL,
+    [SchoolYear] [SMALLINT] NOT NULL,
+    [StudentUSI] [INT] NOT NULL,
+    [MeetingDate] [DATE] NOT NULL,
+    [MeetingTypeDescriptorId] [INT] NOT NULL,
+    [ParticipantTypeDescriptorId] [INT] NOT NULL,
+    [ContactUSI] [INT] NULL,
+    [ParticipationMethodDescriptorId] [INT] NULL,
+    [StaffUSI] [INT] NULL,
+    [CreateDate] [DATETIME2] NOT NULL,
+    CONSTRAINT [StudentGraduationPlanMeetingParticipant_PK] PRIMARY KEY CLUSTERED (
+        [EducationOrganizationId] ASC,
+        [GraduationPlanTypeDescriptorId] ASC,
+        [GraduationSchoolYear] ASC,
+        [PlanBeginDate] ASC,
+        [SchoolYear] ASC,
+        [StudentUSI] ASC,
+        [MeetingDate] ASC,
+        [MeetingTypeDescriptorId] ASC,
+        [ParticipantTypeDescriptorId] ASC
+    ) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+) ON [PRIMARY]
+GO
+ALTER TABLE [edfi].[StudentGraduationPlanMeetingParticipant] ADD CONSTRAINT [StudentGraduationPlanMeetingParticipant_DF_CreateDate] DEFAULT (getutcdate()) FOR [CreateDate]
 GO
 
 -- Table [edfi].[StudentHealth] --

@@ -1665,6 +1665,12 @@ CREATE TABLE edfi.ChartOfAccountReportingTag (
 );
 ALTER TABLE edfi.ChartOfAccountReportingTag ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
 
+-- Table edfi.ChoiceStatusDescriptor --
+CREATE TABLE edfi.ChoiceStatusDescriptor (
+    ChoiceStatusDescriptorId INT NOT NULL,
+    CONSTRAINT ChoiceStatusDescriptor_PK PRIMARY KEY (ChoiceStatusDescriptorId)
+);
+
 -- Table edfi.CitizenshipStatusDescriptor --
 CREATE TABLE edfi.CitizenshipStatusDescriptor (
     CitizenshipStatusDescriptorId INT NOT NULL,
@@ -4998,6 +5004,12 @@ CREATE TABLE edfi.MediumOfInstructionDescriptor (
     CONSTRAINT MediumOfInstructionDescriptor_PK PRIMARY KEY (MediumOfInstructionDescriptorId)
 );
 
+-- Table edfi.MeetingTypeDescriptor --
+CREATE TABLE edfi.MeetingTypeDescriptor (
+    MeetingTypeDescriptorId INT NOT NULL,
+    CONSTRAINT MeetingTypeDescriptor_PK PRIMARY KEY (MeetingTypeDescriptorId)
+);
+
 -- Table edfi.MethodCreditEarnedDescriptor --
 CREATE TABLE edfi.MethodCreditEarnedDescriptor (
     MethodCreditEarnedDescriptorId INT NOT NULL,
@@ -5292,10 +5304,22 @@ CREATE TABLE edfi.OtherNameTypeDescriptor (
     CONSTRAINT OtherNameTypeDescriptor_PK PRIMARY KEY (OtherNameTypeDescriptorId)
 );
 
+-- Table edfi.ParticipantTypeDescriptor --
+CREATE TABLE edfi.ParticipantTypeDescriptor (
+    ParticipantTypeDescriptorId INT NOT NULL,
+    CONSTRAINT ParticipantTypeDescriptor_PK PRIMARY KEY (ParticipantTypeDescriptorId)
+);
+
 -- Table edfi.ParticipationDescriptor --
 CREATE TABLE edfi.ParticipationDescriptor (
     ParticipationDescriptorId INT NOT NULL,
     CONSTRAINT ParticipationDescriptor_PK PRIMARY KEY (ParticipationDescriptorId)
+);
+
+-- Table edfi.ParticipationMethodDescriptor --
+CREATE TABLE edfi.ParticipationMethodDescriptor (
+    ParticipationMethodDescriptorId INT NOT NULL,
+    CONSTRAINT ParticipationMethodDescriptor_PK PRIMARY KEY (ParticipationMethodDescriptorId)
 );
 
 -- Table edfi.ParticipationStatusDescriptor --
@@ -5559,6 +5583,24 @@ ALTER TABLE edfi.Person ALTER COLUMN LastModifiedDate SET DEFAULT current_timest
 CREATE TABLE edfi.PersonalInformationVerificationDescriptor (
     PersonalInformationVerificationDescriptorId INT NOT NULL,
     CONSTRAINT PersonalInformationVerificationDescriptor_PK PRIMARY KEY (PersonalInformationVerificationDescriptorId)
+);
+
+-- Table edfi.PlanChoiceTypeDescriptor --
+CREATE TABLE edfi.PlanChoiceTypeDescriptor (
+    PlanChoiceTypeDescriptorId INT NOT NULL,
+    CONSTRAINT PlanChoiceTypeDescriptor_PK PRIMARY KEY (PlanChoiceTypeDescriptorId)
+);
+
+-- Table edfi.PlanDesignationDescriptor --
+CREATE TABLE edfi.PlanDesignationDescriptor (
+    PlanDesignationDescriptorId INT NOT NULL,
+    CONSTRAINT PlanDesignationDescriptor_PK PRIMARY KEY (PlanDesignationDescriptorId)
+);
+
+-- Table edfi.PlanGoalTypeDescriptor --
+CREATE TABLE edfi.PlanGoalTypeDescriptor (
+    PlanGoalTypeDescriptorId INT NOT NULL,
+    CONSTRAINT PlanGoalTypeDescriptor_PK PRIMARY KEY (PlanGoalTypeDescriptorId)
 );
 
 -- Table edfi.PlatformTypeDescriptor --
@@ -8625,6 +8667,112 @@ CREATE TABLE edfi.StudentGradebookEntry (
 ALTER TABLE edfi.StudentGradebookEntry ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
 ALTER TABLE edfi.StudentGradebookEntry ALTER COLUMN Id SET DEFAULT gen_random_uuid();
 ALTER TABLE edfi.StudentGradebookEntry ALTER COLUMN LastModifiedDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlan --
+CREATE TABLE edfi.StudentGraduationPlan (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    FinalizedDate DATE NULL,
+    PlanDesignationDescriptorId INT NOT NULL,
+    PlanEndDate DATE NULL,
+    PlanName VARCHAR(120) NOT NULL,
+    PlanNarrative VARCHAR(2048) NULL,
+    Discriminator VARCHAR(128) NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    LastModifiedDate TIMESTAMP NOT NULL,
+    Id UUID NOT NULL,
+    CONSTRAINT StudentGraduationPlan_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI)
+);
+ALTER TABLE edfi.StudentGraduationPlan ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+ALTER TABLE edfi.StudentGraduationPlan ALTER COLUMN Id SET DEFAULT gen_random_uuid();
+ALTER TABLE edfi.StudentGraduationPlan ALTER COLUMN LastModifiedDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlanChoice --
+CREATE TABLE edfi.StudentGraduationPlanChoice (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    PlanChoiceName VARCHAR(120) NOT NULL,
+    PlanChoiceTypeDescriptorId INT NOT NULL,
+    ChoiceStatusDescriptorId INT NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentGraduationPlanChoice_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, PlanChoiceName, PlanChoiceTypeDescriptorId)
+);
+ALTER TABLE edfi.StudentGraduationPlanChoice ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlanGoal --
+CREATE TABLE edfi.StudentGraduationPlanGoal (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    GoalIdentifier VARCHAR(120) NOT NULL,
+    GoalDetails VARCHAR(2048) NOT NULL,
+    PlanGoalTypeDescriptorId INT NOT NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentGraduationPlanGoal_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
+);
+ALTER TABLE edfi.StudentGraduationPlanGoal ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlanGoalAchievementPeriod --
+CREATE TABLE edfi.StudentGraduationPlanGoalAchievementPeriod (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    GoalIdentifier VARCHAR(120) NOT NULL,
+    BeginDate DATE NOT NULL,
+    EndDate DATE NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentGraduationPlanGoalAchievementPeriod_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, GoalIdentifier)
+);
+ALTER TABLE edfi.StudentGraduationPlanGoalAchievementPeriod ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlanMeeting --
+CREATE TABLE edfi.StudentGraduationPlanMeeting (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    MeetingDate DATE NOT NULL,
+    MeetingTypeDescriptorId INT NOT NULL,
+    MeetingNarrative VARCHAR(2048) NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentGraduationPlanMeeting_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, MeetingDate, MeetingTypeDescriptorId)
+);
+ALTER TABLE edfi.StudentGraduationPlanMeeting ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
+
+-- Table edfi.StudentGraduationPlanMeetingParticipant --
+CREATE TABLE edfi.StudentGraduationPlanMeetingParticipant (
+    EducationOrganizationId BIGINT NOT NULL,
+    GraduationPlanTypeDescriptorId INT NOT NULL,
+    GraduationSchoolYear SMALLINT NOT NULL,
+    PlanBeginDate DATE NOT NULL,
+    SchoolYear SMALLINT NOT NULL,
+    StudentUSI INT NOT NULL,
+    MeetingDate DATE NOT NULL,
+    MeetingTypeDescriptorId INT NOT NULL,
+    ParticipantTypeDescriptorId INT NOT NULL,
+    ContactUSI INT NULL,
+    ParticipationMethodDescriptorId INT NULL,
+    StaffUSI INT NULL,
+    CreateDate TIMESTAMP NOT NULL,
+    CONSTRAINT StudentGraduationPlanMeetingParticipant_PK PRIMARY KEY (EducationOrganizationId, GraduationPlanTypeDescriptorId, GraduationSchoolYear, PlanBeginDate, SchoolYear, StudentUSI, MeetingDate, MeetingTypeDescriptorId, ParticipantTypeDescriptorId)
+);
+ALTER TABLE edfi.StudentGraduationPlanMeetingParticipant ALTER COLUMN CreateDate SET DEFAULT current_timestamp AT TIME ZONE 'UTC';
 
 -- Table edfi.StudentHealth --
 CREATE TABLE edfi.StudentHealth (

@@ -4763,6 +4763,13 @@
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentContactAssociationAggregate.EdFi.StudentContactAssociationQ" />
     </set>
 
+    <set name="StudentGraduationPlanMeetingParticipants" cascade="none" lazy="true">
+      <key>
+        <column name="ContactUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" />
+    </set>
+
     <set name="StudentIEPResponsibleContactAssociations" cascade="none" lazy="true">
       <key>
         <column name="ContactUSI" />
@@ -8020,6 +8027,29 @@
               <column name="CharterStatusDescriptorId" />
             </key>
             <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.SchoolAggregate.EdFi.SchoolQ" />
+          </set>
+
+      </join>
+    </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.ChoiceStatusDescriptorAggregate.EdFi.ChoiceStatusDescriptorQ" lazy="false" discriminator-value="edfi.ChoiceStatusDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="ChoiceStatusDescriptor" >
+          <key>
+            <column name="ChoiceStatusDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="ChoiceStatusDescriptorId" column="ChoiceStatusDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanChoices" cascade="none" lazy="true">
+            <key>
+              <column name="ChoiceStatusDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ" />
           </set>
 
       </join>
@@ -11869,6 +11899,29 @@
 
       </join>
     </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.MeetingTypeDescriptorAggregate.EdFi.MeetingTypeDescriptorQ" lazy="false" discriminator-value="edfi.MeetingTypeDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="MeetingTypeDescriptor" >
+          <key>
+            <column name="MeetingTypeDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="MeetingTypeDescriptorId" column="MeetingTypeDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanMeetings" cascade="none" lazy="true">
+            <key>
+              <column name="MeetingTypeDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingQ" />
+          </set>
+
+      </join>
+    </subclass>
     <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.MethodCreditEarnedDescriptorAggregate.EdFi.MethodCreditEarnedDescriptorQ" lazy="false" discriminator-value="edfi.MethodCreditEarnedDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
       <join table="MethodCreditEarnedDescriptor" >
           <key>
@@ -12219,6 +12272,29 @@
 
       </join>
     </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.ParticipantTypeDescriptorAggregate.EdFi.ParticipantTypeDescriptorQ" lazy="false" discriminator-value="edfi.ParticipantTypeDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="ParticipantTypeDescriptor" >
+          <key>
+            <column name="ParticipantTypeDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="ParticipantTypeDescriptorId" column="ParticipantTypeDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanMeetingParticipants" cascade="none" lazy="true">
+            <key>
+              <column name="ParticipantTypeDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" />
+          </set>
+
+      </join>
+    </subclass>
     <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationDescriptorAggregate.EdFi.ParticipationDescriptorQ" lazy="false" discriminator-value="edfi.ParticipationDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
       <join table="ParticipationDescriptor" >
           <key>
@@ -12238,6 +12314,29 @@
               <column name="ParticipationDescriptorId" />
             </key>
             <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentLanguageInstructionProgramAssociationAggregate.EdFi.StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessmentQ" />
+          </set>
+
+      </join>
+    </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationMethodDescriptorAggregate.EdFi.ParticipationMethodDescriptorQ" lazy="false" discriminator-value="edfi.ParticipationMethodDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="ParticipationMethodDescriptor" >
+          <key>
+            <column name="ParticipationMethodDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="ParticipationMethodDescriptorId" column="ParticipationMethodDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanMeetingParticipants" cascade="none" lazy="true">
+            <key>
+              <column name="ParticipationMethodDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" />
           </set>
 
       </join>
@@ -12543,6 +12642,75 @@
               <column name="PersonalInformationVerificationDescriptorId" />
             </key>
             <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentAggregate.EdFi.StudentPersonalIdentificationDocumentQ" />
+          </set>
+
+      </join>
+    </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.PlanChoiceTypeDescriptorAggregate.EdFi.PlanChoiceTypeDescriptorQ" lazy="false" discriminator-value="edfi.PlanChoiceTypeDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="PlanChoiceTypeDescriptor" >
+          <key>
+            <column name="PlanChoiceTypeDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="PlanChoiceTypeDescriptorId" column="PlanChoiceTypeDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanChoices" cascade="none" lazy="true">
+            <key>
+              <column name="PlanChoiceTypeDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ" />
+          </set>
+
+      </join>
+    </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.PlanDesignationDescriptorAggregate.EdFi.PlanDesignationDescriptorQ" lazy="false" discriminator-value="edfi.PlanDesignationDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="PlanDesignationDescriptor" >
+          <key>
+            <column name="PlanDesignationDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="PlanDesignationDescriptorId" column="PlanDesignationDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlans" cascade="none" lazy="true">
+            <key>
+              <column name="PlanDesignationDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ" />
+          </set>
+
+      </join>
+    </subclass>
+    <subclass name="EdFi.Ods.Entities.NHibernate.QueryModels.PlanGoalTypeDescriptorAggregate.EdFi.PlanGoalTypeDescriptorQ" lazy="false" discriminator-value="edfi.PlanGoalTypeDescriptor" persister="EdFi.Ods.Common.Infrastructure.Persisters.DiscriminatedSubclassWithDynamicComponentEntityPersister, EdFi.Ods.Common">
+      <join table="PlanGoalTypeDescriptor" >
+          <key>
+            <column name="PlanGoalTypeDescriptorId" />
+          </key>
+
+          <!-- PK properties -->
+          <property name="PlanGoalTypeDescriptorId" column="PlanGoalTypeDescriptorId" type="int" not-null="true" insert="false" update="false"/>
+
+          <!-- Properties -->
+
+          <!-- Aggregate references -->
+
+          <!-- Collections -->
+          <set name="StudentGraduationPlanGoals" cascade="none" lazy="true">
+            <key>
+              <column name="PlanGoalTypeDescriptorId" />
+            </key>
+            <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalQ" />
           </set>
 
       </join>
@@ -20310,6 +20478,15 @@
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.PathAggregate.EdFi.PathQ" />
     </set>
 
+    <set name="StudentGraduationPlans" cascade="none" lazy="true">
+      <key>
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ" />
+    </set>
+
     <set name="StudentSchoolAssociationAlternativeGraduationPlans" cascade="none" lazy="true">
       <key>
         <column name="AlternativeEducationOrganizationId" />
@@ -26332,6 +26509,13 @@
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentEducationOrganizationAssociationAggregate.EdFi.StudentEducationOrganizationAssociationCohortYearQ" />
     </set>
 
+    <set name="StudentGraduationPlans" cascade="none" lazy="true">
+      <key>
+        <column name="SchoolYear" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ" />
+    </set>
+
     <set name="StudentLanguageInstructionProgramAssociationEnglishLanguageProficiencyAssessments" cascade="none" lazy="true">
       <key>
         <column name="SchoolYear" />
@@ -27307,6 +27491,13 @@
         <column name="StaffUSI" />
       </key>
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StaffSectionAssociationAggregate.EdFi.StaffSectionAssociationQ" />
+    </set>
+
+    <set name="StudentGraduationPlanMeetingParticipants" cascade="none" lazy="true">
+      <key>
+        <column name="StaffUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" />
     </set>
 
     <set name="StudentIEPServiceDeliveryProviders" cascade="none" lazy="true">
@@ -29292,6 +29483,13 @@
         <column name="StudentUSI" />
       </key>
       <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGradebookEntryAggregate.EdFi.StudentGradebookEntryQ" />
+    </set>
+
+    <set name="StudentGraduationPlans" cascade="none" lazy="true">
+      <key>
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ" />
     </set>
 
     <set name="StudentHealths" cascade="none" lazy="true">
@@ -32545,6 +32743,298 @@
     </many-to-one>
     <many-to-one name="SubmissionStatusDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.SubmissionStatusDescriptorAggregate.EdFi.SubmissionStatusDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
         <column name="SubmissionStatusDescriptorId" />
+    </many-to-one>
+
+    <!-- Collections -->
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanQ" table="StudentGraduationPlan" lazy="false" discriminator-value="null">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="EducationOrganizationId" column="EducationOrganizationId" type="long" />
+      <key-property name="GraduationPlanTypeDescriptorId" column="GraduationPlanTypeDescriptorId" type="int" />
+      <key-property name="GraduationSchoolYear" column="GraduationSchoolYear" type="short" />
+      <key-property name="PlanBeginDate" column="PlanBeginDate" type="date" />
+      <key-property name="SchoolYear" column="SchoolYear" type="short" />
+      <key-property name="StudentUSI" column="StudentUSI" type="int" />
+    </composite-id>
+
+    <!-- Discriminator -->
+    <discriminator column="Discriminator" type="string" />
+
+    <!-- Optimistic locking for aggregate root -->
+    <version name="LastModifiedDate" column="LastModifiedDate" type="UtcDateTime" />
+
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+    <!-- Unique Guid-based identifier for aggregate root -->
+    <property name="Id" column="Id" type="guid" not-null="true" />
+    <property name="AggregateId" column="AggregateId" type="int" not-null="true" insert="false" update="false" />
+
+    <!-- Properties -->
+    <!-- Readonly property to surface the discriminator value -->
+    <property name="Discriminator" column="Discriminator" type="string" insert="false" update="false" />
+    <property name="FinalizedDate" column="FinalizedDate" type="date" />
+    <property name="PlanDesignationDescriptorId" column="PlanDesignationDescriptorId" type="int" not-null="true" />
+    <property name="PlanEndDate" column="PlanEndDate" type="date" />
+    <property name="PlanName" column="PlanName" type="string" length="120" not-null="true" />
+    <property name="PlanNarrative" column="PlanNarrative" type="string" length="2048" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="GraduationPlan" class="EdFi.Ods.Entities.NHibernate.QueryModels.GraduationPlanAggregate.EdFi.GraduationPlanQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+    </many-to-one>
+    <many-to-one name="PlanDesignationDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.PlanDesignationDescriptorAggregate.EdFi.PlanDesignationDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="PlanDesignationDescriptorId" />
+    </many-to-one>
+    <many-to-one name="SchoolYearType" class="EdFi.Ods.Entities.NHibernate.QueryModels.SchoolYearTypeAggregate.EdFi.SchoolYearTypeQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="SchoolYear" />
+    </many-to-one>
+    <many-to-one name="Student" class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentAggregate.EdFi.StudentQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="StudentUSI" />
+    </many-to-one>
+
+    <!-- Collections -->
+    <set name="StudentGraduationPlanChoices" cascade="none" lazy="true">
+      <key>
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ" />
+    </set>
+
+    <set name="StudentGraduationPlanGoals" cascade="none" lazy="true">
+      <key>
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalQ" />
+    </set>
+
+    <set name="StudentGraduationPlanMeetings" cascade="none" lazy="true">
+      <key>
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingQ" />
+    </set>
+
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoiceQ" table="StudentGraduationPlanChoice" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="PlanChoiceName" column="PlanChoiceName" type="string" length="120" />
+      <key-property name="PlanChoiceTypeDescriptorId" column="PlanChoiceTypeDescriptorId" type="int" />
+      <key-many-to-one name="StudentGraduationPlan">
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+    <property name="ChoiceStatusDescriptorId" column="ChoiceStatusDescriptorId" type="int" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="ChoiceStatusDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.ChoiceStatusDescriptorAggregate.EdFi.ChoiceStatusDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ChoiceStatusDescriptorId" />
+    </many-to-one>
+    <many-to-one name="PlanChoiceTypeDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.PlanChoiceTypeDescriptorAggregate.EdFi.PlanChoiceTypeDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="PlanChoiceTypeDescriptorId" />
+    </many-to-one>
+
+    <!-- Collections -->
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalQ" table="StudentGraduationPlanGoal" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="GoalIdentifier" column="GoalIdentifier" type="string" length="120" />
+      <key-many-to-one name="StudentGraduationPlan">
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+    <property name="GoalDetails" column="GoalDetails" type="string" length="2048" not-null="true" />
+    <property name="PlanGoalTypeDescriptorId" column="PlanGoalTypeDescriptorId" type="int" not-null="true" />
+
+    <!-- One-to-one child mappings -->
+    <one-to-one name="StudentGraduationPlanGoalAchievementPeriod" class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodQ" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="PlanGoalTypeDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.PlanGoalTypeDescriptorAggregate.EdFi.PlanGoalTypeDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="PlanGoalTypeDescriptorId" />
+    </many-to-one>
+
+    <!-- Collections -->
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriodQ" table="StudentGraduationPlanGoalAchievementPeriod" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-many-to-one name="StudentGraduationPlanGoal">
+        <column name="GoalIdentifier" />
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+    <property name="BeginDate" column="BeginDate" type="date" not-null="true" />
+    <property name="EndDate" column="EndDate" type="date" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+
+    <!-- Collections -->
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingQ" table="StudentGraduationPlanMeeting" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="MeetingDate" column="MeetingDate" type="date" />
+      <key-property name="MeetingTypeDescriptorId" column="MeetingTypeDescriptorId" type="int" />
+      <key-many-to-one name="StudentGraduationPlan">
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+    <property name="MeetingNarrative" column="MeetingNarrative" type="string" length="2048" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="MeetingTypeDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.MeetingTypeDescriptorAggregate.EdFi.MeetingTypeDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="MeetingTypeDescriptorId" />
+    </many-to-one>
+
+    <!-- Collections -->
+    <set name="StudentGraduationPlanMeetingParticipants" cascade="none" lazy="true">
+      <key>
+        <column name="MeetingDate" />
+        <column name="MeetingTypeDescriptorId" />
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key>
+      <one-to-many class="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" />
+    </set>
+
+</class>
+
+
+
+  <!-- Class definition -->
+  <class name="EdFi.Ods.Entities.NHibernate.QueryModels.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipantQ" table="StudentGraduationPlanMeetingParticipant" lazy="false">
+    <!-- Composite primary key -->
+    <composite-id>
+      <key-property name="ParticipantTypeDescriptorId" column="ParticipantTypeDescriptorId" type="int" />
+      <key-many-to-one name="StudentGraduationPlanMeeting">
+        <column name="MeetingDate" />
+        <column name="MeetingTypeDescriptorId" />
+        <column name="EducationOrganizationId" />
+        <column name="GraduationPlanTypeDescriptorId" />
+        <column name="GraduationSchoolYear" />
+        <column name="PlanBeginDate" />
+        <column name="SchoolYear" />
+        <column name="StudentUSI" />
+      </key-many-to-one>
+    </composite-id>
+    <!-- Transient state detection -->
+    <property name="CreateDate" column="CreateDate" type="UtcDateTime" not-null="true" />
+
+
+    <!-- Properties -->
+    <property name="ContactUSI" column="ContactUSI" type="int" />
+    <property name="ParticipationMethodDescriptorId" column="ParticipationMethodDescriptorId" type="int" />
+    <property name="StaffUSI" column="StaffUSI" type="int" />
+
+    <!-- Aggregate references -->
+
+    <!-- Back references -->
+    <many-to-one name="Contact" class="EdFi.Ods.Entities.NHibernate.QueryModels.ContactAggregate.EdFi.ContactQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ContactUSI" />
+    </many-to-one>
+    <many-to-one name="ParticipantTypeDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.ParticipantTypeDescriptorAggregate.EdFi.ParticipantTypeDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ParticipantTypeDescriptorId" />
+    </many-to-one>
+    <many-to-one name="ParticipationMethodDescriptor" class="EdFi.Ods.Entities.NHibernate.QueryModels.ParticipationMethodDescriptorAggregate.EdFi.ParticipationMethodDescriptorQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="ParticipationMethodDescriptorId" />
+    </many-to-one>
+    <many-to-one name="Staff" class="EdFi.Ods.Entities.NHibernate.QueryModels.StaffAggregate.EdFi.StaffQ" fetch="join" insert="false" update="false" cascade="none" lazy="proxy">
+        <column name="StaffUSI" />
     </many-to-one>
 
     <!-- Collections -->

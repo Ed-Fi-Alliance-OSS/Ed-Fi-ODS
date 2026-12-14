@@ -57106,6 +57106,188 @@ namespace EdFi.Ods.Entities.NHibernate.ChartOfAccountAggregate.EdFi
         }
     }
 }
+// Aggregate: ChoiceStatusDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.ChoiceStatusDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.ChoiceStatusDescriptor table of the ChoiceStatusDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class ChoiceStatusDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IChoiceStatusDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int ChoiceStatusDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ChoiceStatusDescriptorId", ChoiceStatusDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IChoiceStatusDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IChoiceStatusDescriptor) target, null);
+        }
+
+    }
+}
 // Aggregate: CitizenshipStatusDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.CitizenshipStatusDescriptorAggregate.EdFi
@@ -158455,6 +158637,188 @@ namespace EdFi.Ods.Entities.NHibernate.MediumOfInstructionDescriptorAggregate.Ed
 
     }
 }
+// Aggregate: MeetingTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.MeetingTypeDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.MeetingTypeDescriptor table of the MeetingTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class MeetingTypeDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IMeetingTypeDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int MeetingTypeDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("MeetingTypeDescriptorId", MeetingTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IMeetingTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IMeetingTypeDescriptor) target, null);
+        }
+
+    }
+}
 // Aggregate: MethodCreditEarnedDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.MethodCreditEarnedDescriptorAggregate.EdFi
@@ -167853,6 +168217,188 @@ namespace EdFi.Ods.Entities.NHibernate.OtherNameTypeDescriptorAggregate.EdFi
 
     }
 }
+// Aggregate: ParticipantTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.ParticipantTypeDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.ParticipantTypeDescriptor table of the ParticipantTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class ParticipantTypeDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IParticipantTypeDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int ParticipantTypeDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ParticipantTypeDescriptorId", ParticipantTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IParticipantTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IParticipantTypeDescriptor) target, null);
+        }
+
+    }
+}
 // Aggregate: ParticipationDescriptor
 
 namespace EdFi.Ods.Entities.NHibernate.ParticipationDescriptorAggregate.EdFi
@@ -168031,6 +168577,188 @@ namespace EdFi.Ods.Entities.NHibernate.ParticipationDescriptorAggregate.EdFi
         void IMappable.Map(object target)
         {
             this.MapTo((Entities.Common.EdFi.IParticipationDescriptor) target, null);
+        }
+
+    }
+}
+// Aggregate: ParticipationMethodDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.ParticipationMethodDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.ParticipationMethodDescriptor table of the ParticipationMethodDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class ParticipationMethodDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IParticipationMethodDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int ParticipationMethodDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ParticipationMethodDescriptorId", ParticipationMethodDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IParticipationMethodDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IParticipationMethodDescriptor) target, null);
         }
 
     }
@@ -176225,6 +176953,552 @@ namespace EdFi.Ods.Entities.NHibernate.PersonalInformationVerificationDescriptor
         void IMappable.Map(object target)
         {
             this.MapTo((Entities.Common.EdFi.IPersonalInformationVerificationDescriptor) target, null);
+        }
+
+    }
+}
+// Aggregate: PlanChoiceTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.PlanChoiceTypeDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.PlanChoiceTypeDescriptor table of the PlanChoiceTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class PlanChoiceTypeDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IPlanChoiceTypeDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int PlanChoiceTypeDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("PlanChoiceTypeDescriptorId", PlanChoiceTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IPlanChoiceTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IPlanChoiceTypeDescriptor) target, null);
+        }
+
+    }
+}
+// Aggregate: PlanDesignationDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.PlanDesignationDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.PlanDesignationDescriptor table of the PlanDesignationDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class PlanDesignationDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IPlanDesignationDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int PlanDesignationDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("PlanDesignationDescriptorId", PlanDesignationDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IPlanDesignationDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IPlanDesignationDescriptor) target, null);
+        }
+
+    }
+}
+// Aggregate: PlanGoalTypeDescriptor
+
+namespace EdFi.Ods.Entities.NHibernate.PlanGoalTypeDescriptorAggregate.EdFi
+{
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.PlanGoalTypeDescriptor table of the PlanGoalTypeDescriptor aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class PlanGoalTypeDescriptor : DescriptorAggregate.EdFi.Descriptor,
+        Entities.Common.EdFi.IPlanGoalTypeDescriptor, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IEdFiDescriptor
+    {
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [IgnoreMember]
+        public virtual int PlanGoalTypeDescriptorId 
+        {
+            get { return base.DescriptorId; }
+            set { base.DescriptorId = value; }
+        }
+        
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        string IDescriptor.CodeValue
+        {
+            get { return CodeValue; }
+            set { CodeValue = value; }
+        }
+        string IDescriptor.Description
+        {
+            get { return Description; }
+            set { Description = value; }
+        }
+        DateTime? IDescriptor.EffectiveBeginDate
+        {
+            get { return EffectiveBeginDate; }
+            set { EffectiveBeginDate = value; }
+        }
+        DateTime? IDescriptor.EffectiveEndDate
+        {
+            get { return EffectiveEndDate; }
+            set { EffectiveEndDate = value; }
+        }
+        string IDescriptor.Namespace
+        {
+            get { return Namespace; }
+            set { Namespace = value; }
+        }
+        string IDescriptor.ShortDescription
+        {
+            get { return ShortDescription; }
+            set { ShortDescription = value; }
+        }
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("PlanGoalTypeDescriptorId", PlanGoalTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IPlanGoalTypeDescriptor)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IPlanGoalTypeDescriptor) target, null);
         }
 
     }
@@ -276573,6 +277847,3109 @@ namespace EdFi.Ods.Entities.NHibernate.StudentGradebookEntryAggregate.EdFi
             this.MapTo((Entities.Common.EdFi.IStudentGradebookEntry) target, null);
         }
 
+    }
+}
+// Aggregate: StudentGraduationPlan
+
+namespace EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi
+{
+    /// <summary>
+    /// Represents a read-only reference to the <see cref="StudentGraduationPlan"/> entity.
+    /// </summary>
+    [MessagePackObject]
+    public class StudentGraduationPlanReferenceData : IEntityReferenceData
+    {
+        private bool _trackLookupContext;
+        private Action<StudentGraduationPlanReferenceData> _contextualValuesInitializer;
+        private bool _contextualValuesInitialized;
+
+        // Default constructor (used by NHibernate)
+        public StudentGraduationPlanReferenceData() { }
+
+        // Constructor used for deferred initialization when the parent reference hasn't yet been initialized because we're falling back from stale serialized data to NHibernate hydration
+        public StudentGraduationPlanReferenceData(Action<StudentGraduationPlanReferenceData> contextualValuesInitializer)
+        {
+            _trackLookupContext = true;
+            _contextualValuesInitializer = contextualValuesInitializer;
+        }
+
+        // Constructor used for link support with Serialized Data feature
+        public StudentGraduationPlanReferenceData(long contextualEducationOrganizationId = default, int contextualGraduationPlanTypeDescriptorId = default, short contextualGraduationSchoolYear = default, DateTime contextualPlanBeginDate = default, short contextualSchoolYear = default, int contextualStudentUSI = default, bool trackLookupContext = true)
+        {
+            _trackLookupContext = trackLookupContext;
+    
+            // Assign supplied contextual values (values pre-determined from parent context)
+            _educationOrganizationId = contextualEducationOrganizationId;
+            _graduationPlanTypeDescriptorId = contextualGraduationPlanTypeDescriptorId;
+            _graduationSchoolYear = contextualGraduationSchoolYear;
+            _planBeginDate = contextualPlanBeginDate;
+            _schoolYear = contextualSchoolYear;
+            _studentUSI = contextualStudentUSI;
+
+            _contextualValuesInitialized = true;
+        }
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        private Guid? _id;
+
+        /// <summary>
+        /// The id of the referenced entity (used as the resource identifier in the API).
+        /// </summary>
+        [Key(0)]
+        public virtual Guid? Id
+        {
+            get => _id;
+            set
+            {
+                _id = value;
+
+                if (_trackLookupContext || (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled))
+                {
+                    // If explicitly setting this to a non-value, it needs to be resolved.
+                    if (value == default(Guid) || value == null)
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+            }
+        }
+
+        private long _educationOrganizationId;
+
+        [Key(1)]
+        public virtual long EducationOrganizationId
+        {
+            get { EnsureContextualValuesInitialized(); return _educationOrganizationId; }
+            set
+            {
+                var originalValue = _educationOrganizationId;
+                _educationOrganizationId = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private int _graduationPlanTypeDescriptorId;
+
+        [Key(2)]
+        public virtual int GraduationPlanTypeDescriptorId
+        {
+            get { EnsureContextualValuesInitialized(); return _graduationPlanTypeDescriptorId; }
+            set
+            {
+                var originalValue = _graduationPlanTypeDescriptorId;
+                _graduationPlanTypeDescriptorId = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private short _graduationSchoolYear;
+
+        [Key(3)]
+        public virtual short GraduationSchoolYear
+        {
+            get { EnsureContextualValuesInitialized(); return _graduationSchoolYear; }
+            set
+            {
+                var originalValue = _graduationSchoolYear;
+                _graduationSchoolYear = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private DateTime _planBeginDate;
+
+        [Key(4)]
+        public virtual DateTime PlanBeginDate
+        {
+            get { EnsureContextualValuesInitialized(); return _planBeginDate; }
+            set
+            {
+                var originalValue = _planBeginDate;
+                _planBeginDate = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private short _schoolYear;
+
+        [Key(5)]
+        public virtual short SchoolYear
+        {
+            get { EnsureContextualValuesInitialized(); return _schoolYear; }
+            set
+            {
+                var originalValue = _schoolYear;
+                _schoolYear = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+        private int _studentUSI;
+
+        [Key(6)]
+        public virtual int StudentUSI
+        {
+            get { EnsureContextualValuesInitialized(); return _studentUSI; }
+            set
+            {
+                var originalValue = _studentUSI;
+                _studentUSI = value;
+
+                if (_trackLookupContext)
+                {
+                    // If Id is NOT already known then value is being initialized (from mapping or syncing -- not deserialized) and needs resolution 
+                    if (_id == default && originalValue == default && value != default && IsFullyDefined())
+                    {
+                        GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                    }
+                }
+                
+                // If reference's key value is changing from a non-default value (i.e. only via Synchronize) it needs resolution
+                if (originalValue != default && value != originalValue) 
+                {
+                    // Clear the values
+                    Id = default;
+                    Discriminator = null;
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Add(this);
+                }
+            }
+        }
+
+        private void EnsureContextualValuesInitialized()
+        {
+            if (!_contextualValuesInitialized && _contextualValuesInitializer != null)
+            {
+                _contextualValuesInitializer(this);
+                _contextualValuesInitialized = true;
+            }
+        }
+
+        public virtual bool IsFullyDefined()
+        {
+            return
+                _educationOrganizationId != default
+                            && _graduationPlanTypeDescriptorId != default
+                            && _graduationSchoolYear != default
+                            && _planBeginDate != default
+                            && _schoolYear != default
+                            && _studentUSI != default
+            ;
+        }
+
+        /// <summary>
+        /// Gets and sets the discriminator value which identifies the concrete sub-type of the referenced entity
+        /// when that entity has been derived; otherwise <b>null</b>.
+        /// </summary>
+        [Key(7)]
+        public virtual string Discriminator { get; set; }
+
+        private static FullName _fullName = new FullName("edfi", "StudentGraduationPlan"); 
+        FullName IEntityReferenceData.FullName { get => _fullName; }
+    
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("EducationOrganizationId", EducationOrganizationId);
+            keyValues.Add("GraduationPlanTypeDescriptorId", GraduationPlanTypeDescriptorId);
+            keyValues.Add("GraduationSchoolYear", GraduationSchoolYear);
+            keyValues.Add("PlanBeginDate", PlanBeginDate);
+            keyValues.Add("SchoolYear", SchoolYear);
+            keyValues.Add("StudentUSI", StudentUSI);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                    return false;
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                hashCode.Add(entry.Value);
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+    }
+
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlan table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlan : AggregateRootWithCompositeKey,
+        Entities.Common.EdFi.IStudentGraduationPlan, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlan()
+        {
+            StudentGraduationPlanChoices = new HashSet<StudentGraduationPlanChoice>();
+            StudentGraduationPlanGoals = new HashSet<StudentGraduationPlanGoal>();
+            StudentGraduationPlanMeetings = new HashSet<StudentGraduationPlanMeeting>();
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlan>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlan>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        private NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData _graduationPlanReferenceData;
+
+        private bool GraduationPlanReferenceDataIsProxied()
+        {
+            return _graduationPlanReferenceData != null 
+                && _graduationPlanReferenceData.GetType() != typeof(NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData GraduationPlanReferenceData
+        {
+            get => _graduationPlanReferenceData;
+            set
+            {
+                _graduationPlanReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !GraduationPlanReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(6)]
+        public virtual NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData GraduationPlanSerializedReferenceData { get => _graduationPlanSerializedReferenceData; set { if (value != null) _graduationPlanSerializedReferenceData = value; } }
+        private NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData _graduationPlanSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the GraduationPlan discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentGraduationPlan.GraduationPlanDiscriminator
+        {
+            get
+            {
+                return GraduationPlanReferenceDataIsProxied()
+                    ? (GraduationPlanSerializedReferenceData ?? GraduationPlanReferenceData)?.Discriminator
+                    : (GraduationPlanReferenceData ?? GraduationPlanSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the GraduationPlan resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.GraduationPlanResourceId
+        {
+            get
+            {
+                return GraduationPlanReferenceDataIsProxied()
+                    ? (GraduationPlanSerializedReferenceData ?? GraduationPlanReferenceData)?.Id
+                    : (GraduationPlanReferenceData ?? GraduationPlanSerializedReferenceData)?.Id;
+            }
+            set { if (GraduationPlanSerializedReferenceData?.IsFullyDefined() == true) GraduationPlanSerializedReferenceData.Id = value; }
+        }
+
+        private NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData _schoolYearTypeReferenceData;
+
+        private bool SchoolYearTypeReferenceDataIsProxied()
+        {
+            return _schoolYearTypeReferenceData != null 
+                && _schoolYearTypeReferenceData.GetType() != typeof(NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData SchoolYearTypeReferenceData
+        {
+            get => _schoolYearTypeReferenceData;
+            set
+            {
+                _schoolYearTypeReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !SchoolYearTypeReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(7)]
+        public virtual NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData SchoolYearTypeSerializedReferenceData { get => _schoolYearTypeSerializedReferenceData; set { if (value != null) _schoolYearTypeSerializedReferenceData = value; } }
+        private NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData _schoolYearTypeSerializedReferenceData;
+
+        /// <summary>
+        /// A property implementation whose getter allows the SchoolYearType resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.SchoolYearTypeResourceId
+        {
+            get
+            {
+                return SchoolYearTypeReferenceDataIsProxied()
+                    ? (SchoolYearTypeSerializedReferenceData ?? SchoolYearTypeReferenceData)?.Id
+                    : (SchoolYearTypeReferenceData ?? SchoolYearTypeSerializedReferenceData)?.Id;
+            }
+            set { if (SchoolYearTypeSerializedReferenceData?.IsFullyDefined() == true) SchoolYearTypeSerializedReferenceData.Id = value; }
+        }
+
+        private NHibernate.StudentAggregate.EdFi.StudentReferenceData _studentReferenceData;
+
+        private bool StudentReferenceDataIsProxied()
+        {
+            return _studentReferenceData != null 
+                && _studentReferenceData.GetType() != typeof(NHibernate.StudentAggregate.EdFi.StudentReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.StudentAggregate.EdFi.StudentReferenceData StudentReferenceData
+        {
+            get => _studentReferenceData;
+            set
+            {
+                _studentReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !StudentReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(8)]
+        public virtual NHibernate.StudentAggregate.EdFi.StudentReferenceData StudentSerializedReferenceData { get => _studentSerializedReferenceData; set { if (value != null) _studentSerializedReferenceData = value; } }
+        private NHibernate.StudentAggregate.EdFi.StudentReferenceData _studentSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the Student discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentGraduationPlan.StudentDiscriminator
+        {
+            get
+            {
+                return StudentReferenceDataIsProxied()
+                    ? (StudentSerializedReferenceData ?? StudentReferenceData)?.Discriminator
+                    : (StudentReferenceData ?? StudentSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the Student resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentGraduationPlan.StudentResourceId
+        {
+            get
+            {
+                return StudentReferenceDataIsProxied()
+                    ? (StudentSerializedReferenceData ?? StudentReferenceData)?.Id
+                    : (StudentReferenceData ?? StudentSerializedReferenceData)?.Id;
+            }
+            set { if (StudentSerializedReferenceData?.IsFullyDefined() == true) StudentSerializedReferenceData.Id = value; }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature]
+        [Key(9)]
+        public virtual long EducationOrganizationId 
+        {
+            get => _educationOrganizationId;
+            set
+            {
+                _educationOrganizationId = value;
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    GraduationPlanSerializedReferenceData ??= new NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData(trackLookupContext: true);
+                    GraduationPlanSerializedReferenceData.EducationOrganizationId = value;
+                }
+            }
+        }
+
+        private long _educationOrganizationId;
+
+        [DomainSignature]
+        [Key(10)]
+        public virtual int GraduationPlanTypeDescriptorId 
+        {
+            get
+            {
+                if (_graduationPlanTypeDescriptorId == default(int))
+                {
+                    _graduationPlanTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("GraduationPlanTypeDescriptor", _graduationPlanTypeDescriptor);
+                
+                    if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                    {
+                        GraduationPlanSerializedReferenceData ??= new NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData(trackLookupContext: true);
+                        GraduationPlanSerializedReferenceData.GraduationPlanTypeDescriptorId = _graduationPlanTypeDescriptorId;
+                    }
+                }
+
+                return _graduationPlanTypeDescriptorId;
+            } 
+            set
+            {
+                _graduationPlanTypeDescriptorId = value;
+                _graduationPlanTypeDescriptor = null;
+        
+                if (value != default && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    GraduationPlanSerializedReferenceData ??= new NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData(trackLookupContext: true);
+                    GraduationPlanSerializedReferenceData.GraduationPlanTypeDescriptorId = value;
+                }
+            }
+        }
+
+        private int _graduationPlanTypeDescriptorId;
+        private string _graduationPlanTypeDescriptor;
+
+        [IgnoreMember]
+        public virtual string GraduationPlanTypeDescriptor
+        {
+            get
+            {
+                if (_graduationPlanTypeDescriptor == null)
+                    _graduationPlanTypeDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("GraduationPlanTypeDescriptor", _graduationPlanTypeDescriptorId);
+                    
+                return _graduationPlanTypeDescriptor;
+            }
+            set
+            {
+                _graduationPlanTypeDescriptor = value;
+                _graduationPlanTypeDescriptorId = default(int);
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    GraduationPlanSerializedReferenceData ??= new NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData(trackLookupContext: true);
+                    GraduationPlanSerializedReferenceData.GraduationPlanTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("GraduationPlanTypeDescriptor", _graduationPlanTypeDescriptor);
+                }
+            }
+        }
+
+        [DomainSignature]
+        [Key(11)]
+        public virtual short GraduationSchoolYear 
+        {
+            get => _graduationSchoolYear;
+            set
+            {
+                _graduationSchoolYear = value;
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    GraduationPlanSerializedReferenceData ??= new NHibernate.GraduationPlanAggregate.EdFi.GraduationPlanReferenceData(trackLookupContext: true);
+                    GraduationPlanSerializedReferenceData.GraduationSchoolYear = value;
+                }
+            }
+        }
+
+        private short _graduationSchoolYear;
+
+        [DomainSignature]
+        [Key(12)]
+        public virtual DateTime PlanBeginDate 
+        {
+            get { return _planBeginDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _planBeginDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _planBeginDate;
+
+        [DomainSignature]
+        [Key(13)]
+        public virtual short SchoolYear 
+        {
+            get => _schoolYear;
+            set
+            {
+                _schoolYear = value;
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    SchoolYearTypeSerializedReferenceData ??= new NHibernate.SchoolYearTypeAggregate.EdFi.SchoolYearTypeReferenceData(trackLookupContext: true);
+                    SchoolYearTypeSerializedReferenceData.SchoolYear = value;
+                }
+            }
+        }
+
+        private short _schoolYear;
+
+        [Display(Name="StudentUniqueId")][DomainSignature]
+        [Key(14)]
+        public virtual int StudentUSI 
+        {
+            get
+            {
+                if (_studentUSI == default(int) && _studentUniqueId != null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Student", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_studentUniqueId, out var usi))
+                    {
+                        _studentUSI = usi;
+
+                        if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                        {
+                            StudentSerializedReferenceData ??= new NHibernate.StudentAggregate.EdFi.StudentReferenceData(trackLookupContext: true);
+                            StudentSerializedReferenceData.StudentUSI = _studentUSI;
+                        }
+                    }
+                }
+
+                return _studentUSI;
+            } 
+            set
+            {
+                _studentUSI = value;
+                GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().AddLookup("Student", value);
+
+                if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StudentSerializedReferenceData ??= new NHibernate.StudentAggregate.EdFi.StudentReferenceData(trackLookupContext: true);
+                    StudentSerializedReferenceData.StudentUSI = value;
+                }
+            }
+        }
+
+        private int _studentUSI;
+        private string _studentUniqueId;
+
+        [IgnoreMember]
+        public virtual string StudentUniqueId
+        {
+            get
+            {
+                if (_studentUniqueId == null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().UniqueIdByUsiByPersonType.TryGetValue("Student", out var uniqueIdByUsi)
+                        && uniqueIdByUsi.TryGetValue(_studentUSI, out var uniqueId))
+                    {
+                        _studentUniqueId = uniqueId;
+                    }
+                }
+
+                return _studentUniqueId;
+            }
+            set
+            {
+                if (_studentUniqueId != value)
+                        _studentUSI = default(int);
+
+                _studentUniqueId = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Student", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_studentUniqueId, out var usi))
+                    {
+                        StudentSerializedReferenceData ??= new NHibernate.StudentAggregate.EdFi.StudentReferenceData(trackLookupContext: true);
+                        StudentSerializedReferenceData.StudentUSI = usi;
+                    }
+                }
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(15)]
+        public virtual DateTime? FinalizedDate 
+        {
+            get { return _finalizedDate; }
+            set 
+            { 
+                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+                if(value == null)
+                {
+                    _finalizedDate = null;
+                } else
+                {
+                    var given = (DateTime) value;
+                    _finalizedDate = new DateTime(given.Year, given.Month, given.Day);
+                }
+            }
+        }
+
+        private DateTime? _finalizedDate;
+
+        [Key(16)]
+        public virtual int PlanDesignationDescriptorId 
+        {
+            get
+            {
+                if (_planDesignationDescriptorId == default(int))
+                {
+                    _planDesignationDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("PlanDesignationDescriptor", _planDesignationDescriptor);
+                }
+
+                return _planDesignationDescriptorId;
+            } 
+            set
+            {
+                _planDesignationDescriptorId = value;
+                _planDesignationDescriptor = null;
+            }
+        }
+
+        private int _planDesignationDescriptorId;
+        private string _planDesignationDescriptor;
+
+        [IgnoreMember]
+        public virtual string PlanDesignationDescriptor
+        {
+            get
+            {
+                if (_planDesignationDescriptor == null)
+                    _planDesignationDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("PlanDesignationDescriptor", _planDesignationDescriptorId);
+                    
+                return _planDesignationDescriptor;
+            }
+            set
+            {
+                _planDesignationDescriptor = value;
+                _planDesignationDescriptorId = default(int);
+            }
+        }
+
+        [Key(17)]
+        public virtual DateTime? PlanEndDate 
+        {
+            get { return _planEndDate; }
+            set 
+            { 
+                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+                if(value == null)
+                {
+                    _planEndDate = null;
+                } else
+                {
+                    var given = (DateTime) value;
+                    _planEndDate = new DateTime(given.Year, given.Month, given.Day);
+                }
+            }
+        }
+
+        private DateTime? _planEndDate;
+
+        [Key(18)]
+        public virtual string PlanName { get => _planName; set { _planName = value; } }
+        private string _planName;
+
+        [Key(19)]
+        public virtual string PlanNarrative { get => _planNarrative; set { _planNarrative = value; } }
+        private string _planNarrative;
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlan")]
+        [Key(20)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlan")]
+        [Key(21)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice> _studentGraduationPlanChoices;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanChoice> _studentGraduationPlanChoicesCovariant;
+        [Key(22)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice> StudentGraduationPlanChoices
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentGraduationPlanChoices is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice> set)
+                {
+                    set.Reattach(this, "StudentGraduationPlanChoices");
+                }
+            
+                foreach (var item in _studentGraduationPlanChoices)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanChoices;
+            }
+            set
+            {
+                _studentGraduationPlanChoices = value;
+                _studentGraduationPlanChoicesCovariant = new CovariantCollectionAdapter<Entities.Common.EdFi.IStudentGraduationPlanChoice, Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice>(value);
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanChoice> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanChoices
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                foreach (var item in _studentGraduationPlanChoices)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanChoicesCovariant;
+            }
+            set
+            {
+                StudentGraduationPlanChoices = new HashSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice>(value.Cast<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanChoice>());
+            }
+        }
+
+
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal> _studentGraduationPlanGoals;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanGoal> _studentGraduationPlanGoalsCovariant;
+        [Key(23)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal> StudentGraduationPlanGoals
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentGraduationPlanGoals is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal> set)
+                {
+                    set.Reattach(this, "StudentGraduationPlanGoals");
+                }
+            
+                foreach (var item in _studentGraduationPlanGoals)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanGoals;
+            }
+            set
+            {
+                _studentGraduationPlanGoals = value;
+                _studentGraduationPlanGoalsCovariant = new CovariantCollectionAdapter<Entities.Common.EdFi.IStudentGraduationPlanGoal, Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal>(value);
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanGoal> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanGoals
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                foreach (var item in _studentGraduationPlanGoals)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanGoalsCovariant;
+            }
+            set
+            {
+                StudentGraduationPlanGoals = new HashSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal>(value.Cast<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoal>());
+            }
+        }
+
+
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting> _studentGraduationPlanMeetings;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeeting> _studentGraduationPlanMeetingsCovariant;
+        [Key(24)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting> StudentGraduationPlanMeetings
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentGraduationPlanMeetings is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting> set)
+                {
+                    set.Reattach(this, "StudentGraduationPlanMeetings");
+                }
+            
+                foreach (var item in _studentGraduationPlanMeetings)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanMeetings;
+            }
+            set
+            {
+                _studentGraduationPlanMeetings = value;
+                _studentGraduationPlanMeetingsCovariant = new CovariantCollectionAdapter<Entities.Common.EdFi.IStudentGraduationPlanMeeting, Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting>(value);
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeeting> Entities.Common.EdFi.IStudentGraduationPlan.StudentGraduationPlanMeetings
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                foreach (var item in _studentGraduationPlanMeetings)
+                    if (item.StudentGraduationPlan == null)
+                        item.StudentGraduationPlan = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanMeetingsCovariant;
+            }
+            set
+            {
+                StudentGraduationPlanMeetings = new HashSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting>(value.Cast<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeeting>());
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+                { "PlanDesignationDescriptor", new LookupColumnDetails { PropertyName = "PlanDesignationDescriptorId", LookupTypeName = "PlanDesignationDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Initialize a new dictionary to hold the key values
+            var keyValues = new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("EducationOrganizationId", EducationOrganizationId);
+            keyValues.Add("GraduationPlanTypeDescriptorId", GraduationPlanTypeDescriptorId);
+            keyValues.Add("GraduationSchoolYear", GraduationSchoolYear);
+            keyValues.Add("PlanBeginDate", PlanBeginDate);
+            keyValues.Add("SchoolYear", SchoolYear);
+            keyValues.Add("StudentUSI", StudentUSI);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlan)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlan) target, null);
+        }
+
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanChoice table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlanChoice : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanChoice, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlanChoice()
+        {
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanChoice>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanChoice>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentGraduationPlan StudentGraduationPlan { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanChoice.StudentGraduationPlan
+        {
+            get { return StudentGraduationPlan; }
+            set { StudentGraduationPlan = (StudentGraduationPlan) value; }
+        }
+
+        [DomainSignature]
+        [Key(1)]
+        public virtual string PlanChoiceName { get => _planChoiceName; set { _planChoiceName = value; } }
+        private string _planChoiceName;
+
+        [DomainSignature]
+        [Key(2)]
+        public virtual int PlanChoiceTypeDescriptorId 
+        {
+            get
+            {
+                if (_planChoiceTypeDescriptorId == default(int))
+                {
+                    _planChoiceTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("PlanChoiceTypeDescriptor", _planChoiceTypeDescriptor);
+                }
+
+                return _planChoiceTypeDescriptorId;
+            } 
+            set
+            {
+                _planChoiceTypeDescriptorId = value;
+                _planChoiceTypeDescriptor = null;
+            }
+        }
+
+        private int _planChoiceTypeDescriptorId;
+        private string _planChoiceTypeDescriptor;
+
+        [IgnoreMember]
+        public virtual string PlanChoiceTypeDescriptor
+        {
+            get
+            {
+                if (_planChoiceTypeDescriptor == null)
+                    _planChoiceTypeDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("PlanChoiceTypeDescriptor", _planChoiceTypeDescriptorId);
+                    
+                return _planChoiceTypeDescriptor;
+            }
+            set
+            {
+                _planChoiceTypeDescriptor = value;
+                _planChoiceTypeDescriptorId = default(int);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(3)]
+        public virtual int? ChoiceStatusDescriptorId 
+        {
+            get
+            {
+                if (_choiceStatusDescriptorId == default(int?))
+                {
+                    _choiceStatusDescriptorId = string.IsNullOrWhiteSpace(_choiceStatusDescriptor) ? default(int?) : GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("ChoiceStatusDescriptor", _choiceStatusDescriptor);
+                }
+
+                return _choiceStatusDescriptorId;
+            } 
+            set
+            {
+                _choiceStatusDescriptorId = value;
+                _choiceStatusDescriptor = null;
+            }
+        }
+
+        private int? _choiceStatusDescriptorId;
+        private string _choiceStatusDescriptor;
+
+        [IgnoreMember]
+        public virtual string ChoiceStatusDescriptor
+        {
+            get
+            {
+                if (_choiceStatusDescriptor == null)
+                    _choiceStatusDescriptor = _choiceStatusDescriptorId == null ? null : GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("ChoiceStatusDescriptor", _choiceStatusDescriptorId.Value);
+                    
+                return _choiceStatusDescriptor;
+            }
+            set
+            {
+                _choiceStatusDescriptor = value;
+                _choiceStatusDescriptorId = default(int?);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanChoice")]
+        [Key(4)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanChoice")]
+        [Key(5)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "ChoiceStatusDescriptor", new LookupColumnDetails { PropertyName = "ChoiceStatusDescriptorId", LookupTypeName = "ChoiceStatusDescriptor"} },
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+                { "PlanChoiceTypeDescriptor", new LookupColumnDetails { PropertyName = "PlanChoiceTypeDescriptorId", LookupTypeName = "PlanChoiceTypeDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentGraduationPlan as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("PlanChoiceName", PlanChoiceName);
+            keyValues.Add("PlanChoiceTypeDescriptorId", PlanChoiceTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanChoice)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanChoice) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentGraduationPlan = (StudentGraduationPlan) value;
+        }
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoal table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlanGoal : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanGoal, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlanGoal()
+        {
+           StudentGraduationPlanGoalAchievementPeriodPersistentList = new HashSet<StudentGraduationPlanGoalAchievementPeriod>();
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanGoal>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanGoal>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentGraduationPlan StudentGraduationPlan { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanGoal.StudentGraduationPlan
+        {
+            get { return StudentGraduationPlan; }
+            set { StudentGraduationPlan = (StudentGraduationPlan) value; }
+        }
+
+        [DomainSignature]
+        [Key(1)]
+        public virtual string GoalIdentifier { get => _goalIdentifier; set { _goalIdentifier = value; } }
+        private string _goalIdentifier;
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(2)]
+        public virtual string GoalDetails { get => _goalDetails; set { _goalDetails = value; } }
+        private string _goalDetails;
+
+        [Key(3)]
+        public virtual int PlanGoalTypeDescriptorId 
+        {
+            get
+            {
+                if (_planGoalTypeDescriptorId == default(int))
+                {
+                    _planGoalTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("PlanGoalTypeDescriptor", _planGoalTypeDescriptor);
+                }
+
+                return _planGoalTypeDescriptorId;
+            } 
+            set
+            {
+                _planGoalTypeDescriptorId = value;
+                _planGoalTypeDescriptor = null;
+            }
+        }
+
+        private int _planGoalTypeDescriptorId;
+        private string _planGoalTypeDescriptor;
+
+        [IgnoreMember]
+        public virtual string PlanGoalTypeDescriptor
+        {
+            get
+            {
+                if (_planGoalTypeDescriptor == null)
+                    _planGoalTypeDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("PlanGoalTypeDescriptor", _planGoalTypeDescriptorId);
+                    
+                return _planGoalTypeDescriptor;
+            }
+            set
+            {
+                _planGoalTypeDescriptor = value;
+                _planGoalTypeDescriptorId = default(int);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        [IgnoreMember]
+        public virtual Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod StudentGraduationPlanGoalAchievementPeriod
+        {
+            get
+            {
+                // Return the item in the list, if one exists
+                if (StudentGraduationPlanGoalAchievementPeriodPersistentList.Any())
+                    return StudentGraduationPlanGoalAchievementPeriodPersistentList.First();
+
+                // No reference is present
+                return null;
+            }
+            set
+            {
+                // Delete the existing object
+                if (StudentGraduationPlanGoalAchievementPeriodPersistentList.Any())
+                    StudentGraduationPlanGoalAchievementPeriodPersistentList.Clear();
+
+                // If we're setting a value, add it to the list now
+                if (value != null)
+                {
+                    // Set the back-reference to the parent
+                    value.StudentGraduationPlanGoal = this;
+
+                    StudentGraduationPlanGoalAchievementPeriodPersistentList.Add(value);
+                }
+            }
+        }
+
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod Entities.Common.EdFi.IStudentGraduationPlanGoal.StudentGraduationPlanGoalAchievementPeriod
+        {
+            get { return StudentGraduationPlanGoalAchievementPeriod; }
+            set { StudentGraduationPlanGoalAchievementPeriod = (Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod) value; }
+        }
+
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> _studentGraduationPlanGoalAchievementPeriodPersistentList;
+
+        [Key(4)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> StudentGraduationPlanGoalAchievementPeriodPersistentList
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentGraduationPlanGoalAchievementPeriodPersistentList is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanGoalAchievementPeriod> set)
+                {
+                    set.Reattach(this, "StudentGraduationPlanGoalAchievementPeriod");
+                }
+
+                foreach (var item in _studentGraduationPlanGoalAchievementPeriodPersistentList)
+                    if (item.StudentGraduationPlanGoal == null)
+                        item.StudentGraduationPlanGoal = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanGoalAchievementPeriodPersistentList;
+            }
+            set
+            {
+                _studentGraduationPlanGoalAchievementPeriodPersistentList = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoal")]
+        [Key(5)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoal")]
+        [Key(6)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+                { "PlanGoalTypeDescriptor", new LookupColumnDetails { PropertyName = "PlanGoalTypeDescriptorId", LookupTypeName = "PlanGoalTypeDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentGraduationPlan as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("GoalIdentifier", GoalIdentifier);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanGoal)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanGoal) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentGraduationPlan = (StudentGraduationPlan) value;
+        }
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanGoalAchievementPeriod table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlanGoalAchievementPeriod : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlanGoalAchievementPeriod()
+        {
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanGoalAchievementPeriod>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanGoalAchievementPeriod>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentGraduationPlanGoal StudentGraduationPlanGoal { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlanGoal IStudentGraduationPlanGoalAchievementPeriod.StudentGraduationPlanGoal
+        {
+            get { return StudentGraduationPlanGoal; }
+            set { StudentGraduationPlanGoal = (StudentGraduationPlanGoal) value; }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(1)]
+        public virtual DateTime BeginDate 
+        {
+            get { return _beginDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _beginDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _beginDate;
+
+        [Key(2)]
+        public virtual DateTime? EndDate 
+        {
+            get { return _endDate; }
+            set 
+            { 
+                //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+                if(value == null)
+                {
+                    _endDate = null;
+                } else
+                {
+                    var given = (DateTime) value;
+                    _endDate = new DateTime(given.Year, given.Month, given.Day);
+                }
+            }
+        }
+
+        private DateTime? _endDate;
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriod")]
+        [Key(3)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanGoalAchievementPeriod")]
+        [Key(4)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentGraduationPlanGoal as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanGoalAchievementPeriod) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentGraduationPlanGoal = (StudentGraduationPlanGoal) value;
+        }
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeeting table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlanMeeting : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanMeeting, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlanMeeting()
+        {
+            StudentGraduationPlanMeetingParticipants = new HashSet<StudentGraduationPlanMeetingParticipant>();
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanMeeting>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanMeeting>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentGraduationPlan StudentGraduationPlan { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlan IStudentGraduationPlanMeeting.StudentGraduationPlan
+        {
+            get { return StudentGraduationPlan; }
+            set { StudentGraduationPlan = (StudentGraduationPlan) value; }
+        }
+
+        [DomainSignature]
+        [Key(1)]
+        public virtual DateTime MeetingDate 
+        {
+            get { return _meetingDate; }
+            //This is only stored as a Date in the DB and NHibernate will retrieve it using the default (local) DateTime.Kind.  We must ensure it is set consistently for any equality/change evaluation.
+            set { _meetingDate = new DateTime(value.Year, value.Month, value.Day); }
+        }
+
+        private DateTime _meetingDate;
+
+        [DomainSignature]
+        [Key(2)]
+        public virtual int MeetingTypeDescriptorId 
+        {
+            get
+            {
+                if (_meetingTypeDescriptorId == default(int))
+                {
+                    _meetingTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("MeetingTypeDescriptor", _meetingTypeDescriptor);
+                }
+
+                return _meetingTypeDescriptorId;
+            } 
+            set
+            {
+                _meetingTypeDescriptorId = value;
+                _meetingTypeDescriptor = null;
+            }
+        }
+
+        private int _meetingTypeDescriptorId;
+        private string _meetingTypeDescriptor;
+
+        [IgnoreMember]
+        public virtual string MeetingTypeDescriptor
+        {
+            get
+            {
+                if (_meetingTypeDescriptor == null)
+                    _meetingTypeDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("MeetingTypeDescriptor", _meetingTypeDescriptorId);
+                    
+                return _meetingTypeDescriptor;
+            }
+            set
+            {
+                _meetingTypeDescriptor = value;
+                _meetingTypeDescriptorId = default(int);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(3)]
+        public virtual string MeetingNarrative { get => _meetingNarrative; set { _meetingNarrative = value; } }
+        private string _meetingNarrative;
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanMeeting")]
+        [Key(4)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanMeeting")]
+        [Key(5)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+
+        private ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant> _studentGraduationPlanMeetingParticipants;
+        private ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant> _studentGraduationPlanMeetingParticipantsCovariant;
+        [Key(6)]
+        [MessagePackFormatter(typeof(PersistentCollectionFormatter<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant>))]
+        public virtual ICollection<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant> StudentGraduationPlanMeetingParticipants
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // On-demand deserialization logic to attach reverse reference of children
+                // due to ServiceStack's lack of [OnDeserialized] attribute support.
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                if (_studentGraduationPlanMeetingParticipants is DeserializedPersistentGenericSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant> set)
+                {
+                    set.Reattach(this, "StudentGraduationPlanMeetingParticipants");
+                }
+            
+                foreach (var item in _studentGraduationPlanMeetingParticipants)
+                    if (item.StudentGraduationPlanMeeting == null)
+                        item.StudentGraduationPlanMeeting = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanMeetingParticipants;
+            }
+            set
+            {
+                _studentGraduationPlanMeetingParticipants = value;
+                _studentGraduationPlanMeetingParticipantsCovariant = new CovariantCollectionAdapter<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant, Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant>(value);
+            }
+        }
+
+        // Covariant version, visible only on the interface
+        ICollection<Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant> Entities.Common.EdFi.IStudentGraduationPlanMeeting.StudentGraduationPlanMeetingParticipants
+        {
+            get
+            {
+                // -------------------------------------------------------------
+                // Back-reference is required by NHibernate for persistence.
+                // -------------------------------------------------------------
+                foreach (var item in _studentGraduationPlanMeetingParticipants)
+                    if (item.StudentGraduationPlanMeeting == null)
+                        item.StudentGraduationPlanMeeting = this;
+                // -------------------------------------------------------------
+
+                return _studentGraduationPlanMeetingParticipantsCovariant;
+            }
+            set
+            {
+                StudentGraduationPlanMeetingParticipants = new HashSet<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant>(value.Cast<Entities.NHibernate.StudentGraduationPlanAggregate.EdFi.StudentGraduationPlanMeetingParticipant>());
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+                { "MeetingTypeDescriptor", new LookupColumnDetails { PropertyName = "MeetingTypeDescriptorId", LookupTypeName = "MeetingTypeDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentGraduationPlan as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("MeetingDate", MeetingDate);
+            keyValues.Add("MeetingTypeDescriptorId", MeetingTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanMeeting)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanMeeting) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentGraduationPlan = (StudentGraduationPlan) value;
+        }
+    }
+// disable warnings for inheritance from classes marked Obsolete within this generated code only
+#pragma warning disable 612, 618
+
+    /// <summary>
+    /// A class which represents the edfi.StudentGraduationPlanMeetingParticipant table of the StudentGraduationPlan aggregate in the ODS database.
+    /// </summary>
+    [Schema("edfi")]
+    [ExcludeFromCodeCoverage]
+    [MessagePackObject]
+    public class StudentGraduationPlanMeetingParticipant : EntityWithCompositeKey, IChildEntity,
+        Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant, IHasPrimaryKeyValues, IHasLookupColumnPropertyMap, IHasExtensions
+    {
+        public virtual void SuspendReferenceAssignmentCheck() { }
+
+        public StudentGraduationPlanMeetingParticipant()
+        {
+            Extensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateRequiredEntityExtensions<StudentGraduationPlanMeetingParticipant>(this));
+            AggregateExtensions = GeneratedArtifactStaticDependencies.EntityExtensionsFactory == null ? new Dictionary<string, object>() : new Dictionary<string, object>(GeneratedArtifactStaticDependencies.EntityExtensionsFactory.CreateAggregateExtensions<StudentGraduationPlanMeetingParticipant>());
+        }
+// restore warnings for inheritance from classes marked Obsolete
+#pragma warning restore 612, 618
+
+        // =============================================================
+        //                     Reference Data
+        // -------------------------------------------------------------
+        private NHibernate.ContactAggregate.EdFi.ContactReferenceData _contactReferenceData;
+
+        private bool ContactReferenceDataIsProxied()
+        {
+            return _contactReferenceData != null 
+                && _contactReferenceData.GetType() != typeof(NHibernate.ContactAggregate.EdFi.ContactReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.ContactAggregate.EdFi.ContactReferenceData ContactReferenceData
+        {
+            get => _contactReferenceData;
+            set
+            {
+                _contactReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !ContactReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(1)]
+        public virtual NHibernate.ContactAggregate.EdFi.ContactReferenceData ContactSerializedReferenceData { get => _contactSerializedReferenceData; set { if (value != null) _contactSerializedReferenceData = value; } }
+        private NHibernate.ContactAggregate.EdFi.ContactReferenceData _contactSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the Contact discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.ContactDiscriminator
+        {
+            get
+            {
+                return ContactReferenceDataIsProxied()
+                    ? (ContactSerializedReferenceData ?? ContactReferenceData)?.Discriminator
+                    : (ContactReferenceData ?? ContactSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the Contact resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.ContactResourceId
+        {
+            get
+            {
+                return ContactReferenceDataIsProxied()
+                    ? (ContactSerializedReferenceData ?? ContactReferenceData)?.Id
+                    : (ContactReferenceData ?? ContactSerializedReferenceData)?.Id;
+            }
+            set { if (ContactSerializedReferenceData?.IsFullyDefined() == true) ContactSerializedReferenceData.Id = value; }
+        }
+
+        private NHibernate.StaffAggregate.EdFi.StaffReferenceData _staffReferenceData;
+
+        private bool StaffReferenceDataIsProxied()
+        {
+            return _staffReferenceData != null 
+                && _staffReferenceData.GetType() != typeof(NHibernate.StaffAggregate.EdFi.StaffReferenceData);
+        }
+
+        [IgnoreMember]
+        public virtual NHibernate.StaffAggregate.EdFi.StaffReferenceData StaffReferenceData
+        {
+            get => _staffReferenceData;
+            set
+            {
+                _staffReferenceData = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled
+                    // NHibernate will proxy this object reference if it is not hydrated through an outer join in the query
+                    && !StaffReferenceDataIsProxied())
+                {
+                    // We've encountered an NHibernate hydrated reference data meaning we've already got all reference data needed
+                    GeneratedArtifactStaticDependencies.ReferenceDataLookupContextProvider.Get()?.Suppress();
+                }
+            }
+        }
+
+        [Key(2)]
+        public virtual NHibernate.StaffAggregate.EdFi.StaffReferenceData StaffSerializedReferenceData { get => _staffSerializedReferenceData; set { if (value != null) _staffSerializedReferenceData = value; } }
+        private NHibernate.StaffAggregate.EdFi.StaffReferenceData _staffSerializedReferenceData;
+
+        /// <summary>
+        /// A read-only property implementation that allows the Staff discriminator value to be mapped to the resource reference.
+        /// </summary>
+        string Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.StaffDiscriminator
+        {
+            get
+            {
+                return StaffReferenceDataIsProxied()
+                    ? (StaffSerializedReferenceData ?? StaffReferenceData)?.Discriminator
+                    : (StaffReferenceData ?? StaffSerializedReferenceData)?.Discriminator;
+            }
+            set { }
+        }
+
+        /// <summary>
+        /// A property implementation whose getter allows the Staff resource identifier value to be mapped to the resource reference,
+        /// and whose setter is used with serialized data and links features to signal need to resolve reference data from the ODS.
+        /// </summary>
+        Guid? Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant.StaffResourceId
+        {
+            get
+            {
+                return StaffReferenceDataIsProxied()
+                    ? (StaffSerializedReferenceData ?? StaffReferenceData)?.Id
+                    : (StaffReferenceData ?? StaffSerializedReferenceData)?.Id;
+            }
+            set { if (StaffSerializedReferenceData?.IsFullyDefined() == true) StaffSerializedReferenceData.Id = value; }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                         Primary Key
+        // -------------------------------------------------------------
+        [DomainSignature, IgnoreMember]
+        public virtual StudentGraduationPlanMeeting StudentGraduationPlanMeeting { get; set; }
+
+        Entities.Common.EdFi.IStudentGraduationPlanMeeting IStudentGraduationPlanMeetingParticipant.StudentGraduationPlanMeeting
+        {
+            get { return StudentGraduationPlanMeeting; }
+            set { StudentGraduationPlanMeeting = (StudentGraduationPlanMeeting) value; }
+        }
+
+        [DomainSignature]
+        [Key(3)]
+        public virtual int ParticipantTypeDescriptorId 
+        {
+            get
+            {
+                if (_participantTypeDescriptorId == default(int))
+                {
+                    _participantTypeDescriptorId = GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("ParticipantTypeDescriptor", _participantTypeDescriptor);
+                }
+
+                return _participantTypeDescriptorId;
+            } 
+            set
+            {
+                _participantTypeDescriptorId = value;
+                _participantTypeDescriptor = null;
+            }
+        }
+
+        private int _participantTypeDescriptorId;
+        private string _participantTypeDescriptor;
+
+        [IgnoreMember]
+        public virtual string ParticipantTypeDescriptor
+        {
+            get
+            {
+                if (_participantTypeDescriptor == null)
+                    _participantTypeDescriptor = GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("ParticipantTypeDescriptor", _participantTypeDescriptorId);
+                    
+                return _participantTypeDescriptor;
+            }
+            set
+            {
+                _participantTypeDescriptor = value;
+                _participantTypeDescriptorId = default(int);
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                      Inherited Properties
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Properties
+        // -------------------------------------------------------------
+        [Key(4)]
+        public virtual int? ContactUSI 
+        {
+            get
+            {
+                if (_contactUSI == default(int?) && _contactUniqueId != null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Contact", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_contactUniqueId, out var usi))
+                    {
+                        _contactUSI = usi;
+
+                        if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                        {
+                            ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                            ContactSerializedReferenceData.ContactUSI = _contactUSI ?? default;
+                        }
+                    }
+                }
+
+                return _contactUSI;
+            } 
+            set
+            {
+                _contactUSI = value;
+
+                if (value != null)
+                {
+                    GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().AddLookup("Contact", value.Value);
+                }
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                    ContactSerializedReferenceData.ContactUSI = value ?? default;
+                }
+            }
+        }
+
+        private int? _contactUSI;
+        private string _contactUniqueId;
+
+        [IgnoreMember]
+        public virtual string ContactUniqueId
+        {
+            get
+            {
+                if (_contactUniqueId == null && _contactUSI.HasValue)
+                {
+                    if (GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().UniqueIdByUsiByPersonType.TryGetValue("Contact", out var uniqueIdByUsi)
+                        && uniqueIdByUsi.TryGetValue(_contactUSI.Value, out var uniqueId))
+                    {
+                        _contactUniqueId = uniqueId;
+                    }
+                }
+
+                return _contactUniqueId;
+            }
+            set
+            {
+                if (_contactUniqueId != value)
+                        _contactUSI = default(int?);
+
+                _contactUniqueId = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Contact", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_contactUniqueId, out var usi))
+                    {
+                        ContactSerializedReferenceData ??= new NHibernate.ContactAggregate.EdFi.ContactReferenceData(trackLookupContext: true);
+                        ContactSerializedReferenceData.ContactUSI = usi;
+                    }
+                }
+            }
+        }
+
+        [Key(5)]
+        public virtual int? ParticipationMethodDescriptorId 
+        {
+            get
+            {
+                if (_participationMethodDescriptorId == default(int?))
+                {
+                    _participationMethodDescriptorId = string.IsNullOrWhiteSpace(_participationMethodDescriptor) ? default(int?) : GeneratedArtifactStaticDependencies.DescriptorResolver.GetDescriptorId("ParticipationMethodDescriptor", _participationMethodDescriptor);
+                }
+
+                return _participationMethodDescriptorId;
+            } 
+            set
+            {
+                _participationMethodDescriptorId = value;
+                _participationMethodDescriptor = null;
+            }
+        }
+
+        private int? _participationMethodDescriptorId;
+        private string _participationMethodDescriptor;
+
+        [IgnoreMember]
+        public virtual string ParticipationMethodDescriptor
+        {
+            get
+            {
+                if (_participationMethodDescriptor == null)
+                    _participationMethodDescriptor = _participationMethodDescriptorId == null ? null : GeneratedArtifactStaticDependencies.DescriptorResolver.GetUri("ParticipationMethodDescriptor", _participationMethodDescriptorId.Value);
+                    
+                return _participationMethodDescriptor;
+            }
+            set
+            {
+                _participationMethodDescriptor = value;
+                _participationMethodDescriptorId = default(int?);
+            }
+        }
+
+        [Key(6)]
+        public virtual int? StaffUSI 
+        {
+            get
+            {
+                if (_staffUSI == default(int?) && _staffUniqueId != null)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Staff", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_staffUniqueId, out var usi))
+                    {
+                        _staffUSI = usi;
+
+                        if (GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                        {
+                            StaffSerializedReferenceData ??= new NHibernate.StaffAggregate.EdFi.StaffReferenceData(trackLookupContext: true);
+                            StaffSerializedReferenceData.StaffUSI = _staffUSI ?? default;
+                        }
+                    }
+                }
+
+                return _staffUSI;
+            } 
+            set
+            {
+                _staffUSI = value;
+
+                if (value != null)
+                {
+                    GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().AddLookup("Staff", value.Value);
+                }
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    StaffSerializedReferenceData ??= new NHibernate.StaffAggregate.EdFi.StaffReferenceData(trackLookupContext: true);
+                    StaffSerializedReferenceData.StaffUSI = value ?? default;
+                }
+            }
+        }
+
+        private int? _staffUSI;
+        private string _staffUniqueId;
+
+        [IgnoreMember]
+        public virtual string StaffUniqueId
+        {
+            get
+            {
+                if (_staffUniqueId == null && _staffUSI.HasValue)
+                {
+                    if (GeneratedArtifactStaticDependencies.UniqueIdLookupsByUsiContextProvider.Get().UniqueIdByUsiByPersonType.TryGetValue("Staff", out var uniqueIdByUsi)
+                        && uniqueIdByUsi.TryGetValue(_staffUSI.Value, out var uniqueId))
+                    {
+                        _staffUniqueId = uniqueId;
+                    }
+                }
+
+                return _staffUniqueId;
+            }
+            set
+            {
+                if (_staffUniqueId != value)
+                        _staffUSI = default(int?);
+
+                _staffUniqueId = value;
+
+                if (value != null && GeneratedArtifactStaticDependencies.SerializedDataEnabled && GeneratedArtifactStaticDependencies.ResourceLinksEnabled)
+                {
+                    if (GeneratedArtifactStaticDependencies.UsiLookupsByUniqueIdContextProvider.Get().UsiByUniqueIdByPersonType.TryGetValue("Staff", out var usiByUniqueId)
+                        && usiByUniqueId.TryGetValue(_staffUniqueId, out var usi))
+                    {
+                        StaffSerializedReferenceData ??= new NHibernate.StaffAggregate.EdFi.StaffReferenceData(trackLookupContext: true);
+                        StaffSerializedReferenceData.StaffUSI = usi;
+                    }
+                }
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                     One-to-one relationships
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // =============================================================
+        //                          Extensions
+        // -------------------------------------------------------------
+        private IDictionary _extensions;
+
+        [MessagePackFormatter(typeof(EntityExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanMeetingParticipant")]
+        [Key(7)]
+        public IDictionary Extensions
+        {
+            get 
+            {
+                foreach (var key in _extensions.Keys)
+                {
+                    if (_extensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachExtension(this, (string) key);
+                    }
+                }
+
+                return _extensions;
+            }
+            set
+            {
+                // If the _extensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_extensions != null && value != null)
+                {
+                    // For extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _extensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _extensions[key];
+                        }
+                    }
+                }
+
+                _extensions = value;
+            }
+        }
+
+        private IDictionary _aggregateExtensions;
+
+        [MessagePackFormatter(typeof(AggregateExtensionsMessagePackFormatter), "StudentGraduationPlan", "StudentGraduationPlanMeetingParticipant")]
+        [Key(8)]
+        public IDictionary AggregateExtensions
+        { 
+            get
+            {
+                foreach (var key in _aggregateExtensions.Keys)
+                {
+                    if (_aggregateExtensions[key] is IDeserializedPersistentGenericCollection collection)
+                    {
+                        collection.ReattachAggregateExtension(this, (string) key);
+                    }
+                }
+
+                return _aggregateExtensions; 
+            }
+            set
+            {
+                // If the _aggregateExtensions is null, this is being assigned from the constructor
+                // for the first time and no special handling is required
+                if (_aggregateExtensions != null && value != null)
+                {
+                    // For aggregate extensions that have already been initialized by the extensions factory,
+                    // we need to copy any "implicit" aggregate extension object entries over to the incoming
+                    // value dictionary being assigned by NHibernate (or deserialization) because it won't have them,
+                    // but they must be there for correct handling of extensions for the API.
+                    foreach (var key in _aggregateExtensions.Keys)
+                    {
+                        if (!value.Contains(key))
+                        {
+                            value[key] = _aggregateExtensions[key];
+                        }
+                    }
+                }
+
+                _aggregateExtensions = value;
+            }
+        }
+
+        // -------------------------------------------------------------
+
+        //=============================================================
+        //                          Collections
+        // -------------------------------------------------------------
+        // -------------------------------------------------------------
+
+        // Provide lookup property map
+        private static readonly Dictionary<string, LookupColumnDetails> _idPropertyByLookupProperty = new Dictionary<string, LookupColumnDetails>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                { "GraduationPlanTypeDescriptor", new LookupColumnDetails { PropertyName = "GraduationPlanTypeDescriptorId", LookupTypeName = "GraduationPlanTypeDescriptor"} },
+                { "MeetingTypeDescriptor", new LookupColumnDetails { PropertyName = "MeetingTypeDescriptorId", LookupTypeName = "MeetingTypeDescriptor"} },
+                { "ParticipantTypeDescriptor", new LookupColumnDetails { PropertyName = "ParticipantTypeDescriptorId", LookupTypeName = "ParticipantTypeDescriptor"} },
+                { "ParticipationMethodDescriptor", new LookupColumnDetails { PropertyName = "ParticipationMethodDescriptorId", LookupTypeName = "ParticipationMethodDescriptor"} },
+            };
+
+        Dictionary<string, LookupColumnDetails> IHasLookupColumnPropertyMap.IdPropertyByLookupProperty
+        {
+            get { return _idPropertyByLookupProperty; }
+        }
+
+        // Provide primary key information
+        OrderedDictionary IHasPrimaryKeyValues.GetPrimaryKeyValues()
+        {
+            // Get parent key values
+            var keyValues = (StudentGraduationPlanMeeting as IHasPrimaryKeyValues)?.GetPrimaryKeyValues() ?? new OrderedDictionary();
+
+            // Add current key values
+            keyValues.Add("ParticipantTypeDescriptorId", ParticipantTypeDescriptorId);
+
+            return keyValues;
+        }
+
+        #region Overrides for Equals() and GetHashCode()
+        public override bool Equals(object obj)
+        {
+            var compareTo = obj as IHasPrimaryKeyValues;
+
+            if (ReferenceEquals(this, compareTo))
+                return true;
+
+            if (compareTo == null)
+                return false;
+
+            var theseKeys = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+            var thoseKeys = compareTo.GetPrimaryKeyValues();
+
+            foreach (DictionaryEntry entry in theseKeys)
+            {
+                if (entry.Value is string)
+                {
+                    if (!GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer.Equals((string) entry.Value, (string) thoseKeys[entry.Key]))
+                    {
+                        return false;
+                    }
+                }
+                else
+                {
+                    if (!entry.Value.Equals(thoseKeys[entry.Key]))
+                        return false;
+                }
+            }
+
+            return true;
+        }
+
+        public override int GetHashCode()
+        {
+            var keyValues = (this as IHasPrimaryKeyValues).GetPrimaryKeyValues();
+
+            if (keyValues.Count == 0)
+                return base.GetHashCode();
+
+            var hashCode = new HashCode();
+
+            foreach (DictionaryEntry entry in keyValues)
+            {
+                if (entry.Value is string)
+                {
+                    hashCode.Add(entry.Value as string, GeneratedArtifactStaticDependencies.DatabaseEngineSpecificStringComparer);
+                }
+                else
+                {
+                    hashCode.Add(entry.Value);
+                }
+            }
+
+            return hashCode.ToHashCode();
+        }
+        #endregion
+        bool ISynchronizable.Synchronize(object target)
+        {
+            return this.SynchronizeTo((Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant)target);
+        }
+
+        void IMappable.Map(object target)
+        {
+            this.MapTo((Entities.Common.EdFi.IStudentGraduationPlanMeetingParticipant) target, null);
+        }
+
+        void IChildEntity.SetParent(object value)
+        {
+            StudentGraduationPlanMeeting = (StudentGraduationPlanMeeting) value;
+        }
     }
 }
 // Aggregate: StudentHealth

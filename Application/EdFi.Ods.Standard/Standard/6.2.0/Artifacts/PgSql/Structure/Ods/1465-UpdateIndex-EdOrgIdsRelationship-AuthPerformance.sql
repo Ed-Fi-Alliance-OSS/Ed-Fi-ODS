@@ -423,6 +423,11 @@ CREATE INDEX IF NOT EXISTS IX_StudentEducationOrganizationResponsibilityAssociat
 
 CREATE INDEX IF NOT EXISTS IX_StudentGradebookEntry_StudentUSI ON edfi.StudentGradebookEntry(StudentUSI) INCLUDE (AggregateId);
 
+DROP INDEX IF EXISTS IX_StudentGraduationPlan_EducationOrganizationId;
+CREATE INDEX IF NOT EXISTS IX_StudentGraduationPlan_EducationOrganizationId ON edfi.StudentGraduationPlan(EducationOrganizationId) INCLUDE (AggregateId);
+
+CREATE INDEX IF NOT EXISTS IX_StudentGraduationPlan_StudentUSI ON edfi.StudentGraduationPlan(StudentUSI) INCLUDE (AggregateId);
+
 DROP INDEX IF EXISTS IX_StudentHealth_EducationOrganizationId;
 CREATE INDEX IF NOT EXISTS IX_StudentHealth_EducationOrganizationId ON edfi.StudentHealth(EducationOrganizationId) INCLUDE (AggregateId);
 

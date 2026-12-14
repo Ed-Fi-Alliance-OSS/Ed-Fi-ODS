@@ -1418,6 +1418,27 @@ ALTER TABLE [edfi].[ChartOfAccount] ENABLE TRIGGER [edfi_ChartOfAccount_TR_Delet
 GO
 
 
+DROP TRIGGER IF EXISTS [edfi].[edfi_ChoiceStatusDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_ChoiceStatusDescriptor_TR_DeleteTracking] ON [edfi].[ChoiceStatusDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.ChoiceStatusDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.ChoiceStatusDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.ChoiceStatusDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[ChoiceStatusDescriptor] ENABLE TRIGGER [edfi_ChoiceStatusDescriptor_TR_DeleteTracking]
+GO
+
+
 DROP TRIGGER IF EXISTS [edfi].[edfi_CitizenshipStatusDescriptor_TR_DeleteTracking]
 GO
 
@@ -5122,6 +5143,27 @@ ALTER TABLE [edfi].[MediumOfInstructionDescriptor] ENABLE TRIGGER [edfi_MediumOf
 GO
 
 
+DROP TRIGGER IF EXISTS [edfi].[edfi_MeetingTypeDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_MeetingTypeDescriptor_TR_DeleteTracking] ON [edfi].[MeetingTypeDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.MeetingTypeDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.MeetingTypeDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.MeetingTypeDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[MeetingTypeDescriptor] ENABLE TRIGGER [edfi_MeetingTypeDescriptor_TR_DeleteTracking]
+GO
+
+
 DROP TRIGGER IF EXISTS [edfi].[edfi_MethodCreditEarnedDescriptor_TR_DeleteTracking]
 GO
 
@@ -5518,6 +5560,27 @@ ALTER TABLE [edfi].[OtherNameTypeDescriptor] ENABLE TRIGGER [edfi_OtherNameTypeD
 GO
 
 
+DROP TRIGGER IF EXISTS [edfi].[edfi_ParticipantTypeDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_ParticipantTypeDescriptor_TR_DeleteTracking] ON [edfi].[ParticipantTypeDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.ParticipantTypeDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.ParticipantTypeDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.ParticipantTypeDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[ParticipantTypeDescriptor] ENABLE TRIGGER [edfi_ParticipantTypeDescriptor_TR_DeleteTracking]
+GO
+
+
 DROP TRIGGER IF EXISTS [edfi].[edfi_ParticipationDescriptor_TR_DeleteTracking]
 GO
 
@@ -5536,6 +5599,27 @@ END
 GO
 
 ALTER TABLE [edfi].[ParticipationDescriptor] ENABLE TRIGGER [edfi_ParticipationDescriptor_TR_DeleteTracking]
+GO
+
+
+DROP TRIGGER IF EXISTS [edfi].[edfi_ParticipationMethodDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_ParticipationMethodDescriptor_TR_DeleteTracking] ON [edfi].[ParticipationMethodDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.ParticipationMethodDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.ParticipationMethodDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.ParticipationMethodDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[ParticipationMethodDescriptor] ENABLE TRIGGER [edfi_ParticipationMethodDescriptor_TR_DeleteTracking]
 GO
 
 
@@ -5863,6 +5947,69 @@ END
 GO
 
 ALTER TABLE [edfi].[PersonalInformationVerificationDescriptor] ENABLE TRIGGER [edfi_PersonalInformationVerificationDescriptor_TR_DeleteTracking]
+GO
+
+
+DROP TRIGGER IF EXISTS [edfi].[edfi_PlanChoiceTypeDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_PlanChoiceTypeDescriptor_TR_DeleteTracking] ON [edfi].[PlanChoiceTypeDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.PlanChoiceTypeDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.PlanChoiceTypeDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.PlanChoiceTypeDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[PlanChoiceTypeDescriptor] ENABLE TRIGGER [edfi_PlanChoiceTypeDescriptor_TR_DeleteTracking]
+GO
+
+
+DROP TRIGGER IF EXISTS [edfi].[edfi_PlanDesignationDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_PlanDesignationDescriptor_TR_DeleteTracking] ON [edfi].[PlanDesignationDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.PlanDesignationDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.PlanDesignationDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.PlanDesignationDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[PlanDesignationDescriptor] ENABLE TRIGGER [edfi_PlanDesignationDescriptor_TR_DeleteTracking]
+GO
+
+
+DROP TRIGGER IF EXISTS [edfi].[edfi_PlanGoalTypeDescriptor_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_PlanGoalTypeDescriptor_TR_DeleteTracking] ON [edfi].[PlanGoalTypeDescriptor] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[Descriptor](OldDescriptorId, OldCodeValue, OldNamespace, Id, Discriminator, ChangeVersion)
+    SELECT  d.PlanGoalTypeDescriptorId, b.CodeValue, b.Namespace, b.Id, 'edfi.PlanGoalTypeDescriptor', (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+            INNER JOIN edfi.Descriptor b ON d.PlanGoalTypeDescriptorId = b.DescriptorId
+END
+GO
+
+ALTER TABLE [edfi].[PlanGoalTypeDescriptor] ENABLE TRIGGER [edfi_PlanGoalTypeDescriptor_TR_DeleteTracking]
 GO
 
 
@@ -8534,6 +8681,30 @@ END
 GO
 
 ALTER TABLE [edfi].[StudentGradebookEntry] ENABLE TRIGGER [edfi_StudentGradebookEntry_TR_DeleteTracking]
+GO
+
+
+DROP TRIGGER IF EXISTS [edfi].[edfi_StudentGraduationPlan_TR_DeleteTracking]
+GO
+
+CREATE TRIGGER [edfi].[edfi_StudentGraduationPlan_TR_DeleteTracking] ON [edfi].[StudentGraduationPlan] AFTER DELETE AS
+BEGIN
+    IF @@rowcount = 0 
+        RETURN
+
+    SET NOCOUNT ON
+
+    INSERT INTO [tracked_changes_edfi].[StudentGraduationPlan](OldEducationOrganizationId, OldGraduationPlanTypeDescriptorId, OldGraduationPlanTypeDescriptorNamespace, OldGraduationPlanTypeDescriptorCodeValue, OldGraduationSchoolYear, OldPlanBeginDate, OldSchoolYear, OldStudentUSI, OldStudentUniqueId, Id, Discriminator, ChangeVersion)
+    SELECT d.EducationOrganizationId, d.GraduationPlanTypeDescriptorId, j0.Namespace, j0.CodeValue, d.GraduationSchoolYear, d.PlanBeginDate, d.SchoolYear, d.StudentUSI, j1.StudentUniqueId, d.Id, d.Discriminator, (NEXT VALUE FOR [changes].[ChangeVersionSequence])
+    FROM    deleted d
+        INNER JOIN edfi.Descriptor j0
+            ON d.GraduationPlanTypeDescriptorId = j0.DescriptorId
+        INNER JOIN edfi.Student j1
+            ON d.StudentUSI = j1.StudentUSI
+END
+GO
+
+ALTER TABLE [edfi].[StudentGraduationPlan] ENABLE TRIGGER [edfi_StudentGraduationPlan_TR_DeleteTracking]
 GO
 
 

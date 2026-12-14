@@ -131,6 +131,7 @@ using EdFi.Ods.Entities.NHibernate.StudentEducationOrganizationAssessmentAccommo
 using EdFi.Ods.Entities.NHibernate.StudentEducationOrganizationAssociationAggregate.EdFi;
 using EdFi.Ods.Entities.NHibernate.StudentEducationOrganizationResponsibilityAssociationAggregate.EdFi;
 using EdFi.Ods.Entities.NHibernate.StudentGradebookEntryAggregate.EdFi;
+using EdFi.Ods.Entities.NHibernate.StudentGraduationPlanAggregate.EdFi;
 using EdFi.Ods.Entities.NHibernate.StudentHealthAggregate.EdFi;
 using EdFi.Ods.Entities.NHibernate.StudentHomelessProgramAssociationAggregate.EdFi;
 using EdFi.Ods.Entities.NHibernate.StudentIdentificationCodeAggregate.EdFi;
@@ -5661,6 +5662,51 @@ namespace EdFi.Ods.Api.Security.Authorization.ContextDataProviders.EdFi
         public RelationshipsAuthorizationContextData GetContextData(object resource)
         {
             return GetContextData((StudentGradebookEntry) resource);
+        }
+    }
+
+    /// <summary>
+    /// Creates and returns an <see cref="RelationshipsAuthorizationContextData"/> instance for making authorization decisions for access to the edfi.StudentGraduationPlan table of the StudentGraduationPlan aggregate in the Ods Database.
+    /// </summary>
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanRelationshipsAuthorizationContextDataProvider : IRelationshipsAuthorizationContextDataProvider<IStudentGraduationPlan>
+    {
+        /// <summary>
+        /// Creates and returns an <see cref="RelationshipsAuthorizationContextData"/> instance based on the supplied resource.
+        /// </summary>
+        public RelationshipsAuthorizationContextData GetContextData(IStudentGraduationPlan resource)
+        {
+            if (resource == null)
+                throw new ArgumentNullException("resource", "The 'studentGraduationPlan' resource for obtaining authorization context data cannot be null.");
+
+            var entity = resource as StudentGraduationPlan;
+
+            var contextData = new RelationshipsAuthorizationContextData();
+            contextData.EducationOrganizationId = entity.EducationOrganizationId == default(long) ? null as long? : entity.EducationOrganizationId; // Primary key property, Only Education Organization Id present
+            contextData.StudentUSI = entity.StudentUSI == default(int) ? null as int? : entity.StudentUSI; // Primary key property, USI
+            return contextData;
+        }
+
+        /// <summary>
+        ///  Creates and returns a signature key based on the resource, which can then be used to get and instance of IEdFiSignatureAuthorizationProvider
+        /// </summary>
+        public string[] GetAuthorizationContextPropertyNames()
+        {
+           var properties = new string[]
+                {
+                    "EducationOrganizationId",
+                    "StudentUSI",
+                };
+
+           return properties;
+        }
+
+        /// <summary>
+        /// Creates and returns an <see cref="RelationshipsAuthorizationContextData"/> instance based on the supplied resource.
+        /// </summary>
+        public RelationshipsAuthorizationContextData GetContextData(object resource)
+        {
+            return GetContextData((StudentGraduationPlan) resource);
         }
     }
 

@@ -3663,6 +3663,59 @@ namespace EdFi.Ods.Api.Common.Models.Requests.ChartOfAccounts.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Common.Models.Requests.ChoiceStatusDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorGetByExample
+    {
+        public int ChoiceStatusDescriptorId { get; set; }
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public ChoiceStatusDescriptorGetByIds() { }
+
+        public ChoiceStatusDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorPost : Resources.ChoiceStatusDescriptor.EdFi.ChoiceStatusDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorPut : Resources.ChoiceStatusDescriptor.EdFi.ChoiceStatusDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ChoiceStatusDescriptorDelete : IHasIdentifier
+    {
+        public ChoiceStatusDescriptorDelete() { }
+
+        public ChoiceStatusDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
 namespace EdFi.Ods.Api.Common.Models.Requests.CitizenshipStatusDescriptors.EdFi
 {
 
@@ -13169,6 +13222,59 @@ namespace EdFi.Ods.Api.Common.Models.Requests.MediumOfInstructionDescriptors.EdF
     }
 }
 
+namespace EdFi.Ods.Api.Common.Models.Requests.MeetingTypeDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public int MeetingTypeDescriptorId { get; set; }
+        public string Namespace { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public MeetingTypeDescriptorGetByIds() { }
+
+        public MeetingTypeDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorPost : Resources.MeetingTypeDescriptor.EdFi.MeetingTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorPut : Resources.MeetingTypeDescriptor.EdFi.MeetingTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class MeetingTypeDescriptorDelete : IHasIdentifier
+    {
+        public MeetingTypeDescriptorDelete() { }
+
+        public MeetingTypeDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
 namespace EdFi.Ods.Api.Common.Models.Requests.MethodCreditEarnedDescriptors.EdFi
 {
 
@@ -14233,6 +14339,59 @@ namespace EdFi.Ods.Api.Common.Models.Requests.OtherNameTypeDescriptors.EdFi
     }
 }
 
+namespace EdFi.Ods.Api.Common.Models.Requests.ParticipantTypeDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public int ParticipantTypeDescriptorId { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public ParticipantTypeDescriptorGetByIds() { }
+
+        public ParticipantTypeDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorPost : Resources.ParticipantTypeDescriptor.EdFi.ParticipantTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorPut : Resources.ParticipantTypeDescriptor.EdFi.ParticipantTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipantTypeDescriptorDelete : IHasIdentifier
+    {
+        public ParticipantTypeDescriptorDelete() { }
+
+        public ParticipantTypeDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
 namespace EdFi.Ods.Api.Common.Models.Requests.ParticipationDescriptors.EdFi
 {
 
@@ -14278,6 +14437,59 @@ namespace EdFi.Ods.Api.Common.Models.Requests.ParticipationDescriptors.EdFi
         public ParticipationDescriptorDelete() { }
 
         public ParticipationDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
+namespace EdFi.Ods.Api.Common.Models.Requests.ParticipationMethodDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public int ParticipationMethodDescriptorId { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public ParticipationMethodDescriptorGetByIds() { }
+
+        public ParticipationMethodDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorPost : Resources.ParticipationMethodDescriptor.EdFi.ParticipationMethodDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorPut : Resources.ParticipationMethodDescriptor.EdFi.ParticipationMethodDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class ParticipationMethodDescriptorDelete : IHasIdentifier
+    {
+        public ParticipationMethodDescriptorDelete() { }
+
+        public ParticipationMethodDescriptorDelete(Guid id)
         {
             Id = id;
         }
@@ -15070,6 +15282,165 @@ namespace EdFi.Ods.Api.Common.Models.Requests.PersonalInformationVerificationDes
         public PersonalInformationVerificationDescriptorDelete() { }
 
         public PersonalInformationVerificationDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
+namespace EdFi.Ods.Api.Common.Models.Requests.PlanChoiceTypeDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public int PlanChoiceTypeDescriptorId { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public PlanChoiceTypeDescriptorGetByIds() { }
+
+        public PlanChoiceTypeDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorPost : Resources.PlanChoiceTypeDescriptor.EdFi.PlanChoiceTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorPut : Resources.PlanChoiceTypeDescriptor.EdFi.PlanChoiceTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanChoiceTypeDescriptorDelete : IHasIdentifier
+    {
+        public PlanChoiceTypeDescriptorDelete() { }
+
+        public PlanChoiceTypeDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
+namespace EdFi.Ods.Api.Common.Models.Requests.PlanDesignationDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public int PlanDesignationDescriptorId { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public PlanDesignationDescriptorGetByIds() { }
+
+        public PlanDesignationDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorPost : Resources.PlanDesignationDescriptor.EdFi.PlanDesignationDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorPut : Resources.PlanDesignationDescriptor.EdFi.PlanDesignationDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanDesignationDescriptorDelete : IHasIdentifier
+    {
+        public PlanDesignationDescriptorDelete() { }
+
+        public PlanDesignationDescriptorDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
+namespace EdFi.Ods.Api.Common.Models.Requests.PlanGoalTypeDescriptors.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorGetByExample
+    {
+        public string CodeValue { get; set; }
+        public string Description { get; set; }
+        public DateTime EffectiveBeginDate { get; set; }
+        public DateTime EffectiveEndDate { get; set; }
+        public Guid Id { get; set; }
+        public string Namespace { get; set; }
+        public int PlanGoalTypeDescriptorId { get; set; }
+        public string ShortDescription { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorGetByIds : IHasIdentifiers<Guid>
+    {
+        public PlanGoalTypeDescriptorGetByIds() { }
+
+        public PlanGoalTypeDescriptorGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorPost : Resources.PlanGoalTypeDescriptor.EdFi.PlanGoalTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorPut : Resources.PlanGoalTypeDescriptor.EdFi.PlanGoalTypeDescriptor
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class PlanGoalTypeDescriptorDelete : IHasIdentifier
+    {
+        public PlanGoalTypeDescriptorDelete() { }
+
+        public PlanGoalTypeDescriptorDelete(Guid id)
         {
             Id = id;
         }
@@ -21914,6 +22285,63 @@ namespace EdFi.Ods.Api.Common.Models.Requests.StudentGradebookEntries.EdFi
         public StudentGradebookEntryDelete() { }
 
         public StudentGradebookEntryDelete(Guid id)
+        {
+            Id = id;
+        }
+
+        public Guid Id { get; set; }
+    }
+}
+
+namespace EdFi.Ods.Api.Common.Models.Requests.StudentGraduationPlans.EdFi
+{
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGetByExample
+    {
+        public long EducationOrganizationId { get; set; }
+        public DateTime FinalizedDate { get; set; }
+        public string GraduationPlanTypeDescriptor { get; set; }
+        public short GraduationSchoolYear { get; set; }
+        public Guid Id { get; set; }
+        public DateTime PlanBeginDate { get; set; }
+        public string PlanDesignationDescriptor { get; set; }
+        public DateTime PlanEndDate { get; set; }
+        public string PlanName { get; set; }
+        public string PlanNarrative { get; set; }
+        public short SchoolYear { get; set; }
+        public string StudentUniqueId { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanGetByIds : IHasIdentifiers<Guid>
+    {
+        public StudentGraduationPlanGetByIds() { }
+
+        public StudentGraduationPlanGetByIds(params Guid[] ids)
+        {
+            Ids = new List<Guid>(ids);
+        }
+
+        public List<Guid> Ids { get; set; }
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanPost : Resources.StudentGraduationPlan.EdFi.StudentGraduationPlan
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanPut : Resources.StudentGraduationPlan.EdFi.StudentGraduationPlan
+    {
+    }
+
+    [ExcludeFromCodeCoverage]
+    public class StudentGraduationPlanDelete : IHasIdentifier
+    {
+        public StudentGraduationPlanDelete() { }
+
+        public StudentGraduationPlanDelete(Guid id)
         {
             Id = id;
         }

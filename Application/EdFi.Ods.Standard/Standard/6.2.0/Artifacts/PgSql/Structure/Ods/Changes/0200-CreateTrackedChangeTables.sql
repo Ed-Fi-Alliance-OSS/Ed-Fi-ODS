@@ -3104,6 +3104,35 @@ CREATE TABLE tracked_changes_edfi.studentgradebookentry
 );
 END IF;
 
+IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'tracked_changes_edfi' AND table_name = 'studentgraduationplan') THEN
+CREATE TABLE tracked_changes_edfi.studentgraduationplan
+(
+       oldeducationorganizationid BIGINT NOT NULL,
+       oldgraduationplantypedescriptorid INT NOT NULL,
+       oldgraduationplantypedescriptornamespace VARCHAR(255) NOT NULL,
+       oldgraduationplantypedescriptorcodevalue VARCHAR(50) NOT NULL,
+       oldgraduationschoolyear SMALLINT NOT NULL,
+       oldplanbegindate DATE NOT NULL,
+       oldschoolyear SMALLINT NOT NULL,
+       oldstudentusi INT NOT NULL,
+       oldstudentuniqueid VARCHAR(32) NOT NULL,
+       neweducationorganizationid BIGINT NULL,
+       newgraduationplantypedescriptorid INT NULL,
+       newgraduationplantypedescriptornamespace VARCHAR(255) NULL,
+       newgraduationplantypedescriptorcodevalue VARCHAR(50) NULL,
+       newgraduationschoolyear SMALLINT NULL,
+       newplanbegindate DATE NULL,
+       newschoolyear SMALLINT NULL,
+       newstudentusi INT NULL,
+       newstudentuniqueid VARCHAR(32) NULL,
+       id uuid NOT NULL,
+       changeversion bigint NOT NULL,
+       discriminator varchar(128) NULL,
+       createdate timestamp NOT NULL DEFAULT (now()),
+       CONSTRAINT studentgraduationplan_pk PRIMARY KEY (ChangeVersion)
+);
+END IF;
+
 IF NOT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'tracked_changes_edfi' AND table_name = 'studenthealth') THEN
 CREATE TABLE tracked_changes_edfi.studenthealth
 (
