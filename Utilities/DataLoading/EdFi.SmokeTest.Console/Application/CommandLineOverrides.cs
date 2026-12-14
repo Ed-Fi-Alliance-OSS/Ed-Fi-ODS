@@ -49,7 +49,7 @@ namespace EdFi.SmokeTest.Console.Application
         public string SdkNamespacePrefix { get; set; }
 
         [Option(
-            'd', "data-path", Required = false,
+            'd', "datapath", Required = false,
             HelpText = "The data-management path segment injected into the new-generator SDK base address (default /data/v3). Use /data for DMS.")]
         public string DataPath { get; set; }
 
@@ -85,7 +85,7 @@ namespace EdFi.SmokeTest.Console.Application
                 {"--baseurl", "OdsApi:Url"},
                 {"--sdkNamespacePrefix", "SdkNamespacePrefix"},
                 {"--defaultNumericFallbackMax", "OdsApi:DefaultNumericFallbackMax"},
-                {"--data-path", "OdsApi:DataPath"}
+                {"--datapath", "OdsApi:DataPath"}
             };
     }
 }

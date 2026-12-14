@@ -120,6 +120,13 @@ namespace EdFi.LoadTools.Test.SmokeTests
         }
 
         [Test]
+        public void Data_path_is_appended_to_a_base_url_that_has_its_own_path()
+        {
+            SdkConfigurationFactory.ComposeSdkBaseAddress("http://localhost:8765/WebApi/", "/data/v3")
+                .AbsoluteUri.ShouldBe("http://localhost:8765/WebApi/data/v3");
+        }
+
+        [Test]
         public void Data_path_is_normalized_to_leading_slash_and_no_trailing_slash()
         {
             SdkConfigurationFactory.ComposeSdkBaseAddress("http://localhost:8765/", "data/v3/")

@@ -22,7 +22,8 @@ different path can override it &mdash; for example DMS serves data under `/data`
 
 Behavior of the configured value (`OdsApi:DataPath`):
 
-- Non-empty values are normalized to a leading slash with no trailing slash (`data/v3/` becomes `/data/v3`).
+- Non-empty values are normalized to a leading slash with no trailing slash (`data/v3/` becomes `/data/v3`) and
+  appended to the server URL's own path (`http://host/WebApi/` becomes `http://host/WebApi/data/v3`).
 - Empty, whitespace, or `/` injects no segment; the server URL's own path is used (trailing slash trimmed).
 - If the server URL already contains the configured data path, it is not appended again (the check is a
   simple substring match, preserved from earlier behavior); the trailing slash is still trimmed.
@@ -46,13 +47,15 @@ $env:OdsApi__DataPath = "/data"
 Override from the command line:
 
 ```powershell
-dotnet run --project EdFi.SmokeTest.Console.csproj -- --data-path /data
+dotnet run --project EdFi.SmokeTest.Console.csproj -- --datapath /data
 ```
 
-The `-d` short form is equivalent to `--data-path`.
+The `-d` short form is equivalent to `--datapath`.
 
 Configuration sources are applied in this order, with later sources overriding earlier ones:
-`appsettings.json` < environment variables < command-line arguments < user secrets.
+`appsettings.json` < environment variables < command-line arguments < user secrets. Environment variables are read
+without a prefix, so any variable named like a root setting (for example `TestSet` or `Retries`) also overrides
+`appsettings.json`.
 
 ## destructive SDK numeric fallback
 

@@ -162,7 +162,8 @@ namespace EdFi.SmokeTest.Console.Application
         ///     <list type="bullet">
         ///         <item>Empty/whitespace/"/" data path: no segment is injected; the base URL path is kept, only
         ///         its trailing slash trimmed.</item>
-        ///         <item>Otherwise the data path is normalized to a leading slash and no trailing slash.</item>
+        ///         <item>Otherwise the data path is normalized to a leading slash and no trailing slash and appended
+        ///         to the base URL's own path ("http://host/WebApi/" + "/data/v3" gives "http://host/WebApi/data/v3").</item>
         ///         <item>If the base URL path already contains the (normalized) data path, it is not appended
         ///         again (escape hatch); the trailing slash is still trimmed.</item>
         ///     </list>
@@ -173,10 +174,13 @@ namespace EdFi.SmokeTest.Console.Application
             var normalizedDataPath = NormalizeDataPath(dataPath);
 
             // No injection (empty/"/" data path) OR the base URL already carries the data path (escape hatch):
-            // keep the base URL's own path, trimming only a trailing slash.
+            // keep the base URL's own path, trimming only a trailing slash. Otherwise append the data path to the
+            // base URL's own path so a virtual-directory host ("http://host/WebApi/") keeps its prefix.
+            var basePath = baseUri.AbsolutePath.TrimEnd('/');
+
             var path = string.IsNullOrEmpty(normalizedDataPath) || baseUri.AbsolutePath.Contains(normalizedDataPath)
-                ? baseUri.AbsolutePath.TrimEnd('/')
-                : normalizedDataPath;
+                ? basePath
+                : basePath + normalizedDataPath;
 
             return new UriBuilder(baseUri) { Path = path }.Uri;
         }
