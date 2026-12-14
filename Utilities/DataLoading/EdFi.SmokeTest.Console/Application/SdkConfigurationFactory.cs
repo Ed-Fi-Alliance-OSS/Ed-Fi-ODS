@@ -11,6 +11,7 @@ using System.Reflection;
 using EdFi.LoadTools.ApiClient;
 using EdFi.LoadTools.Common;
 using EdFi.LoadTools.Engine;
+using log4net;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,6 +20,8 @@ namespace EdFi.SmokeTest.Console.Application
 {
     public class SdkConfigurationFactory : ISdkConfigurationFactory
     {
+        private static readonly ILog Log = LogManager.GetLogger(typeof(SdkConfigurationFactory));
+
         private readonly Type _configType;
         private readonly IOAuthTokenHandler _tokenHandler;
         private readonly IServiceProvider _serviceProvider;
@@ -31,6 +34,10 @@ namespace EdFi.SmokeTest.Console.Application
             _tokenHandler = tokenHandler;
 
             var sdkGenerationBasePath = sdkLibraryConfiguration.Path;
+
+            // The data-management API URL. In -b mode Program resolves it from the version endpoint's
+            // "dataManagementApi" (ODS/API advertises ".../data/v3/", DMS ".../data"); in legacy mode it is
+            // the -a value. Both SDK generators build request URLs from it, so it is used as advertised.
             var owinServerUrl = apiConfiguration.Url;
 
             // New-generator SDKs ship Client.HostConfiguration (DI-based); old-generator SDKs ship
@@ -130,32 +137,12 @@ namespace EdFi.SmokeTest.Console.Application
             if (addApiHttpClientsMethod != null)
             {
                 // Create delegate for configuring HttpClient
+                var baseAddress = CreateSdkBaseAddress(owinServerUrl);
+                Log.Info($"SDK base address: {baseAddress}");
+
                 Action<HttpClient> configureClient = (client) =>
                 {
-                    // CRITICAL: The SDK constructs URLs by concatenating BaseAddress.AbsolutePath + "/ed-fi/..."
-                    // So we need to include /data/v3 in the base address WITHOUT a trailing slash
-                    // to avoid double slashes: /data/v3//ed-fi/...
-                    var baseUri = new Uri(owinServerUrl);
-
-                    // If the base URL doesn't have /data/v3, add it
-                    if (!baseUri.AbsolutePath.Contains("/data/v3"))
-                    {
-                        var uriBuilder = new UriBuilder(baseUri)
-                        {
-                            Path = "/data/v3"  // No trailing slash
-                        };
-                        client.BaseAddress = uriBuilder.Uri;
-                    }
-                    else
-                    {
-                        // Remove trailing slash if present
-                        var path = baseUri.AbsolutePath.TrimEnd('/');
-                        var uriBuilder = new UriBuilder(baseUri)
-                        {
-                            Path = path
-                        };
-                        client.BaseAddress = uriBuilder.Uri;
-                    }
+                    client.BaseAddress = baseAddress;
                 };
 
                 // Call AddApiHttpClients(configureClient, null)
@@ -171,6 +158,20 @@ namespace EdFi.SmokeTest.Console.Application
             SdkConfig = hostConfiguration;
 
             return serviceProvider;
+        }
+
+        /// <summary>
+        ///     Builds the new-generator SDK's HttpClient BaseAddress from the data-management API URL as the
+        ///     API advertises it. The SDK constructs request URLs by concatenating BaseAddress.AbsolutePath with
+        ///     operation paths like "/ed-fi/...", so only a trailing slash is removed (otherwise
+        ///     "/data/v3//ed-fi/..."); no path segment is added or replaced, which keeps the tool working
+        ///     against any data-path convention (ODS/API "/data/v3", DMS "/data", virtual directories).
+        /// </summary>
+        public static Uri CreateSdkBaseAddress(string dataManagementApiUrl)
+        {
+            var baseUri = new Uri(dataManagementApiUrl);
+
+            return new UriBuilder(baseUri) { Path = baseUri.AbsolutePath.TrimEnd('/') }.Uri;
         }
 
         private static Type TryGetTypeFromAssembly(string sdkAssemblyPath, string typeToRetrieve)

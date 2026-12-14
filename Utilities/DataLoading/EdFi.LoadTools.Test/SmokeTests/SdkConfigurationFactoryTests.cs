@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+﻿// SPDX-License-Identifier: Apache-2.0
 // Licensed to the Ed-Fi Alliance under one or more agreements.
 // The Ed-Fi Alliance licenses this file to you under the Apache License, Version 2.0.
 // See the LICENSE and NOTICES files in the project root for more information.
@@ -67,6 +67,24 @@ namespace EdFi.LoadTools.Test.SmokeTests
             // unchanged - old-generator operation paths omit /data/v3, so the base path must already
             // include it.
             legacyConfiguration.BasePath.ShouldBe(dataManagementApiUrl);
+        }
+
+        // The new-generator SDK concatenates BaseAddress.AbsolutePath with "/ed-fi/...", so the base address
+        // is the advertised data-management API URL with only its trailing slash removed: no segment is
+        // added or replaced, whatever path convention the API uses.
+        [TestCase("http://localhost:8765/data/v3/", "http://localhost:8765/data/v3", TestName = "ODS/API advertised URL")]
+        [TestCase("http://localhost:8765/data/v3", "http://localhost:8765/data/v3", TestName = "Already without a trailing slash")]
+        [TestCase("http://localhost:8080/data", "http://localhost:8080/data", TestName = "DMS advertised URL")]
+        [TestCase("http://localhost:8080/tenant1/data", "http://localhost:8080/tenant1/data", TestName = "DMS route qualifier prefix")]
+        [TestCase("https://host/WebApi/data/v3/", "https://host/WebApi/data/v3", TestName = "Virtual directory")]
+        [TestCase("http://localhost:8765/data/v3///", "http://localhost:8765/data/v3", TestName = "Repeated trailing slashes")]
+        public void Sdk_base_address_is_the_advertised_data_management_url_without_a_trailing_slash(
+            string dataManagementApiUrl, string expectedBaseAddress)
+        {
+            var baseAddress = SdkConfigurationFactory.CreateSdkBaseAddress(dataManagementApiUrl);
+
+            baseAddress.ToString().ShouldBe(expectedBaseAddress);
+            baseAddress.AbsolutePath.ShouldNotEndWith("/");
         }
     }
 }
