@@ -65,6 +65,24 @@ namespace EdFi.LoadTools.Test.SmokeTests
         }
 
         [Test]
+        public void Create_should_read_server_url_from_ods_api_configuration()
+        {
+            var configuration = new ConfigurationBuilder()
+                .AddInMemoryCollection(
+                    new Dictionary<string, string>
+                    {
+                        ["TestSet"] = "NonDestructiveSdk",
+                        ["OdsApi:Url"] = "http://localhost:54746/"
+                    })
+                .Build();
+
+            var smokeTestsConfiguration = SmokeTestsConfiguration.Create(configuration);
+
+            Assert.AreEqual("http://localhost:54746/", smokeTestsConfiguration.ServerUrl);
+            Assert.AreEqual("http://localhost:54746/", ((ISdkDataPathConfiguration) smokeTestsConfiguration).ServerUrl);
+        }
+
+        [Test]
         public void Create_should_read_default_numeric_fallback_max_from_ods_api_configuration()
         {
             var configuration = new ConfigurationBuilder()

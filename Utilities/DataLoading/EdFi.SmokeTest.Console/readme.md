@@ -16,9 +16,9 @@ Deleting the EdFi_Security database will cause it to be rebuilt with the default
 ## SDK data path
 
 For SDK test sets the tool builds the new-generator SDK's `HttpClient.BaseAddress` by injecting a
-data-management path segment onto the API server URL. This segment defaults to `/data/v3`, which matches
-the standard ODS convention, so ordinary ODS runs need no change. APIs that serve data routes under a
-different path can override it &mdash; for example DMS serves data under `/data`.
+data-management path segment onto the API server URL given with `-b` (`OdsApi:Url`). This segment defaults to
+`/data/v3`, which matches the standard ODS convention, so ordinary ODS runs need no change. APIs that serve
+data routes under a different path can override it &mdash; for example DMS serves data under `/data`.
 
 Behavior of the configured value (`OdsApi:DataPath`):
 
@@ -27,6 +27,10 @@ Behavior of the configured value (`OdsApi:DataPath`):
 - Empty, whitespace, or `/` injects no segment; the server URL's own path is used (trailing slash trimmed).
 - If the server URL already contains the configured data path, it is not appended again (the check is a
   simple substring match, preserved from earlier behavior); the trailing slash is still trimmed.
+- In legacy mode (`-a`/`-m`/`-o` instead of `-b`) there is no server URL, so the segment is injected onto the
+  `-a` value instead.
+
+The composed base address is logged once at startup (`SDK base address: ...`).
 
 Override in `appsettings.json`:
 

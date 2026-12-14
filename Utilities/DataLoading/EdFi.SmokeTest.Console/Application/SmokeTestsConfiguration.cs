@@ -34,6 +34,8 @@ namespace EdFi.SmokeTest.Console.Application
 
         public string SdkLibraryPath { get; set; }
 
+        public string ServerUrl { get; set; }
+
         public string DataPath { get; set; }
 
         public TestSet TestSet { get; set; }
@@ -149,6 +151,7 @@ namespace EdFi.SmokeTest.Console.Application
                     "OdsApi:DefaultNumericFallbackMax",
                     DestructiveTestConfigurationDefaults.DefaultNumericFallbackMax),
                 SdkLibraryPath = configuration.GetValue<string>("SdkLibraryPath"),
+                ServerUrl = configuration.GetValue<string>("OdsApi:Url"),
                 DataPath = configuration.GetValue("OdsApi:DataPath", DefaultDataPath),
                 TestSet = testSet
             };

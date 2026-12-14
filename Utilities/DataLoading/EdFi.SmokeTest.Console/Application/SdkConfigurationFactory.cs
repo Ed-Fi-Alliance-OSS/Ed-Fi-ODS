@@ -11,6 +11,7 @@ using System.Reflection;
 using EdFi.LoadTools.ApiClient;
 using EdFi.LoadTools.Common;
 using EdFi.LoadTools.Engine;
+using log4net;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -19,6 +20,8 @@ namespace EdFi.SmokeTest.Console.Application
 {
     public class SdkConfigurationFactory : ISdkConfigurationFactory
     {
+        private static readonly ILog Log = LogManager.GetLogger(typeof(SdkConfigurationFactory));
+
         private readonly Type _configType;
         private readonly IOAuthTokenHandler _tokenHandler;
         private readonly IServiceProvider _serviceProvider;
@@ -36,6 +39,12 @@ namespace EdFi.SmokeTest.Console.Application
             var owinServerUrl = apiConfiguration.Url;
             var dataPath = sdkDataPathConfiguration.DataPath;
 
+            // apiConfiguration.Url is the data-management API URL: in -b mode Program resolves it from the
+            // version endpoint ("http://host/data/v3/"), in legacy mode it is the -a value. The new-generator
+            // base address must be composed from the server URL (-b) so the configured data path is what
+            // decides the segment; only legacy mode, which has no server URL, falls back to the API URL.
+            var sdkBaseUrl = SelectSdkBaseUrl(sdkDataPathConfiguration.ServerUrl, owinServerUrl);
+
             // New-generator SDKs ship Client.HostConfiguration (DI-based); old-generator SDKs ship
             // only Client.Configuration. Probe for the new type first and select the mode by which
             // type is present - do NOT rely on catching exceptions for control flow.
@@ -47,7 +56,7 @@ namespace EdFi.SmokeTest.Console.Application
             {
                 _isHostConfiguration = true;
                 _configType = hostConfigType;
-                _serviceProvider = ConfigureHostConfiguration(sdkGenerationBasePath, owinServerUrl, dataPath);
+                _serviceProvider = ConfigureHostConfiguration(sdkGenerationBasePath, sdkBaseUrl, dataPath);
             }
             else
             {
@@ -99,8 +108,11 @@ namespace EdFi.SmokeTest.Console.Application
             }
         }
 
-        private IServiceProvider ConfigureHostConfiguration(string sdkGenerationBasePath, string owinServerUrl, string dataPath)
+        private IServiceProvider ConfigureHostConfiguration(string sdkGenerationBasePath, string sdkBaseUrl, string dataPath)
         {
+            var baseAddress = ComposeSdkBaseAddress(sdkBaseUrl, dataPath);
+            Log.Info($"SDK base address: {baseAddress}");
+
             // Configure service collection for DI
             var services = new ServiceCollection();
 
@@ -136,7 +148,7 @@ namespace EdFi.SmokeTest.Console.Application
                 // BaseAddress is configurable (OdsApi:DataPath, default "/data/v3"); see ComposeSdkBaseAddress.
                 Action<HttpClient> configureClient = (client) =>
                 {
-                    client.BaseAddress = ComposeSdkBaseAddress(owinServerUrl, dataPath);
+                    client.BaseAddress = baseAddress;
                 };
 
                 // Call AddApiHttpClients(configureClient, null)
@@ -153,6 +165,16 @@ namespace EdFi.SmokeTest.Console.Application
 
             return serviceProvider;
         }
+
+        /// <summary>
+        ///     Selects the URL the new-generator SDK base address is composed from: the server URL given by
+        ///     <c>-b</c> when present, otherwise (legacy <c>-a</c> mode, which has no server URL) the
+        ///     data-management API URL.
+        /// </summary>
+        public static string SelectSdkBaseUrl(string serverUrl, string dataManagementApiUrl)
+            => string.IsNullOrWhiteSpace(serverUrl)
+                ? dataManagementApiUrl
+                : serverUrl;
 
         /// <summary>
         ///     Composes the new-generator SDK's HttpClient BaseAddress from the server URL and the configured

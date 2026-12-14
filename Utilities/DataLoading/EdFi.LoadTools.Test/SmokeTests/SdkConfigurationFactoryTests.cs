@@ -132,6 +132,26 @@ namespace EdFi.LoadTools.Test.SmokeTests
             SdkConfigurationFactory.ComposeSdkBaseAddress("http://localhost:8765/", "data/v3/")
                 .AbsoluteUri.ShouldBe("http://localhost:8765/data/v3");
         }
+
+        [Test]
+        public void Server_url_is_preferred_over_the_discovered_data_management_url()
+        {
+            // -b mode: Program resolves the data-management URL from the version endpoint, but the base
+            // address must be composed from the server URL so the configured data path decides the segment.
+            var baseUrl = SdkConfigurationFactory.SelectSdkBaseUrl("http://localhost:8765/", "http://localhost:8765/data/v3/");
+
+            SdkConfigurationFactory.ComposeSdkBaseAddress(baseUrl, "/data")
+                .AbsoluteUri.ShouldBe("http://localhost:8765/data");
+        }
+
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("   ")]
+        public void Legacy_mode_without_a_server_url_falls_back_to_the_data_management_url(string serverUrl)
+        {
+            SdkConfigurationFactory.SelectSdkBaseUrl(serverUrl, "http://localhost:8765/")
+                .ShouldBe("http://localhost:8765/");
+        }
     }
 }
 
