@@ -56,8 +56,6 @@ public class PartitionsController : ControllerBase
     private readonly (string UniqueId, string PersonType)[] _personUniqueIds;
     private readonly ConcurrentDictionary<Type, PropertyInfo[]> _uniqueIdPropertiesByModelInterfaceType = new ConcurrentDictionary<Type, PropertyInfo[]>();
 
-    private static readonly IContextStorage _contextStorage = new CallContextStorage();
-
     public PartitionsController(
         DbProviderFactory dbProviderFactory,
         IContextProvider<DataManagementResourceContext> dataManagementResourceContextProvider,
@@ -85,23 +83,14 @@ public class PartitionsController : ControllerBase
         [FromQuery] UrlQueryParametersRequest urlQueryParametersRequest,
         [FromQuery] Dictionary<string, string> additionalParameters)
     {
-        // Undocumented opt-in to using original join-based authorization
-        if (additionalParameters.TryGetValue("useJoinAuth", out string useJoinAuth) == true)
-        {
-            // Store alternative auth approach decision into call context
-            _contextStorage.SetValue("UseJoinAuth", Convert.ToBoolean(useJoinAuth));
-        }
-
         if (number is < MinPartitions or > MaxPartitions)
         {
-            var problemDetails = new BadRequestParameterException(
-                BadRequestException.DefaultDetail,
-                new[] { $"Number of partitions must be between {MinPartitions} and {MaxPartitions}." })
-            {
-                CorrelationId = _logContextAccessor.GetCorrelationId()
-            }.AsSerializableModel();
+            return BadRequestParameter($"Number of partitions must be between {MinPartitions} and {MaxPartitions}.");
+        }
 
-            return BadRequest(problemDetails);
+        if (!PartitionsParameters.TryGetAllowSmallPartitions(additionalParameters, out _))
+        {
+            return BadRequestParameter($"The '{PartitionsParameters.AllowSmallPartitions}' parameter must be 'true' or 'false'.");
         }
 
         var  queryParameters = new QueryParameters(urlQueryParametersRequest);
@@ -182,7 +171,7 @@ public class PartitionsController : ControllerBase
             // Identify the interface for the entity/resource model mapping
             var mappingInterfaceType = resourceModelType.GetInterfaces().Single(t => t.Name == $"I{resource.Name}");
 
-            ResolveUniqueIdsInRequestSpecification();
+            await ResolveUniqueIdsInRequestSpecification();
 
             // Map the request model directly to the entity model
             var aggregateRootInstance = (IMappable) DynamicMapper.MapToTarget(
@@ -192,7 +181,7 @@ public class PartitionsController : ControllerBase
 
             return (AggregateRootWithCompositeKey) aggregateRootInstance;
 
-            void ResolveUniqueIdsInRequestSpecification()
+            async Task ResolveUniqueIdsInRequestSpecification()
             {
                 // Get the uniqueId properties for this interface
                 var uniqueIdProperties = _uniqueIdPropertiesByModelInterfaceType.GetOrAdd(
@@ -216,7 +205,7 @@ public class PartitionsController : ControllerBase
 
                 if (usiLookupsByUniqueIdContext != null)
                 {
-                    _personUsisResolver.ResolveAllUsis();
+                    await _personUsisResolver.ResolveAllUsis();
                 }
             }
         }
@@ -288,5 +277,15 @@ public class PartitionsController : ControllerBase
 
             return list.ToArray();
         }
+    }
+
+    private BadRequestObjectResult BadRequestParameter(string error)
+    {
+        var problemDetails = new BadRequestParameterException(BadRequestException.DefaultDetail, [error])
+        {
+            CorrelationId = _logContextAccessor.GetCorrelationId()
+        }.AsSerializableModel();
+
+        return BadRequest(problemDetails);
     }
 }

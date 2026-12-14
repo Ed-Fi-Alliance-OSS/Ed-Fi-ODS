@@ -22,6 +22,7 @@ public class OdsInstanceSelector : IOdsInstanceSelector
     private readonly IApiClientContextProvider _apiClientContextProvider;
     private readonly IOdsInstanceConfigurationProvider _odsInstanceConfigurationProvider;
     private readonly bool _hasOdsContextRouteTemplate;
+    private readonly string[] _odsContextRouteKeys;
 
     public OdsInstanceSelector(
         IApiClientContextProvider apiClientContextProvider,
@@ -31,6 +32,7 @@ public class OdsInstanceSelector : IOdsInstanceSelector
         _apiClientContextProvider = apiClientContextProvider;
         _odsInstanceConfigurationProvider = odsInstanceConfigurationProvider;
         _hasOdsContextRouteTemplate = !string.IsNullOrEmpty(apiSettings.OdsContextRouteTemplate);
+        _odsContextRouteKeys = apiSettings.GetOdsContextRouteTemplateKeys();
     }
 
     /// <inheritdoc cref="IOdsInstanceSelector.GetOdsInstanceAsync" />
@@ -55,19 +57,46 @@ public class OdsInstanceSelector : IOdsInstanceSelector
             return await _odsInstanceConfigurationProvider.GetByIdAsync(apiClientContext.OdsInstanceIds[0]);
         }
 
-        var firstMatchingOdsInstanceConfiguration = apiClientContext.OdsInstanceIds
-            .Select(id =>  _odsInstanceConfigurationProvider.GetByIdAsync(id).ConfigureAwait(false).GetAwaiter().GetResult())
-            .Where(config => config != null && config.ContextValueByKey.Count != 0)
-            .FirstOrDefault(config => 
-                config.ContextValueByKey.All(contextValue => 
+        OdsInstanceConfiguration firstMatchingOdsInstanceConfiguration = null;
+
+        // Evaluate the ODS instances in order, stopping at the first one that matches the route's context values
+        foreach (int odsInstanceId in apiClientContext.OdsInstanceIds)
+        {
+            var config = await _odsInstanceConfigurationProvider.GetByIdAsync(odsInstanceId);
+
+            if (config == null || config.ContextValueByKey.Count == 0)
+            {
+                continue;
+            }
+
+            if (config.ContextValueByKey.All(contextValue =>
                     routeValues.TryGetValue(contextValue.Key, out var routeValue)
-                        && contextValue.Value.EqualsIgnoreCase(routeValue.ToString())));
+                    && contextValue.Value.EqualsIgnoreCase(routeValue.ToString())))
+            {
+                firstMatchingOdsInstanceConfiguration = config;
+                break;
+            }
+        }
 
         if (firstMatchingOdsInstanceConfiguration == null)
         {
-            throw new NotFoundException(
-                NotFoundException.DefaultDetail,
-                $"No ODS instance matching the available route values was found. Route values were: [{string.Join(", ", routeValues.Select(kvp => $"{kvp.Key}={kvp.Value}"))}]");
+            var contextRouteValues = _odsContextRouteKeys
+                .Where(routeValues.ContainsKey)
+                .Select(key => $"{key}={routeValues[key]}")
+                .ToArray();
+
+            // Without an ODS context value in the route (for example, a path that matches no endpoint),
+            // there is nothing the client could be denied access to, so the request is not found.
+            if (contextRouteValues.Length == 0)
+            {
+                throw new NotFoundException(
+                    NotFoundException.DefaultDetail,
+                    $"No ODS instance matching the available route values was found. Route values were: [{string.Join(", ", routeValues.Select(kvp => $"{kvp.Key}={kvp.Value}"))}]");
+            }
+
+            throw new SecurityAuthorizationException(
+                SecurityAuthorizationException.DefaultDetail,
+                $"The API client is not authorized for an ODS instance matching the route context values [{string.Join(", ", contextRouteValues)}].");
         }
 
         return firstMatchingOdsInstanceConfiguration;

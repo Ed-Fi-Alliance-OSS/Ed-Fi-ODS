@@ -19,12 +19,14 @@ using Autofac.Extensions.DependencyInjection;
 using EdFi.Common.InversionOfControl;
 using EdFi.Ods.Api.Configuration;
 using EdFi.Ods.Api.Constants;
+using EdFi.Ods.Api.Container.Modules;
 using EdFi.Ods.Api.Extensions;
 using EdFi.Ods.Api.Helpers;
 using EdFi.Ods.Api.InversionOfControl;
 using EdFi.Ods.Api.Jobs.Extensions;
 using EdFi.Ods.Api.MediaTypeFormatters;
 using EdFi.Ods.Api.Middleware;
+using EdFi.Ods.Api.Security.Authentication;
 using EdFi.Ods.Api.Validation;
 using EdFi.Ods.Common;
 using EdFi.Ods.Common.Caching;
@@ -48,6 +50,7 @@ using log4net;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Cors.Infrastructure;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -71,7 +74,6 @@ namespace EdFi.Ods.Api.Startup
     public abstract class OdsStartupBase
     {
         private readonly IWebHostEnvironment _webHostEnvironment;
-        private const string CorsPolicyName = "_development_";
 
         private static readonly string _identityManagementClaimType = $"{EdFiConventions.EdFiOdsResourceClaimBaseUri}/services/identity";
 
@@ -178,18 +180,57 @@ namespace EdFi.Ods.Api.Startup
             // netcore team, as the claims principal is on the controllers.
             // c.f. https://docs.microsoft.com/en-us/aspnet/core/migration/claimsprincipal-current?view=aspnetcore-3.1
 
-            // this is opening up all sites to connect to the server. this should probably be reviewed.
-            services.AddCors(
-                options =>
+            // Reading AllowsAnyOrigin validates the configured origins, so an invalid value fails at startup
+            var corsOptionsConfigurator = new CorsOptionsConfigurator(_apiSettings);
+
+            if (corsOptionsConfigurator.AllowsAnyOrigin)
+            {
+                _logger.Warn(
+                    $"Cross-origin requests are allowed from any origin. Set ApiSettings:{nameof(ApiSettings.CorsAllowedOrigins)} to restrict them to known origins.");
+            }
+            else
+            {
+                _logger.Info(
+                    $"Cross-origin requests are allowed from: {string.Join(", ", corsOptionsConfigurator.AllowedOrigins)}");
+            }
+
+            if (_apiSettings.EnableHsts)
+            {
+                // Matches the max-age previously sent by the IIS configuration
+                services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
+            }
+
+            if (_apiSettings.EnableHttpsRedirection && _apiSettings.UseReverseProxyHeaders != true)
+            {
+                _logger.Warn(
+                    $"ApiSettings:{nameof(ApiSettings.EnableHttpsRedirection)} is enabled but ApiSettings:{nameof(ApiSettings.UseReverseProxyHeaders)} is not. Behind a reverse proxy that terminates TLS, every request will be redirected.");
+            }
+
+            var tokenRateLimitProxyWarning = TokenRequestRateLimiter.GetProxyConfigurationWarning(_apiSettings);
+
+            if (tokenRateLimitProxyWarning != null)
+            {
+                _logger.Warn(tokenRateLimitProxyWarning);
+            }
+
+            var plainTextSecretsWarning = PlainTextSecretVerifierModule.GetStartupWarning(_apiSettings);
+
+            // A warning rather than a startup failure: initdev and the Sandbox installer enable PlainTextSecrets, and
+            // installer-based sandboxes run in the Production environment. In Development, it's only information.
+            if (plainTextSecretsWarning != null)
+            {
+                if (_webHostEnvironment.IsDevelopment())
                 {
-                    options.AddPolicy(
-                        CorsPolicyName,
-                        builder => builder
-                            .AllowAnyOrigin()
-                            .AllowAnyMethod()
-                            .AllowAnyHeader()
-                            .WithExposedHeaders("*"));
-                });
+                    _logger.Info(plainTextSecretsWarning);
+                }
+                else
+                {
+                    _logger.Warn(plainTextSecretsWarning);
+                }
+            }
+
+            services.AddCors();
+            services.AddSingleton<IConfigureOptions<CorsOptions>>(corsOptionsConfigurator);
 
             // will apply the MvcConfigurator at runtime.
             var mvcBuilder = services
@@ -245,17 +286,10 @@ namespace EdFi.Ods.Api.Startup
                 services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
                     .AddJwtBearer(options =>
                     {
-                        options.TokenValidationParameters = new TokenValidationParameters
-                        {
-                            ValidateIssuerSigningKey = true,
-                            ValidateIssuer = true,
-                            ValidateAudience = true,
-                            ValidateLifetime = true,
+                        options.TokenValidationParameters = JwtTokenValidationParametersFactory.Create(
+                            securitySettings.Jwt, verificationKey);
 
-                            IssuerSigningKey = verificationKey,
-                            ValidIssuer = securitySettings.Jwt.Issuer,
-                            ValidAudiences = securitySettings.Jwt.Audiences,
-                        };
+                        options.Events = new EdFiJwtBearerEvents();
                     });
             }
             else
@@ -291,13 +325,8 @@ namespace EdFi.Ods.Api.Startup
 
             if (_apiSettings.UseReverseProxyHeaders.HasValue && _apiSettings.UseReverseProxyHeaders.Value)
             {
-                services.Configure<ForwardedHeadersOptions>(
-                    options =>
-                    {
-                        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor
-                                                   & ForwardedHeaders.XForwardedHost
-                                                   & ForwardedHeaders.XForwardedProto;
-                    });
+                services.AddSingleton<IConfigureOptions<ForwardedHeadersOptions>>(
+                    new ForwardedHeadersOptionsConfigurator(_apiSettings));
             }
 
             services.AddHealthCheck(Configuration, featureManager, _apiSettings.GetDatabaseEngine());
@@ -399,8 +428,6 @@ namespace EdFi.Ods.Api.Startup
             // Process headers and query string arguments for correlation ids, and add to log messages
             app.UseRequestCorrelation();
 
-            app.UseOAuthContentTypeValidation();
-
             var apiSettings = apiSettingsOptions.Value;
 
             if (!string.IsNullOrEmpty(apiSettings.PathBase))
@@ -414,7 +441,7 @@ namespace EdFi.Ods.Api.Startup
 
             if (_apiSettings.UseReverseProxyHeaders.HasValue && _apiSettings.UseReverseProxyHeaders.Value)
             {
-                app.UseForwardedHeaders();
+                app.UseReverseProxyHeaders();
             }
 
             if (env.IsDevelopment())
@@ -422,10 +449,29 @@ namespace EdFi.Ods.Api.Startup
                 app.UseDeveloperExceptionPage();
             }
 
+            if (_apiSettings.EnableSecurityHeaders)
+            {
+                app.UseSecurityHeaders();
+            }
+
+            // Registered after the reverse proxy headers, so that a request the proxy received over HTTPS is seen as HTTPS
+            if (_apiSettings.EnableHsts)
+            {
+                app.UseHsts();
+            }
+
+            if (_apiSettings.EnableHttpsRedirection)
+            {
+                app.UseHttpToHttpsRedirect();
+            }
+
+            // Registered after the security headers, HSTS and HTTPS redirection, so that its 415 responses also get them
+            app.UseOAuthContentTypeValidation();
+
             app.UseRouting();
             app.UseStaticFiles();
 
-            app.UseCors(CorsPolicyName);
+            app.UseCors(CorsOptionsConfigurator.PolicyName);
 
             // Identifies the current ODS instance for the request (if enabled)
             app.UseTenantIdentification();

@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Threading.Tasks;
 using EdFi.Common.Extensions;
 using EdFi.Common.Inflection;
 using EdFi.Ods.Common.Extensions;
@@ -30,7 +31,7 @@ namespace EdFi.Ods.Features.Composites
         /// </summary>
         /// <param name="processorContext"></param>
         /// <param name="builderContext">The builder context.</param>
-        public void ApplyRootResource(CompositeDefinitionProcessorContext processorContext,
+        public Task ApplyRootResourceAsync(CompositeDefinitionProcessorContext processorContext,
             CompositeResourceModelBuilderContext builderContext)
         {
             string compositeName = processorContext.CurrentElement.Ancestors("Composite")
@@ -40,6 +41,9 @@ namespace EdFi.Ods.Features.Composites
             string resourceName = CompositeTermInflector.MakeSingular(compositeName);
             builderContext.RootResource = new Resource(resourceName); //resource.Entity.Name);
             builderContext.CurrentResource = builderContext.RootResource;
+
+            // Building the resource model performs no I/O, so this always completes synchronously
+            return Task.CompletedTask;
         }
 
         /// <summary>

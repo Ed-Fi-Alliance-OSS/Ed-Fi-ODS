@@ -8,6 +8,16 @@ namespace EdFi.Ods.Features.IdentityManagement.Models
     /// <summary>
     /// Implement this interface if the supporting service supports asynchronous methods 
     /// </summary>
+    /// <remarks>
+    /// <c>IdentitiesControllerBase</c> and the controllers derived from it only check the IdentityManagement
+    /// authorization policy, which requires the identity management claim. They do not check the caller's
+    /// education organizations. Implementations are responsible for authorizing every operation against the
+    /// caller. Read the caller on each call from <see cref="EdFi.Ods.Common.Security.IApiClientContextProvider" />
+    /// and do not keep it in a field. Its EducationOrganizationIds are only the education organizations assigned
+    /// to the API client; they do not include the organizations below them, such as a district's schools.
+    /// <see cref="Response" /> must return results only to the API client that
+    /// submitted the request.
+    /// </remarks>
     public interface IIdentityServiceAsync<in TSearchRequest, TSearchResponse, TIdentityResponse>
         where TSearchRequest : IdentitySearchRequest
         where TSearchResponse : IdentitySearchResponse<TIdentityResponse>

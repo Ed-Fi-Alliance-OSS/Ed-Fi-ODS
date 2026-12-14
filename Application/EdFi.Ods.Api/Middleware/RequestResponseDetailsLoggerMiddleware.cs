@@ -20,11 +20,21 @@ namespace EdFi.Ods.Api.Middleware
 {
     public class RequestResponseDetailsLoggerMiddleware : IMiddleware
     {
+        private const string RequestResponseDetailsLoggerName = "RequestResponseDetailsLogger";
+        private const string RequestResponseContentLoggerName = "RequestResponseContentLogger";
+
+        private static readonly ILog _logger = LogManager.GetLogger(typeof(RequestResponseDetailsLoggerMiddleware));
+
+        // The database appender belongs to the process-wide log4net repository and is shared by every request, so
+        // pointing it at the request's ODS database and writing the entry must happen together. The lock is static
+        // so that this holds even if more than one instance of the middleware is created.
+        private static readonly object _databaseAppenderLock = new();
+
         private readonly ReverseProxySettings _reverseProxySettings;
         private readonly IEdFiProblemDetailsProvider _problemDetailsProvider;
         private readonly IOdsDatabaseConnectionStringProvider _connectionStringProvider;
         private readonly DateTime _logRequestResponseContentUntil;
-        private bool _logRequestResponseContent;
+        private volatile bool _logRequestResponseContent;
         private ILog _requestResponseDetailsLogger;
         private ILog _requestResponseContentLogger;
 
@@ -37,23 +47,41 @@ namespace EdFi.Ods.Api.Middleware
             _reverseProxySettings = reverseProxySettings;
             _problemDetailsProvider = problemDetailsProvider;
             _connectionStringProvider = connectionStringProvider;
-            _logRequestResponseContent = logRequestResponseContentForMinutes > 0 && RequestResponseContentDatabaseAppenderConfigured();
 
-            if (_logRequestResponseContent)
-                _logRequestResponseContentUntil = DateTime.UtcNow.AddMinutes(logRequestResponseContentForMinutes);
+            if (logRequestResponseContentForMinutes <= 0)
+            {
+                return;
+            }
+
+            if (!TryGetContentDatabaseAppender(out var contentDatabaseAppender))
+            {
+                _logger.Warn(
+                    $"LogRequestResponseContentForMinutes is set, but request and response bodies will not be logged: the {RequestResponseContentLoggerName} logger must have exactly one appender, an AdoNetAppender.");
+
+                return;
+            }
+
+            // The appender opens a connection when it is pointed at another ODS database. Without this, a failed open
+            // (e.g. a database that is briefly unavailable) would stop the logging to that database until the
+            // appender is pointed at another one.
+            contentDatabaseAppender.ReconnectOnError = true;
+
+            _logRequestResponseContent = true;
+            _logRequestResponseContentUntil = DateTime.UtcNow.AddMinutes(logRequestResponseContentForMinutes);
+
+            _logger.Warn(
+                $"Request and response bodies for /data and /composites, which can include student data, will be written to each request's ODS database for {logRequestResponseContentForMinutes} minutes, until {_logRequestResponseContentUntil:yyyy-MM-dd HH:mm:ss} UTC (LogRequestResponseContentForMinutes). Use this only for debugging, and delete the logged entries when done. The {RequestResponseContentLoggerName} appender's table must exist in every ODS database, its connection string is replaced with the request's ODS connection string, and it must not be attached to any other logger.");
         }
 
         public async Task InvokeAsync(HttpContext context, RequestDelegate next)
         {
             if (_logRequestResponseContent && DateTime.UtcNow > _logRequestResponseContentUntil)
             {
-                _logRequestResponseContent = false;
+                EndRequestResponseContentLogging();
             }
 
             if (_logRequestResponseContent)
             {
-                SetDatabaseAppenderConnectionString();
-
                 context.Request.EnableBuffering();
                 string requestBodyContent = await GetRequestBodyContent();
 
@@ -67,18 +95,34 @@ namespace EdFi.Ods.Api.Middleware
                 AddLoggerDetailProperties(context.Request.Method, context.Response.StatusCode, context);
                 AddLoggerContentProperties(requestBodyContent, responseBodyContent, context);
 
-                switch (context.Response.StatusCode)
+                try
                 {
-                    case StatusCodes.Status500InternalServerError:
-                        if (context.Items["Exception"] is Exception exception)
-                            LogRequestResponseContentOnException(exception);
-                        break;
-                    case >= StatusCodes.Status400BadRequest:
-                        LogRequestResponseContentInfo(context);
-                        break;
-                    default:
-                        LogRequestResponseContentDebug(context);
-                        break;
+                    lock (_databaseAppenderLock)
+                    {
+                        if (TryGetContentDatabaseAppender(out var contentDatabaseAppender))
+                        {
+                            PointAtTheRequestOdsDatabase(contentDatabaseAppender);
+
+                            switch (context.Response.StatusCode)
+                            {
+                                case StatusCodes.Status500InternalServerError:
+                                    if (context.Items["Exception"] is Exception exception)
+                                        LogRequestResponseContentOnException(exception);
+                                    break;
+                                case >= StatusCodes.Status400BadRequest:
+                                    LogRequestResponseContentInfo(context);
+                                    break;
+                                default:
+                                    LogRequestResponseContentDebug(context);
+                                    break;
+                            }
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // The response has already been sent; the request details are still logged below
+                    _logger.Warn("The request and response bodies were not logged to the ODS database.", ex);
                 }
             }
             else
@@ -101,15 +145,16 @@ namespace EdFi.Ods.Api.Middleware
                     break;
             }
 
-            void SetDatabaseAppenderConnectionString()
+            void PointAtTheRequestOdsDatabase(AdoNetAppender adoNetAppender)
             {
-                var requestResponseAppenders = ((log4net.Repository.Hierarchy.Logger)LogManager.GetAllRepositories().FirstOrDefault()?.GetLogger("RequestResponseContentLogger"))?.Appenders;
+                var connectionString = _connectionStringProvider.GetConnectionString();
 
-                if (requestResponseAppenders?.Count != 1 || requestResponseAppenders.OfType<AdoNetAppender>().Count() != 1)
+                if (adoNetAppender.ConnectionString == connectionString)
                     return;
 
-                var adoNetAppender = (AdoNetAppender)requestResponseAppenders[0];
-                adoNetAppender.ConnectionString = _connectionStringProvider.GetConnectionString();
+                // Write the buffered entries to the database they came from before switching databases
+                adoNetAppender.Flush();
+                adoNetAppender.ConnectionString = connectionString;
                 adoNetAppender.ActivateOptions();
             }
 
@@ -135,6 +180,27 @@ namespace EdFi.Ods.Api.Middleware
             }
         }
 
+        private void EndRequestResponseContentLogging()
+        {
+            lock (_databaseAppenderLock)
+            {
+                if (!_logRequestResponseContent)
+                {
+                    return;
+                }
+
+                _logRequestResponseContent = false;
+
+                // Write the buffered entries now instead of when the appender is closed
+                if (TryGetContentDatabaseAppender(out var contentDatabaseAppender))
+                {
+                    contentDatabaseAppender.Flush();
+                }
+            }
+
+            _logger.Warn("Request and response bodies are no longer logged (LogRequestResponseContentForMinutes has elapsed).");
+        }
+
         private static string TryGetStatusCodeDescription(int statusCode)
         {
             var httpStatusCodeParsed = Enum.TryParse(statusCode.ToString(), out HttpStatusCode httpStatusCode);
@@ -146,16 +212,12 @@ namespace EdFi.Ods.Api.Middleware
 
         private void LogRequestResponseContentInfo(HttpContext context)
         {
-            if (!RequestResponseContentDatabaseAppenderConfigured())
-                return;
-
             RequestResponseContentLogger.Info(TryGetStatusCodeDescription(context.Response.StatusCode));
         }
 
         private void LogRequestResponseContentDebug(HttpContext context)
         {
-            if (!RequestResponseContentDatabaseAppenderConfigured() ||
-                !RequestResponseContentLogger.IsDebugEnabled)
+            if (!RequestResponseContentLogger.IsDebugEnabled)
                 return;
 
             RequestResponseContentLogger.Debug(TryGetStatusCodeDescription(context.Response.StatusCode));
@@ -163,9 +225,6 @@ namespace EdFi.Ods.Api.Middleware
 
         private void LogRequestResponseContentOnException(Exception exception)
         {
-            if (!RequestResponseContentDatabaseAppenderConfigured())
-                return;
-
             var problemDetails = _problemDetailsProvider.GetProblemDetails(exception);
 
             RequestResponseContentLogger.Error(problemDetails, exception);
@@ -204,12 +263,12 @@ namespace EdFi.Ods.Api.Middleware
 
         protected ILog RequestResponseDetailsLogger
         {
-            get => _requestResponseDetailsLogger ??= LogManager.GetLogger("RequestResponseDetailsLogger");
+            get => _requestResponseDetailsLogger ??= LogManager.GetLogger(RequestResponseDetailsLoggerName);
         }
 
         protected ILog RequestResponseContentLogger
         {
-            get => _requestResponseContentLogger ??= LogManager.GetLogger("RequestResponseContentLogger");
+            get => _requestResponseContentLogger ??= LogManager.GetLogger(RequestResponseContentLoggerName);
         }
 
         private void AddLoggerDetailProperties(string requestMethod, int responseCode, HttpContext context)
@@ -226,18 +285,19 @@ namespace EdFi.Ods.Api.Middleware
             LogicalThreadContext.Properties["ResponseBody"] = responseBodyContent;
         }
 
+        private static AppenderCollection GetAppenders(string loggerName)
+            => ((log4net.Repository.Hierarchy.Logger)LogManager.GetAllRepositories().FirstOrDefault()?.GetLogger(loggerName))?.Appenders;
+
         private static bool RequestResponseDetailsFileAppenderExists()
+            => (GetAppenders(RequestResponseDetailsLoggerName)?.OfType<FileAppender>() ?? Array.Empty<FileAppender>()).Any();
+
+        private static bool TryGetContentDatabaseAppender(out AdoNetAppender appender)
         {
-            var appenders = ((log4net.Repository.Hierarchy.Logger)LogManager.GetAllRepositories().FirstOrDefault()?.GetLogger("RequestResponseDetailsLogger"))?.Appenders;
+            var appenders = GetAppenders(RequestResponseContentLoggerName);
 
-            return (appenders?.OfType<FileAppender>() ?? Array.Empty<FileAppender>()).Any();
-        }
+            appender = appenders?.Count == 1 ? appenders[0] as AdoNetAppender : null;
 
-        private static bool RequestResponseContentDatabaseAppenderConfigured()
-        {
-            var appenders = ((log4net.Repository.Hierarchy.Logger)LogManager.GetAllRepositories().FirstOrDefault()?.GetLogger("RequestResponseContentLogger"))?.Appenders;
-
-            return appenders?.Count == 1 && appenders.OfType<AdoNetAppender>().Count() == 1;
+            return appender != null;
         }
     }
 }

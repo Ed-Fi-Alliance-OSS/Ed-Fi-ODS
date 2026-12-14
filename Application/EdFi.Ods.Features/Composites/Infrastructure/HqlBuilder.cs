@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using EdFi.Common;
 using EdFi.Common.Extensions;
@@ -80,7 +79,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
         /// </summary>
         /// <param name="processorContext"></param>
         /// <param name="builderContext">The builder context.</param>
-        public void ApplyRootResource(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
+        public async Task ApplyRootResourceAsync(CompositeDefinitionProcessorContext processorContext, HqlBuilderContext builderContext)
         {
             var resource = (Resource)processorContext.CurrentResourceClass;
 
@@ -230,7 +229,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     ProcessQueryExpressions(builderContext, processorContext, queryExpressionObject.ToString());
                 }
 
-                ProcessQueryStringParameters(builderContext, processorContext);
+                await ProcessQueryStringParametersAsync(builderContext, processorContext);
 
                 // Perform root level processing related to GetById and GetByKey request patterns
                 builderContext.IsSingleItemResult =
@@ -325,14 +324,23 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 builderContext.From,
                 null,
                 null,
-                null,
+                // Shared so that the authorization parameters of the flattened member don't reuse the names of the
+                // containing query's specification parameters
+                builderContext.ParameterValueByName,
                 builderContext.CurrentAlias,
                 int.MinValue,
                 null,
                 null,
                 null,
                 builderContext.AliasGenerator
-            );
+            )
+            {
+                IsFlattenedMemberContext = true,
+                // The flattened member's columns (and any authorization parameters they use) are part of the containing query
+                CurrentQueryFilterParameterValueByName = builderContext.CurrentQueryFilterParameterValueByName,
+                AuthorizationFlagAliasesByFieldAlias = builderContext.AuthorizationFlagAliasesByFieldAlias,
+                InheritedAuthorizationFlagAliases = builderContext.GetAuthorizationFlagAliases()
+            };
 
             flattenedBuilderContext.PropertyProjections = builderContext.PropertyProjections;
 
@@ -442,7 +450,10 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 builderContext.FilterCriteria,
                 builderContext.QueryStringParameters,
                 builderContext.QueryRangeParameters,
-                builderContext.AliasGenerator);
+                builderContext.AliasGenerator)
+            {
+                ContainingReferenceAuthorizations = builderContext.ContainingReferenceAuthorizations
+            };
         }
 
         /// <summary>
@@ -466,7 +477,10 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 parentingBuilderContext.FilterCriteria,
                 parentingBuilderContext.QueryStringParameters,
                 parentingBuilderContext.QueryRangeParameters,
-                parentingBuilderContext.AliasGenerator);
+                parentingBuilderContext.AliasGenerator)
+            {
+                ContainingReferenceAuthorizations = parentingBuilderContext.ContainingReferenceAuthorizations
+            };
         }
 
         /// <summary>
@@ -487,7 +501,11 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 parentingBuilderContext.FilterCriteria,
                 parentingBuilderContext.QueryStringParameters,
                 parentingBuilderContext.QueryRangeParameters,
-                parentingBuilderContext.AliasGenerator);
+                parentingBuilderContext.AliasGenerator)
+            {
+                IsFlattenedReferenceChildContext = true,
+                ContainingReferenceAuthorizations = parentingBuilderContext.ContainingReferenceAuthorizations
+            };
         }
 
         /// <summary>
@@ -521,14 +539,17 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             // in the case where we have an abstract reference, we add the discriminator to the query
             if (processorContext.ShouldIncludeResourceSubtype())
             {
-                string discriminatorDisplayName = processorContext.CurrentResourceClass.Name.ToCamelCase() + "Type";
+                string discriminatorFieldAlias = processorContext.CurrentResourceClass.Name.ToCamelCase() + "Type"
+                    + CompositeDefinitionHelper.PassThroughMarker;
 
                 builderContext.Select.AppendFormat(
-                    "{0}{1}.{2} as {3}__PassThrough",
+                    "{0}{1}.{2} as {3}",
                     CommaIfNeeded(builderContext.Select),
                     builderContext.CurrentAlias,
                     "Discriminator",
-                    discriminatorDisplayName);
+                    discriminatorFieldAlias);
+
+                RecordAuthorizationFlags(builderContext, discriminatorFieldAlias, isIdentifying: false);
             }
 
             propertyProjections
@@ -540,19 +561,22 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                         if (p.ResourceProperty.EntityProperty.IsDescriptorUsage)
                         {
                             string lookupAlias = builderContext.AliasGenerator.GetNextAlias();
+                            string fieldAlias = p.DisplayName.ToCamelCase() ?? p.ResourceProperty.PropertyName.ToCamelCase();
 
                             builderContext.Select.AppendFormat(
                                 "{0}{1}.Namespace as {2}__Namespace",
                                 CommaIfNeeded(builderContext.Select),
                                 lookupAlias,
-                                p.DisplayName.ToCamelCase() ?? p.ResourceProperty.PropertyName.ToCamelCase());
+                                fieldAlias);
 
                             builderContext.Select.AppendFormat(
                                 "{0}{1}.{2} as {3}",
                                 CommaIfNeeded(builderContext.Select),
                                 lookupAlias,
                                 "CodeValue",
-                                p.DisplayName.ToCamelCase() ?? p.ResourceProperty.PropertyName.ToCamelCase());
+                                fieldAlias);
+
+                            RecordAuthorizationFlags(builderContext, fieldAlias, p.ResourceProperty.IsIdentifying);
 
                             builderContext.From.AppendFormat(
                                 "{0}\t\tleft join {1}.{2} {3} ",
@@ -563,14 +587,38 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                         }
                         else
                         {
+                            string fieldAlias = p.DisplayName.ToCamelCase() ?? p.ResourceProperty.EntityProperty.PropertyName.ToCamelCase();
+
                             builderContext.Select.AppendFormat(
                                 "{0}{1}.{2} as {3}",
                                 CommaIfNeeded(builderContext.Select),
                                 builderContext.CurrentAlias,
                                 p.ResourceProperty.EntityProperty.PropertyName,
-                                p.DisplayName.ToCamelCase() ?? p.ResourceProperty.EntityProperty.PropertyName.ToCamelCase());
+                                fieldAlias);
+
+                            RecordAuthorizationFlags(builderContext, fieldAlias, p.ResourceProperty.IsIdentifying);
                         }
                     });
+        }
+
+        /// <summary>
+        /// Records which authorization flag columns must be 1 for the projected field to be returned to the API client.
+        /// </summary>
+        /// <remarks>
+        /// A field projected from a flattened reference is subject to the flags of all the flattened references containing it.
+        /// It's also subject to the flag of its own reference unless it's an identifying property of that reference, because
+        /// those values are the foreign key values of the containing row, which the API client is already authorized to read.
+        /// The decision is based on the resource model, so properties added to a composite definition are covered with no
+        /// additional code changes.
+        /// </remarks>
+        private static void RecordAuthorizationFlags(HqlBuilderContext builderContext, string fieldAlias, bool isIdentifying)
+        {
+            var flagAliases = builderContext.GetAuthorizationFlagAliases(includeOwnFlag: !isIdentifying);
+
+            if (flagAliases.Length > 0)
+            {
+                builderContext.AuthorizationFlagAliasesByFieldAlias[fieldAlias] = flagAliases;
+            }
         }
 
         /// <summary>
@@ -723,7 +771,10 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                             x.ResourceProperty.PropertyType))
                     .ToDictionary(x => x.Key, x => x.Value),
                 queryResults,
-                builderContext.IsSingleItemResult);
+                builderContext.IsSingleItemResult)
+            {
+                AuthorizationFlagAliasesByFieldAlias = builderContext.AuthorizationFlagAliasesByFieldAlias
+            };
 
             rootCompositeQuery = thisQuery;
             return true;
@@ -792,14 +843,17 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 query
                    .SetResultTransformer(Transformers.AliasToEntityMap)
                    .Future<object>(),
-                isSingleItemResult);
+                isSingleItemResult)
+            {
+                AuthorizationFlagAliasesByFieldAlias = builderContext.AuthorizationFlagAliasesByFieldAlias
+            };
 
             parentResult.ChildQueries.Add(thisQuery);
 
             return thisQuery;
         }
 
-        private void ProcessQueryStringParameters(HqlBuilderContext builderContext, CompositeDefinitionProcessorContext processorContext)
+        private async Task ProcessQueryStringParametersAsync(HqlBuilderContext builderContext, CompositeDefinitionProcessorContext processorContext)
         {
             // Get all non "special" query string parameter for property value equality processing
             var queryStringParameters = GetCriteriaQueryStringParameters(builderContext);
@@ -816,7 +870,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 });
 
             // Resolve any UniqueIds to USIs
-            var usisToResolveByPersonType = ResolveUsisForUniqueIdQueryStringParameters();
+            var usisToResolveByPersonType = await ResolveUsisForUniqueIdQueryStringParametersAsync();
 
             foreach (var tuple in parameterAndPropertyTuples)
             {
@@ -891,7 +945,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     parameterValue;
             }
 
-            Dictionary<string, Dictionary<string, int>> ResolveUsisForUniqueIdQueryStringParameters()
+            async Task<Dictionary<string, Dictionary<string, int>>> ResolveUsisForUniqueIdQueryStringParametersAsync()
             {
                 var usisToResolveByPersonType = parameterAndPropertyTuples
                     .Where(t => UniqueIdConventions.IsUniqueId(t.targetProperty.PropertyName))
@@ -915,7 +969,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
 
                 if (usiResolutionTasks.Any())
                 {
-                    Task.WaitAll(usiResolutionTasks.ToArray(), CancellationToken.None);
+                    await Task.WhenAll(usiResolutionTasks);
                 }
 
                 return usisToResolveByPersonType;

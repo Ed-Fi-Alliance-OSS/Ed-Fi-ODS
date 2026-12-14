@@ -4,6 +4,7 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using EdFi.Ods.Common.Models.Domain;
 using EdFi.Ods.Common.Models.Resource;
 
@@ -16,7 +17,7 @@ namespace EdFi.Ods.Features.Composites
         /// </summary>
         /// <param name="processorContext"></param>
         /// <param name="builderContext">The builder context.</param>
-        void ApplyRootResource(CompositeDefinitionProcessorContext processorContext, TBuilderContext builderContext);
+        Task ApplyRootResourceAsync(CompositeDefinitionProcessorContext processorContext, TBuilderContext builderContext);
 
         /// <summary>
         /// Applies the composite resource's child resource to the build result using the supplied builder context.

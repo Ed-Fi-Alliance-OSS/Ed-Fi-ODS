@@ -14,11 +14,11 @@ namespace EdFi.Ods.Common.Providers.Queries.Paging;
 /// </summary>
 public class KeySetPagingStrategy : IPagingStrategy
 {
-    private readonly int _defaultPageLimitSize;
+    private readonly int _defaultPageSize;
 
     public KeySetPagingStrategy(IDefaultPageSizeLimitProvider defaultPageSizeLimitProvider)
     {
-        _defaultPageLimitSize = defaultPageSizeLimitProvider.GetDefaultPageSizeLimit();
+        _defaultPageSize = defaultPageSizeLimitProvider.GetDefaultPageSize();
     }
 
     public void ApplyPaging(QueryBuilder queryBuilder, PagingParameters pagingParameters)
@@ -32,7 +32,7 @@ public class KeySetPagingStrategy : IPagingStrategy
                 "@MinAggregateId",
                 "@MaxAggregateId");
 
-            var pageSize = pagingParameters.PageSize ?? _defaultPageLimitSize;
+            var pageSize = pagingParameters.PageSize ?? _defaultPageSize;
 
             queryBuilder.LimitOffset(pageSize, 0, "@Limit", "@Offset");
         }
@@ -45,7 +45,7 @@ public class KeySetPagingStrategy : IPagingStrategy
             parameters["@MinAggregateId"] = pagingParameters.MinAggregateId;
             parameters["@MaxAggregateId"] = pagingParameters.MaxAggregateId;
             parameters["@Offset"] = 0;
-            parameters["@Limit"] = pagingParameters.PageSize ?? _defaultPageLimitSize;
+            parameters["@Limit"] = pagingParameters.PageSize ?? _defaultPageSize;
         }
     }
 }

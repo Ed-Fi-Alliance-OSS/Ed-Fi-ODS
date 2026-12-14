@@ -10,6 +10,7 @@ using System.Collections.Specialized;
 using System.Data;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using System.Xml.Linq;
 using EdFi.Common.Extensions;
 using EdFi.Ods.Api.Extensions;
@@ -65,7 +66,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             _uniqueIdResolver = uniqueIdResolver;
         }
 
-        public object Get(
+        public async Task<object> GetAsync(
             XElement compositeDefinition,
             IDictionary<string, CompositeSpecificationParameter> parameters,
             IDictionary<string, object> queryStringParameters,
@@ -89,12 +90,13 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
 
                 var fieldSelections = GetFieldSelections(queryStringParameters);
 
-                if (TryBuildCompositeQuery(
+                query = await BuildCompositeQueryAsync(
                     compositeDefinition,
                     resourceModel,
                     parameters,
-                    queryStringParameters,
-                    out query))
+                    queryStringParameters);
+
+                if (query != null)
                 {
                     // Initialize the local context variable
                     var uniqueIdLookupsByUsiContext = new UniqueIdLookupsByUsiContext();
@@ -103,10 +105,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                     CaptureUsiValuesForUniqueIdResolution(query, uniqueIdLookupsByUsiContext);
 
                     // Resolve all the UniqueIds
-                    uniqueIdLookupsByUsiContext.ResolveAllUniqueIds(_uniqueIdResolver)
-                        .ConfigureAwait(false)
-                        .GetAwaiter()
-                        .GetResult();
+                    await uniqueIdLookupsByUsiContext.ResolveAllUniqueIds(_uniqueIdResolver);
 
                     // Process the results
                     result = ProcessResults(query, fieldSelections, nullValueHandling, uniqueIdLookupsByUsiContext);
@@ -189,15 +188,17 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             return _resourceModelProvider.GetResourceModel();
         }
 
-        private bool TryBuildCompositeQuery(
+        /// <summary>
+        /// Builds and executes the composite's queries, returning <c>null</c> when the root query returned no records, or when
+        /// the base resource was excluded from the query (an abstract base resource whose definition does not use the
+        /// <c>includeResourceSubtype</c> attribute). A base resource that cannot be authorized throws instead.
+        /// </summary>
+        private Task<CompositeQuery> BuildCompositeQueryAsync(
             XElement compositeDefinition,
             IResourceModel resourceModel,
             IDictionary<string, CompositeSpecificationParameter> filterCriteria,
-            IDictionary<string, object> queryStringParameters,
-            out CompositeQuery compositeQuery)
+            IDictionary<string, object> queryStringParameters)
         {
-            compositeQuery = null;
-
             var aliasGenerator = new AliasGenerator(CompositeDefinitionHelper.AliasPrefix);
 
             var builderContext = new HqlBuilderContext(
@@ -213,9 +214,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase),
                 aliasGenerator);
 
-            compositeQuery = _compositeDefinitionProcessor.Process(compositeDefinition, resourceModel, builderContext);
-
-            return compositeQuery != null;
+            return _compositeDefinitionProcessor.ProcessAsync(compositeDefinition, resourceModel, builderContext);
         }
 
         private IReadOnlyList<SelectedResourceMember> GetFieldSelections(IDictionary<string, object> queryStringParameters)
@@ -340,7 +339,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                 }
 
                 // Convert the row to serializable form
-                var resultItem = GetItem(currentRow, query.DataFields, query.OrderedFieldNamesWithTypes, fieldSelections, nullValueHandling, uniqueIdLookupsByUsiContext);
+                var resultItem = GetItem(currentRow, query.DataFields, query.OrderedFieldNamesWithTypes, fieldSelections, nullValueHandling, uniqueIdLookupsByUsiContext, query.AuthorizationFlagAliasesByFieldAlias);
 
                 // Process the children
                 foreach (var childQuery in query.ChildQueries)
@@ -386,7 +385,8 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             IDictionary<string, PropertyType> orderedFieldNamesWithTypes,
             IReadOnlyList<SelectedResourceMember> fieldSelections,
             NullValueHandling nullValueHandling,
-            UniqueIdLookupsByUsiContext uniqueIdLookupsByUsiContext)
+            UniqueIdLookupsByUsiContext uniqueIdLookupsByUsiContext,
+            IDictionary<string, string[]> authorizationFlagAliasesByFieldAlias)
         {
             var item = new OrderedDictionary();
 
@@ -394,6 +394,8 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             {
                 return item;
             }
+
+            var unauthorizedKeys = GetUnauthorizedKeys(sourceRow, authorizationFlagAliasesByFieldAlias);
 
             var descriptorNamespaceByKey = keys
                                           .Where(x => x.EndsWith(CompositeDefinitionHelper.NamespaceMarker))
@@ -423,7 +425,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                                .Concat(keys.Where(x => x.EndsWith(CompositeDefinitionHelper.PassThroughMarker))
                                            .Select(x => x.TrimSuffix(CompositeDefinitionHelper.PassThroughMarker)))
                                .Join(
-                                    EnumerateKeyValuePairs(sourceRow, nullValueHandling, keysToProcess, descriptorNamespaceByKey, selectedKeys, uniqueIdLookupsByUsiContext, orderedFieldNamesWithTypes),
+                                    EnumerateKeyValuePairs(sourceRow, nullValueHandling, keysToProcess, descriptorNamespaceByKey, selectedKeys, uniqueIdLookupsByUsiContext, orderedFieldNamesWithTypes, unauthorizedKeys),
                                     x => x,
                                     x => x.Key,
                                     (prop, kvp) => kvp,
@@ -445,11 +447,40 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
             Dictionary<string, object> descriptorNamespaceByKey,
             HashSet<string> selectedKeys,
             UniqueIdLookupsByUsiContext uniqueIdLookupsByUsiContext,
-            IDictionary<string, PropertyType> orderedFieldNamesWithTypes)
+            IDictionary<string, PropertyType> orderedFieldNamesWithTypes,
+            HashSet<string> unauthorizedKeys)
         {
             foreach (string key in keysToProcess)
             {
                 string renamedKey = null;
+
+                // Handle values from flattened references the API client is not authorized to read as null values
+                if (unauthorizedKeys.Contains(key))
+                {
+                    if (nullValueHandling != NullValueHandling.Include)
+                    {
+                        continue;
+                    }
+
+                    if (key.EndsWith(CompositeDefinitionHelper.PassThroughMarker))
+                    {
+                        yield return new KeyValuePair<string, object>(key.TrimSuffix(CompositeDefinitionHelper.PassThroughMarker), null);
+
+                        continue;
+                    }
+
+                    // USIs are returned as UniqueIds
+                    string unauthorizedKey = TryGetUniqueIdKey(key, out _, out string uniqueIdKeyForUsi)
+                        ? uniqueIdKeyForUsi
+                        : key;
+
+                    if (selectedKeys == null || selectedKeys.Contains(unauthorizedKey))
+                    {
+                        yield return new KeyValuePair<string, object>(unauthorizedKey, null);
+                    }
+
+                    continue;
+                }
 
                 // Handle Pass through values
                 if (key.EndsWith(CompositeDefinitionHelper.PassThroughMarker))
@@ -486,8 +517,7 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                         else
                         {
                             // See if we need to convert an USI to a UniqueId
-                            if (UniqueIdConventions.IsUSI(key)
-                                && _personEntitySpecification.TryGetUSIPersonTypeAndRoleName(key, out string personType, out string roleName))
+                            if (TryGetUniqueIdKey(key, out string personType, out string uniqueIdKey))
                             {
                                 // Resolve the UniqueId from the USI
                                 if (!uniqueIdLookupsByUsiContext.UniqueIdByUsiByPersonType.TryGetValue(personType, out var map)
@@ -496,8 +526,6 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                                     // This should never happen
                                     throw new Exception($"Unable to resolve {personType}USI '{(int)sourceRow[key]}' to a UniqueId value.");
                                 }
-
-                                string uniqueIdKey = (roleName + personType + CompositeDefinitionHelper.UniqueId).ToCamelCase();
 
                                 renamedKey = uniqueIdKey;
                                 value = uniqueId;
@@ -525,6 +553,58 @@ namespace EdFi.Ods.Features.Composites.Infrastructure
                         yield return new KeyValuePair<string, object>(renamedKey ?? key, value);
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// Gets the key under which the value of a USI is returned (as a UniqueId), if the key is for a person's USI.
+        /// </summary>
+        private bool TryGetUniqueIdKey(string usiKey, out string personType, out string uniqueIdKey)
+        {
+            if (UniqueIdConventions.IsUSI(usiKey)
+                && _personEntitySpecification.TryGetUSIPersonTypeAndRoleName(usiKey, out personType, out string roleName))
+            {
+                uniqueIdKey = (roleName + personType + CompositeDefinitionHelper.UniqueId).ToCamelCase();
+
+                return true;
+            }
+
+            personType = null;
+            uniqueIdKey = null;
+
+            return false;
+        }
+
+        /// <summary>
+        /// Gets the keys of the row's values that come from flattened references the API client is not authorized to read.
+        /// </summary>
+        private static HashSet<string> GetUnauthorizedKeys(
+            Hashtable sourceRow,
+            IDictionary<string, string[]> authorizationFlagAliasesByFieldAlias)
+        {
+            var unauthorizedKeys = new HashSet<string>(StringComparer.InvariantCultureIgnoreCase);
+
+            if (authorizationFlagAliasesByFieldAlias == null || authorizationFlagAliasesByFieldAlias.Count == 0)
+            {
+                return unauthorizedKeys;
+            }
+
+            foreach (var fieldAliasAndFlagAliases in authorizationFlagAliasesByFieldAlias)
+            {
+                if (!fieldAliasAndFlagAliases.Value.All(IsAuthorized))
+                {
+                    unauthorizedKeys.Add(fieldAliasAndFlagAliases.Key);
+                }
+            }
+
+            return unauthorizedKeys;
+
+            bool IsAuthorized(string flagAlias)
+            {
+                // Treat a missing flag as unauthorized
+                object flagValue = sourceRow[flagAlias];
+
+                return flagValue != null && Convert.ToInt32(flagValue) == 1;
             }
         }
 

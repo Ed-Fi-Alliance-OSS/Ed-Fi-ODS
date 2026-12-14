@@ -1,0 +1,9 @@
+<SecurityMetadata modifyHierarchy = 'true'>
+	<Claims>
+		<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/specialEducation">
+			<Claims>
+				<Claim name="http://ed-fi.org/ods/identity/claims/ed-fi/studentIEPResponsibleContactAssociation" />
+			</Claims>
+		</Claim>
+	</Claims>
+</SecurityMetadata>

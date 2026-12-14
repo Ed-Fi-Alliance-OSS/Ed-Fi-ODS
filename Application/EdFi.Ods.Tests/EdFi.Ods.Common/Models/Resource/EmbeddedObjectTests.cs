@@ -112,10 +112,13 @@ namespace EdFi.Ods.Tests.EdFi.Ods.Common.Models.Resource
                     // Enable this for composite xml validation.
                     definitionProcessor.UseCompositeValidation();
 
-                    var compositeResource = definitionProcessor.Process(
-                        compositeDefinition,
-                        resourceModel,
-                        new CompositeResourceModelBuilderContext());
+                    // Building the resource model performs no I/O, so the processing completes synchronously
+                    var compositeResource = definitionProcessor.ProcessAsync(
+                            compositeDefinition,
+                            resourceModel,
+                            new CompositeResourceModelBuilderContext())
+                        .GetAwaiter()
+                        .GetResult();
 
                     compositeResources.Add(compositeResource);
                 }

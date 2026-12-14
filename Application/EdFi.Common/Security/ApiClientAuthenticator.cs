@@ -32,6 +32,8 @@ namespace EdFi.Common.Security
 
                 if (apiClientDetails == null)
                 {
+                    // In the ODS / API, the provider has already spent the time of a secret hash when secrets are
+                    // hashed (see ApiClientNotFoundHashingDecorator in EdFi.Ods.Api)
                     return new AuthenticationResult { IsAuthenticated = false };
                 }
 

@@ -49,10 +49,21 @@ namespace EdFi.Ods.Features.OpenApiMetadata.Strategies.ResourceStrategies
                 // Enable this for composite xml validation.
                 definitionProcessor.UseCompositeValidation();
 
-                var compositeResource = definitionProcessor.Process(
+                var processingTask = definitionProcessor.ProcessAsync(
                     compositeDefinition,
                     openApiMetadataDocumentContext.ResourceModel,
                     new CompositeResourceModelBuilderContext());
+
+                // The resource model builder performs no I/O, so processing completes synchronously and reading
+                // the result below never blocks a thread.
+                if (!processingTask.IsCompleted)
+                {
+                    throw new InvalidOperationException(
+                        "Building the composite resource model was expected to complete synchronously. "
+                        + "Make the composite resource model builder synchronous again, or make this strategy asynchronous.");
+                }
+
+                var compositeResource = processingTask.GetAwaiter().GetResult();
 
                 compositeResources.Add(
                     new OpenApiMetadataResource(compositeResource)
