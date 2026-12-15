@@ -23333,7 +23333,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscript",
         "postgreSql": "CourseTranscript"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23389,7 +23393,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptAcademicSubject",
         "postgreSql": "CourseTranscriptAcademicSubject"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23499,7 +23507,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptAlternativeCourseIdentificationCode",
         "postgreSql": "CourseTranscriptAlternativeCourseIdentificationCode"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23556,7 +23568,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptCourseProgram",
         "postgreSql": "CourseTranscriptCourseProgram"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23612,7 +23628,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptCreditCategory",
         "postgreSql": "CourseTranscriptCreditCategory"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23686,7 +23706,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptEarnedAdditionalCredits",
         "postgreSql": "CourseTranscriptEarnedAdditionalCredits"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23814,7 +23838,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptPartialCourseTranscriptAwards",
         "postgreSql": "CourseTranscriptPartialCourseTranscriptAwards"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
@@ -23873,7 +23901,11 @@
       "tableNames": {
         "sqlServer": "CourseTranscriptSection",
         "postgreSql": "CourseTranscriptSection"
-      }
+      },
+      "isDeprecated": true,
+      "deprecationReasons": [
+        "This entity is scheduled for removal by DS v9.0. Users are advised to use StudentCourseTranscript, an Ed-Fi-sponsored extension, instead."
+      ]
     },
     {
       "schema": "edfi",
