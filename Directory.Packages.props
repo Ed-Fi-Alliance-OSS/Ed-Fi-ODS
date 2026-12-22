@@ -86,7 +86,7 @@
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
 
     <!-- Logging -->
-    <PackageVersion Include="log4net" Version="3.3.0" />
+    <PackageVersion Include="log4net" Version="3.6.0" />
 
     <!-- Messaging -->
     <PackageVersion Include="MediatR" Version="12.5.0" />

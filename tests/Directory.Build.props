@@ -1,6 +1,7 @@
 <Project>
   <PropertyGroup>
     <Copyright>Copyright © $([System.DateTime]::Now.ToString(`yyyy`)) Ed-Fi Alliance, LLC and Contributors</Copyright>
+    <NuGetAuditLevel>high</NuGetAuditLevel>
   </PropertyGroup>
   <ItemGroup>
     <!-- Overrides the vulnerable version brought in transitively by Microsoft.Data.SqlClient -->
