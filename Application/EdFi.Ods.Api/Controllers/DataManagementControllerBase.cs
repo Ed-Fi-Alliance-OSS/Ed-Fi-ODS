@@ -291,9 +291,7 @@ namespace EdFi.Ods.Api.Controllers
             var validationState = new ValidationState();
 
             // Execute the pipeline (synchronously)
-            var result = await PutPipeline.Value.ProcessAsync(
-                new PutContext<TResourceModel, TAggregateRoot>(request, validationState),
-                CancellationToken.None);
+            var result = await ProcessPutPipelineAsync(request, validationState);
             
             // Check for exceptions
             if (result.Exception != null)
@@ -320,6 +318,17 @@ namespace EdFi.Ods.Api.Controllers
             {
                 return NoContent();
             }
+        }
+
+        private Task<PutResult> ProcessPutPipelineAsync(TResourceModel request, ValidationState validationState)
+        {
+            return PutPipelineDeadlockRetry.ExecuteAsync(
+                () => PutPipeline.Value.ProcessAsync(
+                    new PutContext<TResourceModel, TAggregateRoot>(request, validationState),
+                    CancellationToken.None),
+                typeof(TAggregateRoot).Name,
+                Logger,
+                CancellationToken.None);
         }
 
         private IActionResult GetActionResultForNullRequest(Resource resource)
@@ -378,9 +387,7 @@ namespace EdFi.Ods.Api.Controllers
 
             request.ETag = Unquoted(etag);
 
-            var result = await PutPipeline.Value.ProcessAsync(
-                new PutContext<TResourceModel, TAggregateRoot>(request, validationState),
-                CancellationToken.None);
+            var result = await ProcessPutPipelineAsync(request, validationState);
 
             // Throw an exceptions that occurred for global exception handling
             if (result.Exception != null)

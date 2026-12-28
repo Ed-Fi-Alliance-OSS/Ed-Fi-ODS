@@ -47,7 +47,8 @@ public static class DeadlockPolicyHelper
     /// <remarks>
     /// Rent a <see cref="ResilienceContext" /> from <see cref="ResilienceContextPool" /> for each call, set
     /// <see cref="LoggerKey" /> and <see cref="EntityTypeNameKey" /> on it (otherwise retries are not logged),
-    /// and return it to the pool in a <c>finally</c> block. See <c>CreateEntity</c> for an example.
+    /// and return it to the pool in a <c>finally</c> block. See <c>PutPipelineDeadlockRetry</c> for an example. Each attempt must
+    /// use a new NHibernate session and a new entity instance: neither can be reused after a failed flush.
     /// </remarks>
     public static ResiliencePipeline RetryPolicy { get; }
 
@@ -106,11 +107,11 @@ public static class DeadlockPolicyHelper
     }
 
     /// <summary>
-    /// Indicates whether the exception of the NHibernate persistence should be handled by the retry policy in the controller.
+    /// Indicates whether the exception of the NHibernate persistence is a deadlock that can be retried.
     /// </summary>
     /// <param name="exception">The exception of the pipeline execution call.</param>
     /// <returns><b>true</b> if the result should be handled by the retry policy; otherwise <b>false</b>.</returns>
-    private static bool IsDeadlockError(Exception exception)
+    public static bool IsDeadlockError(Exception exception)
     {
         // Exit quickly if no exception is present (no retries necessary)
         if (exception == null)
