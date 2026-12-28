@@ -4,6 +4,8 @@
 // See the LICENSE and NOTICES files in the project root for more information.
 
 using System;
+using System.Collections;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using EdFi.Ods.Common.Context;
@@ -14,6 +16,8 @@ using EdFi.Ods.Common.Security.Claims;
 using log4net;
 using Microsoft.AspNetCore.Http;
 using NHibernate;
+using NHibernate.Collection;
+using NHibernate.Type;
 
 namespace EdFi.Ods.Common.Repositories;
 
@@ -58,25 +62,8 @@ public class EntityDeserializer : IEntityDeserializer
         }
         catch (Exception ex)
         {
-            Interlocked.Increment(ref _deserializationFailedCount);
-
-            // Determine if "quiet" period for logging warnings has elapsed
-            if (DateTime.Now > (_lastDeserializationWarningTime + _deserializationWarningPeriod))
-            {
-                // Reset the tracking variables
-                _lastDeserializationWarningTime = DateTime.Now;
-                var failedCount = Interlocked.Exchange(ref _deserializationFailedCount, 0);
-
-                string messageCountAddendum = null;
-
-                if (failedCount > 1)
-                {
-                    messageCountAddendum = $" and {failedCount - 1:N0} other item(s) since last warning";
-                }
-
-                // Prevent exceptions during deserialization from failing the processing -- revert to returning a null instance
-                _logger.Warn($"Unable to deserialize entity of type '{typeof(TEntity).Name}' (with AggregateId of {itemRawData.AggregateId}){messageCountAddendum}. Falling back to load through NHibernate repository. HINT: Serialized data is in an inconsistent state. Clear the values in the 'AggregateData' column for the affected records. Next warning won't occur until '{_lastDeserializationWarningTime.Add(_deserializationWarningPeriod)}'...", ex);
-            }
+            // Prevent exceptions during deserialization from failing the processing -- revert to returning a null instance
+            WarnOfFallback<TEntity>(itemRawData, ex);
 
             return default;
         }
@@ -98,11 +85,79 @@ public class EntityDeserializer : IEntityDeserializer
         // If we're going to use the deserialized entity with NHibernate, bring it into the current session
         if (_dataManagementResourceContextProvider.Get().HttpMethod != HttpMethods.Get)
         {
+            // Data serialized before a collection was added to the model cannot be associated with the current session
+            if (HasNonPersistentCollection(entity))
+            {
+                WarnOfFallback<TEntity>(itemRawData);
+
+                return default;
+            }
+
             // Add the entity to the current session and, importantly, snapshot it.
             using var scope = new SessionScope(_sessionFactory);
             await scope.Session.LockAsync(entity, LockMode.None).ConfigureAwait(false);
         }
 
         return entity;
+    }
+
+    private void WarnOfFallback<TEntity>(IItemRawData itemRawData, Exception exception = null)
+    {
+        Interlocked.Increment(ref _deserializationFailedCount);
+
+        // Determine if "quiet" period for logging warnings has elapsed
+        if (DateTime.Now > (_lastDeserializationWarningTime + _deserializationWarningPeriod))
+        {
+            // Reset the tracking variables
+            _lastDeserializationWarningTime = DateTime.Now;
+            var failedCount = Interlocked.Exchange(ref _deserializationFailedCount, 0);
+
+            string messageCountAddendum = null;
+
+            if (failedCount > 1)
+            {
+                messageCountAddendum = $" and {failedCount - 1:N0} other item(s) since last warning";
+            }
+
+            _logger.Warn($"Unable to deserialize entity of type '{typeof(TEntity).Name}' (with AggregateId of {itemRawData.AggregateId}){messageCountAddendum}. Falling back to load through NHibernate repository. HINT: Serialized data is in an inconsistent state. Clear the values in the 'AggregateData' column for the affected records. Next warning won't occur until '{_lastDeserializationWarningTime.Add(_deserializationWarningPeriod)}'...", exception);
+        }
+    }
+
+    /// <summary>
+    /// Indicates whether the entity, or any entity it contains, has a collection that NHibernate cannot associate with a session.
+    /// </summary>
+    /// <remarks>
+    /// Collections present in the serialized data are deserialized as persistent collections. A collection that was added to the
+    /// model after the data was serialized keeps the standard collection assigned by the constructor of the entity.
+    /// </remarks>
+    private bool HasNonPersistentCollection(object entity)
+    {
+        var metadata = _sessionFactory.GetClassMetadata(entity.GetType());
+
+        return metadata != null
+            && HasNonPersistentCollection(metadata.PropertyTypes, metadata.GetPropertyValues(entity));
+    }
+
+    private bool HasNonPersistentCollection(IType[] types, object[] values)
+    {
+        return types.Zip(values).Any(property => IsNonPersistent(property.First, property.Second));
+
+        bool IsNonPersistent(IType type, object value)
+        {
+            if (value == null)
+            {
+                return false;
+            }
+
+            if (type.IsCollectionType)
+            {
+                return value is not IPersistentCollection
+                    || ((IEnumerable) value).Cast<object>().Any(HasNonPersistentCollection);
+            }
+
+            // Entity extensions are mapped as components
+            return type is IAbstractComponentType componentType
+                && HasNonPersistentCollection(componentType.Subtypes, componentType.GetPropertyValues(value));
+        }
     }
 }
