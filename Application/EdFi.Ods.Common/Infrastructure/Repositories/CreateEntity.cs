@@ -13,18 +13,15 @@ using EdFi.Ods.Common.Extensions;
 using EdFi.Ods.Common.Models.Domain;
 using EdFi.Ods.Common.Repositories;
 using EdFi.Ods.Common.Security.Claims;
-using log4net;
 using NHibernate;
 using NHibernate.Id;
 using NHibernate.Persister.Entity;
-using Polly;
 
 namespace EdFi.Ods.Common.Infrastructure.Repositories
 {
     public class CreateEntity<TEntity> : NHibernateRepositoryOperationBase, ICreateEntity<TEntity>
         where TEntity : AggregateRootWithCompositeKey
     {
-        private readonly ILog _logger = LogManager.GetLogger(typeof(CreateEntity<TEntity>));
         private readonly IContextProvider<DataManagementResourceContext> _dataManagementResourceContextProvider;
 
 
@@ -103,39 +100,10 @@ namespace EdFi.Ods.Common.Infrastructure.Repositories
                 CallContext.SetData("CurrentDateTime", DateTime.UtcNow);
 
                 // Save the incoming entity
-                var resilienceContext = ResilienceContextPool.Shared.Get(cancellationToken);
-                resilienceContext.Properties.Set(DeadlockPolicyHelper.LoggerKey, _logger);
-                resilienceContext.Properties.Set(DeadlockPolicyHelper.EntityTypeNameKey, typeof(TEntity).Name);
-
-                try
+                using (ITransaction trans = Session.BeginTransaction())
                 {
-                    await DeadlockPolicyHelper.RetryPolicy.ExecuteAsync(
-                        async ctx =>
-                        {
-                            bool isRetry = false;
-
-                            if (ctx.Properties.TryGetValue(DeadlockPolicyHelper.RetriesKey, out int retryCount))
-                            {
-                                isRetry = true;
-                                _logger.Info($"Retry #{retryCount}: Retrying create of '{typeof(TEntity).Name}'...");
-                            }
-
-                            using (ITransaction trans = Session.BeginTransaction())
-                            {
-                                await Session.SaveAsync(entity, cancellationToken);
-                                await trans.CommitAsync(cancellationToken);
-                            }
-
-                            if (isRetry)
-                            {
-                                _logger.Info($"Retry #{retryCount}: Successfully created '{typeof(TEntity).Name}' after {retryCount} retries...");
-                            }
-                        },
-                        resilienceContext);
-                }
-                finally
-                {
-                    ResilienceContextPool.Shared.Return(resilienceContext);
+                    await Session.SaveAsync(entity, cancellationToken);
+                    await trans.CommitAsync(cancellationToken);
                 }
 
                 // Clear the contextual current date/time explicitly
